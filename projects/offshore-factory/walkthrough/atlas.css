@@ -1,0 +1,62 @@
+.factory-atlas {
+  --atlas-paper:#f8f7f2;
+  --atlas-upper:#263f42;
+  --atlas-lower:#11675f;
+  background:var(--atlas-paper);
+}
+.atlas-figure { margin:0; }
+.atlas-figure figcaption {
+  margin:0; padding:4px 2px 10px; color:#455a53; font-size:14px; line-height:1.45;
+}
+.atlas-map {
+  position:relative; display:grid; grid-template-columns:1fr 1fr; container-type:inline-size;
+}
+.atlas-map > img { grid-column:1/-1; display:block; width:100%; height:auto; }
+.atlas-markers { position:absolute; inset:0 0 auto; width:100%; aspect-ratio:2020/1320; pointer-events:none; }
+.atlas-marker {
+  --pin:var(--atlas-upper);
+  position:absolute; transform:translate(-50%,-50%); pointer-events:auto;
+  display:grid; place-items:center; width:clamp(22px,2.8cqw,38px); aspect-ratio:1;
+  margin:0; padding:0; border:2px solid var(--atlas-paper); border-radius:50%; background:var(--pin); color:#fff;
+  font:700 clamp(12px,1.45cqw,19px)/1 "Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums; cursor:pointer;
+}
+.atlas-marker[data-floor="lower"] { --pin:var(--atlas-lower); }
+.atlas-marker:is(:focus-visible,.is-highlighted) {
+  z-index:2; outline:2px solid var(--pin); outline-offset:1px; background:#fff; color:var(--pin);
+}
+.atlas-index {
+  --pin:var(--atlas-upper);
+  position:absolute; top:6%; left:1.6%; width:22%; color:var(--pin);
+}
+.atlas-index.atlas-lower { --pin:var(--atlas-lower); top:56%; left:auto; right:0; width:18.8%; }
+.atlas-index h2 {
+  font-size:clamp(15px,1.95cqw,26px); line-height:1.14;
+  margin:0 0 .38em; padding:0 0 .35em; border-bottom:1px solid #bdcbc4;
+}
+.atlas-index ol { list-style:none; margin:0; padding:0; }
+.atlas-index button {
+  display:flex; align-items:baseline; gap:.45em; width:100%;
+  border:0; padding:.13em 0; background:transparent; text-align:start;
+  font:500 clamp(11px,1.32cqw,17px)/1.33 "Segoe UI","Microsoft YaHei",sans-serif; color:#304941;
+}
+.atlas-index button span {
+  flex:none; min-width:1.5em; color:var(--pin); font-size:.92em; font-weight:750; font-variant-numeric:tabular-nums;
+}
+.atlas-index button.is-highlighted { color:var(--pin); text-decoration:underline; text-underline-offset:2px; }
+.atlas-legend { margin-top:10px; padding:9px 2px 0; border-top:1px solid #bdcbc4; color:#385047; }
+.atlas-legend summary { width:fit-content; cursor:pointer; font-size:13px; font-weight:600; }
+.atlas-legend summary:focus-visible { outline:2px solid var(--atlas-lower); outline-offset:3px; }
+.atlas-legend dl {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:9px 14px;
+  margin:13px 0 0; font-size:13px;
+}
+.atlas-legend dl > div { display:flex; align-items:baseline; gap:7px; }
+.atlas-legend dt { border:1px solid #6c817a; border-radius:3px; padding:1px 4px; font:bold 12px/1.35 "Segoe UI",sans-serif; }
+.atlas-legend dd { margin:0; }
+.tour-wide .atlas-map { width:min(100%,calc((100dvh - 112px) * 1.53)); margin-inline:auto; }
+@container (max-width:680px) {
+  .atlas-index, .atlas-index.atlas-lower { position:static; width:auto; margin:6px 4px; }
+  .atlas-index h2 { font-size:15px; }
+  .atlas-index button { font-size:13px; padding:3px 0; }
+}

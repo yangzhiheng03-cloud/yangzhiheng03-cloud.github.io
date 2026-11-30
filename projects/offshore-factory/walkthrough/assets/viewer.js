@@ -12,6 +12,11 @@ import { upper67Cameras, makeUpper67 } from './upper-six-seven.js';
 import { upper810Cameras, makeUpper810 } from './upper-eight-ten.js';
 import { pool1113Cameras, makePool1113 } from './pools-11-13.js';
 import { pool1417Cameras, makePool1417 } from './pools-14-17.js';
+import { englishModelLabel } from './model-labels-en.js';
+
+function modelText(text) {
+  return document.documentElement.lang === 'en' ? englishModelLabel(text) : text;
+}
 
 const Y = new Vector3(0, 1, 0);
 const colors = { sight: 0xa34f2e, route: 0x126862 };
@@ -86,12 +91,12 @@ function markers(pane, navigate, puzzles) {
     const tag = document.createElement(button ? 'button' : 'span');
     tag.className = 'fr-pin';
     tag.dataset.pin = item.id;
-    tag.textContent = item.text;
+    tag.textContent = modelText(item.text);
     if (button) {
       tag.type = 'button';
-      tag.setAttribute('aria-label', item.label);
+      tag.setAttribute('aria-label', modelText(item.label));
       tag.addEventListener('click', () => navigate(item.id));
-    } else tag.setAttribute('aria-label', item.label || item.text);
+    } else tag.setAttribute('aria-label', modelText(item.label || item.text));
     const line = document.createElementNS(svgNS, 'line');
     const dot = document.createElementNS(svgNS, 'circle');
     dot.setAttribute('r', item.id === 'B' ? '3.7' : '2.8');
@@ -114,13 +119,19 @@ function markers(pane, navigate, puzzles) {
         (current==='overview' && (item.id==='2' || item.id==='4')) || (item.id==='lift' && current==='4') ||
         (active && item.id==='block') || (current==='4' && item.id==='opened' && puzzle.progress>.97) ||
         (current==='4' && item.id==='inlet' && width>=600);
-      if (item.hint && tag.textContent!==item.hint.text) {
-        tag.textContent=item.hint.text; tag.setAttribute('aria-label',item.hint.text);
+      if (item.hint && item.text!==item.hint.text) {
+        item.text=item.hint.text;
+        tag.textContent=modelText(item.text);
+        tag.setAttribute('aria-label',tag.textContent);
       }
       if (active && item.id==='block') {
         item.position.copy(puzzle.marker);
         const label=puzzle.progress<.01?'挡路物':puzzle.progress>.97?(current==='4'?'冰块 · 墙间凹槽':'冰块停靠处'):'冰块';
-        if (tag.textContent!==label) {tag.textContent=label;tag.setAttribute('aria-label',label);}
+        if (item.text!==label) {
+          item.text=label;
+          tag.textContent=modelText(label);
+          tag.setAttribute('aria-label',tag.textContent);
+        }
       }
       if (active && item.id==='opened') item.position.copy(puzzle.gapMarker);
       projected.copy(item.position).project(camera);
@@ -257,7 +268,7 @@ function makePuzzle(scene, model, spec, id) {
 }
 
 export async function createFactoryViewer(container, { onStatus, onInteract, onNavigate } = {}) {
-  onStatus?.('loading', '正在读取厂房模型…');
+  onStatus?.('loading', modelText('正在读取厂房模型…'));
   let renderer, model;
   const stage = document.createElement('div');
   stage.className = 'fr-viewport';
@@ -277,12 +288,12 @@ export async function createFactoryViewer(container, { onStatus, onInteract, onN
     }
   } catch (error) {
     renderer?.dispose();
-    onStatus?.('error', '模型暂时无法加载。');
+    onStatus?.('error', modelText('模型暂时无法加载。'));
     throw error;
   }
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label','工厂三维模型。方向键旋转，Shift 加方向键平移，加减号缩放，数字 0 复位。');
+  canvas.setAttribute('aria-label',modelText('工厂三维模型。方向键旋转，Shift 加方向键平移，加减号缩放，数字 0 复位。'));
   stage.append(canvas);
   const overlay=document.createElement('div');overlay.className='fr-markers';stage.append(overlay);
   container.append(stage);
@@ -461,6 +472,6 @@ export async function createFactoryViewer(container, { onStatus, onInteract, onN
     for(const g of geometries)g.dispose();for(const m of materials)m.dispose();
     sun.shadow.dispose();renderer.dispose();stage.remove();
   }
-  onStatus?.('ready','工厂模型已加载。');
+  onStatus?.('ready',modelText('工厂模型已加载。'));
   return {focus,setState,reset:()=>focus(mode),zoomBy,dispose};
 }

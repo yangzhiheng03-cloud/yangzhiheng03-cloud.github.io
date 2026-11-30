@@ -1,8 +1,12 @@
 import { upperPuzzles } from './upper-puzzles.js';
 import { poolPuzzles } from './pool-puzzles.js';
 
+import { mountAtlas } from './atlas.js';
+import { englishPuzzles, localizeControls } from './locale-en.js';
+
+const en = document.documentElement.lang === 'en';
 const element = id => document.getElementById(id);
-const puzzles = {
+const chinesePuzzles = {
   ...upperPuzzles,
   ...poolPuzzles,
   '1': {
@@ -64,13 +68,25 @@ const puzzles = {
     states: [['初始','高温机器人在下，可推物在上'], ['落物砸敌','先水平推出架边，再向下砸中敌人'], ['踩物登台','踩上冰块，沿长边登上侧面的高台']]
   }
 };
-let viewer;
-const selected = Object.fromEntries(Object.keys(puzzles).map(id => [id,'initial']));
+const puzzles = en ? englishPuzzles : chinesePuzzles;
+const selected = Object.fromEntries(Object.keys(puzzles).map(id => [id, 'initial']));
 const embedded = document.documentElement.classList.contains('tour-embedded');
-const readLocation = () => Object.hasOwn(puzzles, location.hash.slice(1)) ? location.hash.slice(1) : '1';
-function stateImage(id, index) {
-  return 'assets/step-' + id + '-' + index + (['2','3','4'].includes(id) ? '.svg' : '.webp');
+const atlasBox = element('atlas-viewport');
+const detail = element('puzzle-detail');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let lastPuzzle;
+let viewer;
+let loadingViewer;
+let mapAnimation;
+
+function readLocation() {
+  const id = location.hash.slice(1);
+  return id === 'pools' || Object.hasOwn(puzzles, id) ? id : 'map';
 }
+const stateImage = (id, index) => 'assets/step-' + id + '-' + index + '.svg';
+
+if (en) localizeControls();
+const atlas = mountAtlas(element('factory-atlas'), {lang: en ? 'en' : 'zh', onSelect: pickOnMap});
 const stateSwitch = document.querySelector('.state-switch');
 function buildSwitch(puzzle) {
   const keys = Object.keys(puzzle.observation);
@@ -80,7 +96,7 @@ function buildSwitch(puzzle) {
     button.id = 'state-' + (keys.length === 3 && index === 1 ? 'middle' : key);
     button.dataset.state = key;
     button.setAttribute('aria-controls','model');
-    button.textContent = key === 'initial' ? '初始状态' : key === 'solved' ? (puzzle.solvedLabel || '通关状态') : (puzzle.middle?.[1] || puzzle.states[index][0]);
+    button.textContent = key === 'initial' ? (en ? 'Initial state' : '初始状态') : key === 'solved' ? (puzzle.solvedLabel || (en ? 'Solved' : '通关状态')) : (puzzle.middle?.[1] || puzzle.states[index][0]);
     return button;
   }));
 }
@@ -107,37 +123,46 @@ function applyState(state, immediate = false) {
   document.querySelector('.kick-key').hidden = !(['8','9'].includes(id) && state === 'solved');
   document.querySelector('.cut-key').hidden = !['13','14','16'].includes(id);
   const index = state === 'solved' ? puzzle.states.length - 1 : Object.keys(puzzle.observation).indexOf(state);
-  for (const [i, figure] of [...element('states').children].entries()) figure.classList.toggle('is-current', i === index);
-  if (document.body.dataset.status === 'error') {
+  for (const [i, figure] of [...element('states').children].entries()) {
+    figure.classList.toggle('is-current', i === index);
+    if (i === index) figure.setAttribute('aria-current', 'step');
+    else figure.removeAttribute('aria-current');
+  }
+  if (document.body.dataset.status !== 'ready') {
     element('poster').src = stateImage(id, index);
-    element('poster').alt = puzzle.states[index].join('，');
+    element('poster').alt = puzzle.states[index].join(en ? '. ' : '，');
   }
   viewer?.setState(state, {immediate});
 }
-function show(id, immediate = false) {
+function show(id, userNavigation = false) {
+  mapAnimation?.cancel();
+  mapAnimation = undefined;
   const puzzle = puzzles[id];
-  const lower = Number(id) >= 11;
-  document.body.dataset.view = id;
-  document.body.dataset.floor = lower ? 'lower' : 'upper';
-  element('upper-nodes').hidden = lower;
-  element('lower-nodes').hidden = !lower;
-  const floorLink = element(lower ? 'lower-floor' : 'upper-floor');
-  floorLink.href = '#' + id;
-  floorLink.setAttribute('aria-current','true');
-  element(lower ? 'upper-floor' : 'lower-floor').removeAttribute('aria-current');
-  document.title = element('floor-title').textContent = lower ? '蒸汽工厂 · 下层生化池' : '蒸汽工厂 · 上层十个谜题';
-  element('floor-intro').textContent = lower
-    ? '先沿岸绕开池水，再推落物体搭桥。拿到自身冰块化后，玩家也能浮在池面，借不同方向的蒸汽渡到另一岸。'
-    : '从入口的两道蒸汽开始，沿高栈道和回廊前进，在厂房另一端穿过两组管道交错的迷宫。';
-  for (const key of ['place','title','explanation']) element(key).textContent = puzzle[key];
-  for (const key of Object.keys(puzzles)) element('node-' + key).setAttribute('aria-pressed', String(id === key));
+  atlasBox.hidden = Boolean(puzzle);
+  detail.hidden = !puzzle;
+  document.body.dataset.view = puzzle ? id : 'map';
+  if (!puzzle) {
+    document.title = en ? 'Factory puzzle map | Offshore Factory' : '谜题总图 · 极地海上工厂';
+    if (id === 'pools') atlas.focus('11');
+    else if (lastPuzzle) atlas.focus(lastPuzzle);
+    return;
+  }
+  const previous = lastPuzzle;
+  lastPuzzle = id;
+  document.body.dataset.floor = Number(id) >= 11 ? 'lower' : 'upper';
+  document.title = puzzle.title + (en ? ' | Offshore Factory' : ' · 极地海上工厂');
+  element('detail-heading').textContent = id.padStart(2,'0') + '  /  ' + puzzle.title;
+  element('place').textContent = puzzle.place;
+  element('explanation').textContent = puzzle.explanation;
   buildSwitch(puzzle);
   document.querySelector('.chest-icon').hidden = id !== '2' && id !== '4';
-  const next = String(Number(id) % Object.keys(puzzles).length + 1);
-  element('next-puzzle').href = '#' + next;
-  element('next-puzzle').textContent = (next === '1' ? '回到上层' : next === '11' ? '查看下层生化池' : '下一题') + ' · ' + puzzles[next].title + ' →';
-  element('poster').src = Number(id) > 5 ? stateImage(id,0) : 'assets/poster-' + id + '.webp';
-  element('poster').alt = puzzle.poster;
+  const next = Number(id) + 1;
+  const nextLink = element('next-puzzle');
+  nextLink.hidden = !puzzles[next];
+  if (puzzles[next]) {
+    nextLink.href = '#' + next;
+    nextLink.textContent = (en ? 'Next puzzle' : '下一题') + ' · ' + puzzles[next].title + ' →';
+  }
   element('states').replaceChildren(...puzzle.states.map(([label, detail], index) => {
     const fig = document.createElement('figure');
     const heading = document.createElement('figcaption');
@@ -150,34 +175,43 @@ function show(id, immediate = false) {
     fig.append(heading, img, description);
     return fig;
   }));
-  viewer?.focus(id, {immediate});
+  viewer?.focus(id, {immediate: !previous && !userNavigation});
   applyState(selected[id], true);
+  if (userNavigation) {
+    scrollToGuide();
+    element('detail-heading').focus({preventScroll: true});
+  }
+  if (!loadingViewer) loadingViewer = loadViewer();
+}
+function scrollToGuide() {
+  if (embedded && !document.documentElement.classList.contains('tour-wide')) {
+    window.frameElement?.closest('.factory-tour')?.scrollIntoView({block:'start'});
+  } else {
+    window.scrollTo({top:0, behavior:'instant'});
+  }
 }
 function navigate(id) {
-  if (document.body.dataset.view === id) {
-    viewer?.reset();
-    return;
-  }
   if (embedded) location.replace('#' + id);
   else location.hash = id;
 }
-for (const key of Object.keys(puzzles)) element('node-' + key).onclick = () => navigate(key);
-if (embedded) {
-  for (const link of document.querySelectorAll('.floor-picker a, #next-puzzle')) {
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      event.preventDefault();
-      if (location.hash !== link.hash) location.replace(link.hash);
-    });
-  }
+function pickOnMap(value) {
+  const id = String(value);
+  if (mapAnimation || !Object.hasOwn(puzzles, id)) return;
+  const map = element('factory-atlas');
+  const pin = map.querySelector('[data-atlas-puzzle="' + id + '"]');
+  if (!pin || reducedMotion.matches) return navigate(id);
+  const a = map.getBoundingClientRect(), p = pin.getBoundingClientRect();
+  const origin = (p.left + p.width / 2 - a.left) + 'px ' + (p.top + p.height / 2 - a.top) + 'px';
+  mapAnimation = map.animate([{transform:'scale(1)', transformOrigin:origin}, {transform:'scale(1.45)', transformOrigin:origin, opacity:.36}], {duration:215,easing:'ease-in',fill:'forwards'});
+  mapAnimation.onfinish = () => navigate(id);
 }
-element('next-puzzle').onclick = () => {
-  const nav = element('tour-nav');
-  if (embedded && !document.documentElement.classList.contains('tour-wide')) {
-    window.frameElement?.closest('.factory-tour')?.scrollIntoView({block:'start'});
-  } else if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({block:'start'});
-};
-window.addEventListener('hashchange', () => show(readLocation()));
+document.querySelectorAll('.map-return, #next-puzzle').forEach(link => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  navigate(link.hash.slice(1));
+  if (link.hash === '#map') scrollToGuide();
+}));
+window.addEventListener('hashchange', () => show(readLocation(), true));
 element('reset-camera').onclick = () => viewer?.reset();
 element('zoom-in').onclick = () => viewer?.zoomBy(1.25);
 element('zoom-out').onclick = () => viewer?.zoomBy(0.8);
@@ -187,16 +221,23 @@ function report(kind, message) {
   element('status').hidden = kind === 'ready';
   for (const id of ['reset-camera','zoom-in','zoom-out']) element(id).disabled = kind !== 'ready';
 }
-show(readLocation(), true);
-try {
-  const {createFactoryViewer} = await import('./assets/viewer.js');
-  viewer = await createFactoryViewer(element('model'), {onNavigate: navigate, onStatus: report});
-  viewer.focus(readLocation(), {immediate: true});
-  applyState(selected[readLocation()], true);
-} catch (error) {
-  console.error('无法打开工厂三维预览', error);
-  viewer?.dispose();
-  viewer = undefined;
-  report('error', '当前显示谜题状态图。在支持 WebGL 2 的浏览器中可以旋转模型。');
-  applyState(selected[readLocation()], true);
+async function loadViewer() {
+  report('loading', en ? 'Loading the factory model…' : '正在载入工厂模型…');
+  try {
+    const {createFactoryViewer} = await import('./assets/viewer.js?v=atlas1');
+    viewer = await createFactoryViewer(element('model'), {onNavigate:navigate, onStatus:report});
+    const id = document.body.dataset.view;
+    if (puzzles[id]) {
+      viewer.focus(id, {immediate: reducedMotion.matches});
+      applyState(selected[id], true);
+    }
+  } catch (error) {
+    console.error('Factory viewer:', error);
+    viewer?.dispose();
+    viewer = undefined;
+    report('error', en ? 'Showing the puzzle diagram. A WebGL 2 browser can display the 3D model.' : '当前显示谜题示意图。支持 WebGL 2 的浏览器可以旋转模型。');
+    const id = document.body.dataset.view;
+    if (puzzles[id]) applyState(selected[id], true);
+  }
 }
+show(readLocation());

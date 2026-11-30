@@ -1,0 +1,35 @@
+#atlas-viewport {overflow: clip}
+.detail-bar, .detail-footer {display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.detail-bar {padding:8px 0 13px;border-bottom:1px solid var(--rule)}
+.detail-bar h2 {margin:0;color:var(--ink);font-size:clamp(19px,2.1vw,29px);line-height:1.25;text-align:end}
+.map-return, .detail-footer .next {color:var(--teal);font-weight:650;text-decoration:none;font-size:14px}
+.map-return {padding:6px 0}
+.map-return:hover,.detail-footer a:hover {text-decoration:underline;text-underline-offset:.2em}
+.map-return:focus-visible,#detail-heading:focus-visible {outline:2px solid var(--teal);outline-offset:3px}
+#intent-heading,.puzzle-analysis h3 {font-size:clamp(18px,1.6vw,23px);margin:4px 0 7px;line-height:1.25}
+.puzzle-analysis {margin-top:20px;padding-top:14px;border-top:1px solid var(--rule)}
+#puzzle-detail .states {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;
+  margin:8px 0 0;padding:0;border:0
+}
+#puzzle-detail .states figure {
+  display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;padding:0
+}
+#puzzle-detail .states img {
+  order:-1;object-fit:contain;width:100%;height:auto;max-height:225px;aspect-ratio:16/9;
+  background:#f4f3ec;border:1px solid #d2d8cb
+}
+#puzzle-detail .states figcaption {font-size:14px;align-self:start;letter-spacing:0}
+#puzzle-detail .states p {font-size:14px;line-height:1.5;margin:0;color:#40554b}
+#puzzle-detail .states figure.is-current img {border-color:#47877e}
+.detail-footer {margin-top:16px;padding-top:10px;border-top:1px solid var(--rule)}
+.detail-footer .next {margin:0;padding:6px 0;border:0}
+.tour-embedded.tour-wide .stage {max-height:70dvh}
+html[lang=en] .state-switch button {padding-inline:9px}
+@media (max-width:860px) {
+  #puzzle-detail aside {display:block}
+}
+@media (max-width:540px) {
+  .detail-bar {display:block}
+  .detail-bar h2 {text-align:start;margin-top:5px}
+}

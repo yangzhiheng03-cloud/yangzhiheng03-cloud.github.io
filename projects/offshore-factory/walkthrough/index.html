@@ -5,44 +5,25 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="preview.css">
 <link rel="stylesheet" href="assets/viewer.css">
+<script>if (new URLSearchParams(location.search).get('lang') === 'en') document.documentElement.lang = 'en';</script>
 <script>if (window.self !== window.top && new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('tour-embedded');</script>
-<link rel="stylesheet" href="article-embed.css">
+<link rel="stylesheet" href="article-embed.css?v=atlas1">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="puzzle-detail.css">
 </head>
-<body data-view="1" data-status="loading" data-puzzle-state="initial">
+<body data-view="map" data-status="idle" data-puzzle-state="initial">
 <main>
  <header class="mast"><a class="project-return" href="../">← 海上工厂项目页</a><span class="credit">KLEIN YANG</span></header>
- <div class="intro"><h1 id="floor-title">蒸汽工厂 · 上层十个谜题</h1><p id="floor-intro">从入口的两道蒸汽开始，沿高栈道和回廊前进，在厂房另一端穿过两组管道交错的迷宫。</p></div>
- <div id="tour-nav">
- <nav class="floor-picker" aria-label="查看楼层">
-  <a id="upper-floor" href="#1" aria-current="true">上层 · 蒸汽管道 <small>1–10</small></a>
-  <a id="lower-floor" href="#11">下层 · 生化池 <small>11–17</small></a>
- </nav>
- <nav class="views" id="upper-nodes" aria-label="工厂上层十道谜题的游玩顺序">
-  <button id="node-1" aria-pressed="true"><span>1</span>冻结开路</button>
-  <button id="node-2" aria-pressed="false"><span>2</span>蒸汽推物</button>
-  <button id="node-3" aria-pressed="false"><span>3</span>双口联动</button>
-  <button id="node-4" aria-pressed="false"><span>4</span>隔栏取宝</button>
-  <button id="node-5" aria-pressed="false"><span>5</span>落物登高</button>
-  <button id="node-6" aria-pressed="false"><span>6</span>冰球降温</button>
-  <button id="node-7" aria-pressed="false"><span>7</span>三口往返</button>
-  <button id="node-8" aria-pressed="false"><span>8</span>廊道撞敌</button>
-  <button id="node-9" aria-pressed="false"><span>9</span>绕位撞敌</button>
-  <button id="node-10" aria-pressed="false"><span>10</span>管道迷宫</button>
- </nav>
- <nav class="views pool-views" id="lower-nodes" aria-label="下层生化池谜题的游玩顺序" hidden>
-  <button id="node-11" aria-pressed="false"><span>11</span>沿岸绕行</button>
-  <button id="node-12" aria-pressed="false"><span>12</span>落物搭桥</button>
-  <button id="node-13" aria-pressed="false"><span>13</span>自身冰块化</button>
-  <button id="node-14" aria-pressed="false"><span>14</span>双口过弯</button>
-  <button id="node-15" aria-pressed="false"><span>15</span>上行清障</button>
-  <button id="node-16" aria-pressed="false"><span>16</span>三口渡池</button>
-  <button id="node-17" aria-pressed="false"><span>17</span>大池渡岸</button>
- </nav>
- </div>
+ <div id="atlas-viewport"><div id="factory-atlas"></div></div>
+ <section id="puzzle-detail" aria-labelledby="detail-heading" hidden>
+ <header class="detail-bar">
+  <a id="back-to-map" class="map-return" href="#map">← 返回工厂总图</a>
+  <h2 id="detail-heading" tabindex="-1"></h2>
+ </header>
  <div class="layout">
   <section class="model-column" aria-label="工厂白盒，自由查看">
    <div class="stage" id="stage">
-    <img class="poster" id="poster" src="assets/poster-1.webp" alt="入口门洞旁的喷口与冻结射线装置">
+    <img class="poster" id="poster" alt="">
     <div id="model" aria-label="可旋转的蒸汽工厂白盒模型"></div>
     <div class="state-switch" role="group" aria-label="切换模型里的谜题状态">
      <button type="button" id="state-initial" aria-pressed="true" aria-controls="model">初始状态</button>
@@ -71,13 +52,20 @@
   </section>
   <aside aria-live="polite" aria-atomic="false">
    <div class="place" id="place">第 1 题　/　入口门洞</div>
-   <h2 id="title">冻结喷口开路</h2>
+   <h3 id="intent-heading">设计目标</h3>
    <p id="explanation">我把冻结射线放在门边。门楣上的蒸汽封住入口，门后管束又从侧面截住通道，让玩家转过门洞后再找一次泄漏口。</p>
    <div class="observation"><span class="chest-icon" aria-hidden="true" hidden>B</span><p id="observation">玩家来到门前，泄漏口喷出的蒸汽封住了门洞。</p></div>
-   <section aria-label="谜题步骤图" class="states" id="states"></section>
-   <a class="next" id="next-puzzle" href="#2">下一题 · 蒸汽推动冰块 →</a>
   </aside>
  </div>
+ <section class="puzzle-analysis" aria-labelledby="analysis-heading">
+  <h3 id="analysis-heading">谜题图解</h3>
+  <div class="states" id="states"></div>
+ </section>
+ <nav class="detail-footer" aria-label="谜题导航">
+  <a class="map-return" id="back-after-steps" href="#map">← 返回工厂总图</a>
+  <a class="next" id="next-puzzle" href="#2"></a>
+ </nav>
+ </section>
 </main>
-<script type="module" src="preview.js"></script>
+<script type="module" src="preview.js?v=atlas1"></script>
 </body></html>
