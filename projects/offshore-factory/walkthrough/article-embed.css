@@ -1,0 +1,81 @@
+/* The case study hosts one live model, including when the reader enlarges it. */
+.factory-tour {
+  margin-block: 1.4rem;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  overflow-anchor: none;
+}
+.factory-tour__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.factory-tour .factory-tour__bar h3 { margin: 0; font-size: 1.1rem; }
+.factory-tour__bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding: 5px 8px;
+  color: var(--link-ink);
+  font-size: .9rem;
+  white-space: nowrap;
+}
+.factory-tour__bar button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.factory-tour__bar svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.factory-tour iframe { display: block; width: 100%; height: var(--tour-height, 840px); border: 0; background: #f8f8f2; }
+.factory-tour.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.factory-tour.is-expanded iframe { flex: 1; min-height: 0; }
+html:has(.factory-tour.is-expanded) { overflow: hidden; }
+
+/* Size the inline canvas from its column, independently of the frame's measured height. */
+.tour-embedded main { padding: 12px clamp(10px, 2vw, 22px) 16px; }
+.tour-embedded .mast, .tour-embedded .intro { display: none; }
+.tour-embedded .layout { display: block; margin-top: 12px; }
+.tour-embedded .stage { height: auto; aspect-ratio: 1.95; min-height: 280px; max-height: 570px; }
+.tour-embedded aside {
+  display: block;
+  margin-top: 14px;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+.tour-embedded aside h2 { font-size: 22px; margin-bottom: 6px; }
+.tour-embedded .place { margin-bottom: 4px; }
+.tour-embedded .observation { margin-top: 6px; border: 0; padding-top: 0; }
+.tour-embedded .states {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+  column-gap: 12px;
+  margin: 12px 0 0;
+  padding: 8px 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+.tour-embedded .states figure { display: flex; flex-direction: column; gap: 3px; margin: 0; }
+.tour-embedded .states img { order: -1; aspect-ratio: 16/9; height: auto; max-height: 105px; }
+.tour-embedded .states figcaption { align-self: start; }
+.tour-embedded .states p { margin-top: 0; }
+.tour-embedded .next { margin-top: 10px; }
+@media (min-width: 1040px) {
+  .tour-embedded.tour-wide .layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(290px, 1fr); gap: 18px; }
+  .tour-embedded.tour-wide .stage { height: max(360px, calc(100dvh - 162px)); max-height: none; aspect-ratio: auto; }
+  .tour-embedded.tour-wide aside { margin: 0; padding: 0 0 0 16px; border: 0; border-left: 1px solid var(--rule); }
+  .tour-embedded.tour-wide .states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -66,6 +66,7 @@ const puzzles = {
 };
 let viewer;
 const selected = Object.fromEntries(Object.keys(puzzles).map(id => [id,'initial']));
+const embedded = document.documentElement.classList.contains('tour-embedded');
 const readLocation = () => Object.hasOwn(puzzles, location.hash.slice(1)) ? location.hash.slice(1) : '1';
 function stateImage(id, index) {
   return 'assets/step-' + id + '-' + index + (['2','3','4'].includes(id) ? '.svg' : '.webp');
@@ -157,12 +158,24 @@ function navigate(id) {
     viewer?.reset();
     return;
   }
-  location.hash = id;
+  if (embedded) location.replace('#' + id);
+  else location.hash = id;
 }
 for (const key of Object.keys(puzzles)) element('node-' + key).onclick = () => navigate(key);
+if (embedded) {
+  for (const link of document.querySelectorAll('.floor-picker a, #next-puzzle')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) location.replace(link.hash);
+    });
+  }
+}
 element('next-puzzle').onclick = () => {
   const nav = element('tour-nav');
-  if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({block:'start'});
+  if (embedded && !document.documentElement.classList.contains('tour-wide')) {
+    window.frameElement?.closest('.factory-tour')?.scrollIntoView({block:'start'});
+  } else if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({block:'start'});
 };
 window.addEventListener('hashchange', () => show(readLocation()));
 element('reset-camera').onclick = () => viewer?.reset();
