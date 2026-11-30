@@ -1,0 +1,18 @@
+.fr-viewport{width:100%;height:100%;position:relative;isolation:isolate;overflow:hidden;background:#f3f3ed;min-width:0;min-height:0}
+.fr-viewport>canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+.fr-viewport>canvas:active{cursor:grabbing}
+.fr-viewport>canvas:focus-visible,.fr-pin:focus-visible{outline:2px solid #126862}
+.fr-markers,.fr-marker-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.fr-marker-lines line{stroke:#38605b;stroke-width:1.3;stroke-linecap:round}
+.fr-marker-lines circle{fill:#365f59;stroke:#fffdf4;stroke-width:1.3}
+.fr-marker-lines [data-pin="B"]{stroke:#925027}.fr-marker-lines circle[data-pin="B"]{fill:#ad632c;stroke:#fffdf4}
+.fr-pin{position:absolute;left:0;top:0;display:inline-flex;align-items:center;white-space:nowrap;box-sizing:border-box;color:#23423d;background:#fbfaf2f2;border:1px solid #93a79b;border-radius:4px;font:600 12px/1.1 "Microsoft YaHei",sans-serif;letter-spacing:.025em;padding:5px 7px;min-height:25px;box-shadow:0 1px 2px #35413912}
+.fr-pin[hidden]{display:none}
+button.fr-pin{pointer-events:auto;cursor:pointer}.fr-pin[aria-pressed="true"]{background:#245f58;color:white;border-color:#245f58}
+.fr-pin[data-pin="B"]{border-color:#b78357;color:#783f1d;background:#fff7e8}
+.fr-pin[data-pin="opened"]{color:#185c3b;border-color:#5f9f77;background:#f3fff5}
+.fr-viewport[data-puzzle-state="solved"] .fr-pin[data-pin="block"],.fr-pin[data-pin="inlet"]{border-color:#73a9ae;color:#245e69;background:#f3fcfc}
+@media(max-width:600px){.fr-pin{font-size:11px;padding:4px 6px;min-height:24px}}
+.fr-pin[data-pin="cross-3"],.fr-pin[data-pin="enemy-5"]{background:#fff2e1;color:#834323;border-color:#b77a48}
+.fr-viewport[data-puzzle-state="low-sealed"] .fr-pin[data-pin="jet-low-3"],.fr-viewport[data-puzzle-state="solved"] .fr-pin[data-pin^="jet-"],.fr-pin[data-pin="ray-1"]{background:#eef9f7;color:#245f66;border-color:#74a9ad}
+.fr-viewport[data-puzzle-state="solved"] .fr-pin[data-pin="climb-5"]{background:#f1faf2;color:#245c40;border-color:#85a790}
