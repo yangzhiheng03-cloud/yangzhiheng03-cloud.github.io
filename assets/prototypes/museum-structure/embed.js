@@ -23,7 +23,10 @@ for (const figure of document.querySelectorAll('[data-museum-embed]')) {
         frame.src = url.href;
       }
     }
-    if (link !== launch) stage.scrollIntoView({ block: 'center' });
+    if (link !== launch) {
+      if (location.hash !== '#' + figure.id) location.hash = figure.id;
+      stage.scrollIntoView({ block: 'center' });
+    }
     frame.focus({ preventScroll: true });
   }
   launch.addEventListener('click', openViewer);

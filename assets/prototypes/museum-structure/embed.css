@@ -1,3 +1,4 @@
+[data-museum-embed] { scroll-margin-top: 85px }
 [data-museum-embed] .museum-stage {
   position: relative;
   height: clamp(405px, 65vw, 620px);
