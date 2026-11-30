@@ -42,6 +42,11 @@
   text-underline-offset: .18em;
 }
 .museum-close { background: none; border: 0; cursor: pointer; padding: .2em 0 }
+.anchor-story figcaption .museum-shot {
+  color: var(--link-ink);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
 .anchor-story [data-museum-embed] [hidden] { display: none }
 @media (max-width: 600px) {
   .museum-stage:has(.museum-launch:not([hidden])) { height: auto; aspect-ratio: 1.15 }
