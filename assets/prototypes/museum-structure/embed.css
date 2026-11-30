@@ -1,0 +1,50 @@
+[data-museum-embed] .museum-stage {
+  position: relative;
+  height: clamp(405px, 65vw, 620px);
+  overflow: hidden;
+  background: #f2efe6;
+  border: 1px solid var(--line);
+}
+.anchor-story [data-museum-embed] .museum-launch,
+.museum-stage iframe,
+.museum-poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.museum-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.museum-prompt {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: .45em .9em;
+  background: #215956;
+  color: #fff;
+  font-weight: 650;
+  font-size: .95rem;
+}
+.museum-prompt span { margin-left: .4em }
+.museum-launch:is(:hover,:focus-visible) .museum-prompt { background: #113e3c }
+.museum-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45em 1.5em; margin: .4em 0 }
+.museum-controls a, .museum-controls button {
+  font: inherit;
+  font-size: .9rem;
+  color: var(--link-ink);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.museum-close { background: none; border: 0; cursor: pointer; padding: .2em 0 }
+.anchor-story [data-museum-embed] [hidden] { display: none }
+@media (max-width: 600px) {
+  .museum-stage:has(.museum-launch:not([hidden])) { height: auto; aspect-ratio: 1.15 }
+  .museum-poster img { object-fit: cover }
+  .museum-prompt { left: 9px; bottom: 9px }
+}
