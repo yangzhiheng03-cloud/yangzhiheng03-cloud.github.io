@@ -5,7 +5,7 @@
   const surface = stage.querySelector('.image-surface');
   const close = dialog.querySelector('[data-close]');
   const english = document.documentElement.lang === 'en';
-  const selector = surface ? 'main a[href]:has(> img)' : '.zoom,.board-zoom,.study-figure a';
+  const selector = surface ? 'main a[href]:not([data-museum-shot]):has(> img)' : '.zoom,.board-zoom,.study-figure a';
   let opener;
 
   function display(link) {

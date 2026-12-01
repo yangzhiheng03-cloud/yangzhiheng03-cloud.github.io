@@ -92,7 +92,8 @@ const chapters = [...document.querySelectorAll('.board-page,.article-section')];
 let currentChapter;
 function updateChapter() {
   const offset = document.querySelector('.bar').getBoundingClientRect().height + 55;
-  currentChapter = chapters.filter(chapter => chapter.getBoundingClientRect().top <= offset).at(-1);
+  const atEnd = window.scrollY > 0 && Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 1;
+  currentChapter = atEnd ? chapters.at(-1) : chapters.filter(chapter => chapter.getBoundingClientRect().top <= offset).at(-1);
   document.querySelectorAll('.contents a').forEach(a => {
     if (currentChapter && a.hash === '#' + currentChapter.id) a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
