@@ -1,0 +1,38 @@
+body:has(#basin-original[open]) {overflow:hidden;}
+.br-dialog::backdrop {background:#0b1412e8;}
+dialog.br-dialog {
+  box-sizing:border-box;position:fixed;inset:0;width:min(96vw,1650px);height:92vh;height:92dvh;
+  max-width:none;max-height:none;margin:auto;padding:0;overflow:hidden;border:1px solid #456455;
+  background:#11211b;color:#f4f8f2;color-scheme:dark;
+}
+.br-dialog[open] {display:grid;grid-template-rows:auto minmax(0,1fr);}
+.br-dialog .br-tools {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) 44px;
+  align-items:center;gap:14px;padding:9px 14px;border-bottom:1px solid #41574b;
+}
+.br-tools strong {font-size:.95rem;line-height:1.3;}
+.br-pages {display:flex;align-items:center;gap:4px;min-width:0;}
+.br-pages select {
+  box-sizing:border-box;width:clamp(150px,28vw,390px);height:40px;min-width:0;max-width:100%;
+  font:inherit;font-size:.89rem;padding:4px 8px;background:#162a21;color:inherit;border:1px solid #698374;
+}
+.br-tools button {display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;background:transparent;font:normal 22px/1 system-ui;color:inherit;cursor:pointer;}
+.br-tools button:disabled {opacity:.3;cursor:default;}
+.br-tools [data-br-close] {font-size:30px;}
+.br-dialog :focus-visible {outline:2px solid #a6efcd;outline-offset:-2px;}
+.br-dialog .br-stage {display:flex;min-height:0;overflow:auto;overscroll-behavior:contain;container-type:size;}
+.br-stage .br-board {
+  flex:none;display:block;width:min(100%,calc(100cqh * var(--board-ratio,1.7903)),var(--board-width,3031px));margin:auto;padding:0;
+  border:0;background:transparent;line-height:0;cursor:zoom-in;touch-action:pan-x pan-y pinch-zoom;
+}
+.br-stage .br-board[aria-pressed="true"] {width:var(--board-width,3031px);max-width:none;cursor:zoom-out;}
+.br-board img {width:100%;height:auto;display:block;cursor:inherit;}
+.rv button.rv-original-link {font-family:inherit;border:0;background:none;cursor:pointer;}
+@media(max-width:700px){
+  dialog.br-dialog {width:100%;height:100dvh;border:0;}
+  .br-dialog .br-tools {grid-template-columns:1fr 44px;gap:2px 8px;padding:4px 10px 6px;}
+  .br-tools strong {grid-row:1;grid-column:1;}
+  .br-tools [data-br-close] {grid-row:1;grid-column:2;}
+  .br-pages {grid-row:2;grid-column:1 / -1;}
+  .br-pages select {flex:1;}
+}

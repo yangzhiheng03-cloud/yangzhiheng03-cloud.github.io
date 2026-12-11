@@ -1,0 +1,50 @@
+.basin-cover-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #101915;
+}
+.basin-cover-stage iframe,.basin-gameplay-play,.basin-gameplay-play img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.basin-gameplay-play {
+  position: relative;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+}
+.basin-gameplay-play img { object-fit: cover; }
+.basin-gameplay-play span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  display: grid;
+  place-items: center;
+  width: clamp(3.4rem,6vw,4.6rem);
+  aspect-ratio: 1;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #10251fdf;
+}
+.basin-gameplay-play span::after {
+  content: "";
+  margin-left: 4px;
+  border-block: .52rem solid transparent;
+  border-left: .88rem solid white;
+}
+.basin-gameplay-play:is(:hover,:focus-visible) span { background: #174e3c; }
+.basin-gameplay-play:focus-visible,.basin-cover-stage iframe:focus-visible {
+  outline: 3px solid var(--link-ink);
+  outline-offset: 3px;
+}
+.rv .basin-cover-film figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+}
+.basin-cover-film time { font-family: var(--mono); font-variant-numeric: tabular-nums; }

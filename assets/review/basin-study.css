@@ -1,0 +1,52 @@
+.rv-basinhold #page-02 {
+  container-type: inline-size;
+}
+.rv-basinhold #page-02 > .bz-lead {
+  max-width: 32ch;
+  margin: .7em 0;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.34;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.rv-basinhold:lang(zh-CN) #page-02 > .bz-lead { max-width: 23em; }
+.bh-study-pairs { margin-top: 1.25rem; }
+.bh-study-pairs > figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 32px);
+  margin: 0;
+  padding: clamp(18px, 2.2vw, 32px) 0;
+  border-top: 1px solid var(--line);
+}
+.bh-study-pairs > figure > a,
+.bh-study-pairs > figure img { display: block; width: 100%; height: auto; }
+.bh-study-pairs > figure > figcaption {
+  margin: 0;
+  color: var(--ink);
+  font: inherit;
+}
+.rv-basinhold .bh-study-pairs h3 {
+  margin: 0 0 .55em;
+  color: var(--ink);
+  font-size: clamp(1.08rem, 1.55vw, 1.3rem);
+  line-height: 1.42;
+  letter-spacing: -.015em;
+}
+.rv-basinhold .bh-study-pairs figcaption p { margin: .5em 0 0; line-height: 1.62; }
+.rv-basinhold .bh-study-pairs .bh-study-source {
+  color: var(--link-ink);
+  font-size: .82rem;
+  font-weight: 650;
+}
+.bh-study-source cite { font-style: normal; }
+.rv-basinhold .bh-study-pairs .bh-study-legend {
+  color: var(--muted);
+  font-size: .88rem;
+}
+.bh-study-pairs > p { max-width: 64ch; }
+@container (max-width: 42rem) {
+  .bh-study-pairs > figure { grid-template-columns: 1fr; gap: 14px; }
+}

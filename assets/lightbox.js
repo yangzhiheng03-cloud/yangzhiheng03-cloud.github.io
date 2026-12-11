@@ -4,7 +4,7 @@
   const image = stage.querySelector('img');
   const surface = stage.querySelector('.image-surface');
   const close = dialog.querySelector('[data-close]');
-  const english = document.documentElement.lang === 'en';
+  const isEnglish = () => document.documentElement.lang === 'en';
   const selector = surface ? 'main a[href]:not([data-museum-shot]):has(> img)' : '.zoom,.board-zoom,.study-figure a';
   let opener;
 
@@ -25,7 +25,7 @@
   }
 
   function updateZoomLabel(expanded) {
-    const action = expanded ? (english ? 'Zoom out' : '缩小图片') : (english ? 'Zoom in' : '放大图片');
+    const action = expanded ? (isEnglish() ? 'Zoom out' : '缩小图片') : (isEnglish() ? 'Zoom in' : '放大图片');
     surface.setAttribute('aria-label', action + ' · ' + image.alt);
   }
 
@@ -53,7 +53,7 @@
     let index = 0;
     function galleryZoom(expanded) {
       stage.classList.toggle('expanded', expanded);
-      zoom.textContent = expanded ? (english ? 'Fit to screen' : '适应屏幕') : (english ? 'Actual size' : '原始大小');
+      zoom.textContent = expanded ? (isEnglish() ? 'Fit to screen' : '适应屏幕') : (isEnglish() ? 'Actual size' : '原始大小');
       stage.scrollTo(0, 0);
     }
     function step(offset) {
@@ -82,7 +82,7 @@
 
   document.addEventListener('click', event => {
     const link = event.target.closest(selector);
-    if (!link?.querySelector('img') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+    if (!link || !/\.(?:webp|png|jpe?g|svg|gif|avif)$/i.test(new URL(link.href).pathname) || !link.querySelector('img') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
     event.preventDefault();
     opener = link;
     if (surface) display(link);

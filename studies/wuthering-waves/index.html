@@ -1,39 +1,50 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鸣潮 3.0 · 拉海洛浮光林 | Klein Yang</title><link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><script defer src="/assets/portfolio.js?v=2"></script><script defer src="/assets/lightbox.js"></script><meta name="description" content="以赫尔琉斯、青实原与引日殿为线索，拆解地标、视线、移动方式和分支路线如何组织自由探索。"><meta name="theme-color" content="#101410"><link rel="canonical" href="https://yangzhiheng03-cloud.github.io/studies/wuthering-waves/"><link rel="alternate" hreflang="en" href="https://yangzhiheng03-cloud.github.io/en/studies/wuthering-waves/"><link rel="alternate" hreflang="zh-CN" href="https://yangzhiheng03-cloud.github.io/studies/wuthering-waves/"><link rel="alternate" hreflang="x-default" href="https://yangzhiheng03-cloud.github.io/en/studies/wuthering-waves/"><meta property="og:title" content="鸣潮 3.0 · 拉海洛浮光林 | Klein Yang"><meta property="og:description" content="以赫尔琉斯、青实原与引日殿为线索，拆解地标、视线、移动方式和分支路线如何组织自由探索。"><meta property="og:type" content="website"><meta property="og:image" content="https://yangzhiheng03-cloud.github.io/assets/studies/wuthering-waves-p05-2.webp"><meta property="og:url" content="https://yangzhiheng03-cloud.github.io/studies/wuthering-waves/"></head><body>
-<a class="skip" href="#main">跳到正文</a><header class="bar"><div class="shell bar-inner"><a class="brand" href="/zh/"><span class="monogram" aria-hidden="true">KY</span><span><b>杨郅恒</b><small>游戏设计学生</small></span></a><nav aria-label="网站导航"><a href="/zh/#work" >作品</a><a href="/zh/#studies" aria-current=location>游戏拆解</a><a href="/zh/#about" >关于我</a></nav><div class="settings"><div class="langs" aria-label="语言"><a href="/en/studies/wuthering-waves/" hreflang="en" data-language >EN</a><a href="/studies/wuthering-waves/" hreflang="zh-CN" data-language aria-current=page>ZH</a></div><button type="button" class="theme" data-theme-toggle aria-label="切换深色模式" title="切换深色模式" aria-pressed="false">◐</button></div></div></header>
-<main class="shell" id="main"><a class="back" href="/zh/#studies">← 游戏拆解</a><header class="study-head"><div class="study-title"><p class="kicker">游戏拆解 <i>/</i> <time datetime="2026-01">2026.01</time></p><h1>鸣潮 3.0<span>拉海洛浮光林关卡分析</span></h1><div class="tagline">开放世界 · 路线设计 · 探索节奏</div></div><figure><a class="zoom" href="/assets/studies/wuthering-waves-p05-2.webp"><img src="/assets/studies/wuthering-waves-p05-2.webp" width="1267" height="708" alt="青实原上望向引日殿" decoding="async" fetchpriority="high"></a><figcaption>青实原上望向引日殿</figcaption></figure></header><div class="doc-layout waves"><aside class="side"><details class="contents"><summary>文章目录</summary><nav aria-label="文章目录"><a href="#section-1">一、游戏循环分析</a><a href="#section-2">二、关卡进程分析</a><a href="#section-3">三、关卡指引分析</a><a href="#section-4">四、关卡总结</a><div class="route-shortcuts"><small>路线细读</small><a href="#node-1-2"><i>1.2</i>入口构图</a><a href="#node-1-12"><i>1.12</i>信标分路</a><a href="#node-1-19"><i>1.19</i>回到收集物</a></div></nav></details></aside><article class="prose">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>鸣潮 3.0 · 拉海洛浮光林｜杨郅恒</title>
+    <link rel="alternate" hreflang="en" href="/en/studies/wuthering-waves/"><link rel="alternate" hreflang="zh-CN" href="/studies/wuthering-waves/">
+    <link rel="icon" href="/assets/review/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/review/studies.css">
+    <link rel="stylesheet" href="/assets/review/review.css"><script defer src="/assets/portfolio.js"></script>
+    <link rel="stylesheet" href="/assets/lightbox.css"><script defer src="/assets/lightbox.js"></script></head>
+    <body class="rv rv-wuthering-waves"><a href="#main" class="skip">跳至正文</a>
+    <header class="bar rv-bar"><div class="shell bar-inner"><a class="brand" href="/zh/"><span class="monogram" aria-hidden="true">KY</span><b>杨郅恒</b></a>
+    <nav aria-label="主导航"><a href="/zh/#work">项目</a><a href="/zh/#studies">游戏拆解</a><a href="/archive/">总览</a><a href="/zh/#about">关于我</a></nav><div class="settings"><div class="langs"><a href="/en/studies/wuthering-waves/" hreflang="en" data-language >EN</a><a href="/studies/wuthering-waves/" hreflang="zh-CN" data-language aria-current="true">中文</a></div>
+    <button type="button" class="theme" data-theme-toggle aria-label="切换深色模式">◐</button></div></div></header><main id="main" class="shell rv-main shell"><div class="rs-study">
+        <a class="rs-back" href="/archive/?category=2">← 全部游戏拆解</a>
+        <header class="rs-head"><div class="rs-intro"><p class="rs-category">游戏拆解</p>
+        <h1>鸣潮 3.0<span>拉海洛浮光林关卡分析</span></h1><dl class="rs-facts"><div><dt>分析与写作</dt><dd>杨郅恒</dd></div><div><dt>完成时间</dt><dd><time datetime="2026-01">2026 年 1 月</time></dd></div><div><dt>呈现形式</dt><dd>路线分析与地图标注</dd></div></dl></div><figure><a class="zoom" href="/assets/studies/wuthering-waves-p05-2.webp"><img src="/assets/studies/wuthering-waves-p05-2.webp" width="1267" height="708" alt="青实原上望向引日殿" decoding="async" fetchpriority="high"></a><figcaption>青实原上望向引日殿</figcaption></figure></header>
+        <div class="rs-reader doc-layout waves"><aside class="side"><details class="contents" open><summary>文章目录</summary><nav aria-label="文章目录"><a href="#section-1">一、游戏循环分析</a><a href="#section-2">二、关卡进程分析</a><a href="#section-3">三、关卡指引分析</a><a href="#section-4">四、关卡总结</a><div class="route-shortcuts"><small>路线细读</small><a href="#node-1-2"><i>1.2</i>入口构图</a><a href="#node-1-12"><i>1.12</i>信标分路</a><a href="#node-1-19"><i>1.19</i>回到收集物</a></div></nav></details></aside><article class="prose">
 <p>简介：《鸣潮》的地图既要让玩家自由选择探索方向，又要让走上不同路线的玩家都有事情可做。我想从浮光林看两个问题：玩家走完眼前这个挑战，是怎样发现下一个目标的？喜欢直奔终点和喜欢沿途全收集的玩家，走进同一张地图，会得到怎样的体验？</p>
 <section class="article-section" id="section-1">
 <h2 id="overview">一、游戏循环分析</h2>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-01-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-01-1.webp" alt="原稿第 1 页，图 1" loading="lazy" decoding="async" width="1106" height="692"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-01-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-01-1.webp" alt="玩法循环图。将目标、挑战与奖励分为短期、中期和长期" loading="lazy" decoding="async" width="1106" height="692"></a></figure>
 <p>从长线看，玩家推进漂泊者的剧情、培养队伍；从中线看，玩家提升地图探索度、为高难挑战做准备。落实到一次短途探索，就是眼前的采集物、一场战斗、一个机关，或一段值得骑摩托穿过的路。下面看浮光林怎样把这些短线目标接起来。</p>
 </section>
 <section class="article-section" id="section-2">
 <h2 id="structure">二、关卡进程分析</h2>
 <p>浮光林分为赫尔琉斯、青实原和引日殿。周边漂浮的日树主要承载支线任务，玩法更接近线性箱庭。这里沿地面探索，看玩家怎样从赫尔琉斯进入青实原，再走到引日殿。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-01-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-01-2.webp" alt="原稿第 1 页，图 2" loading="lazy" decoding="async" width="1166" height="740"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-01-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-01-2.webp" alt="俯看树林、平原与神殿相对位置的区域地图" loading="lazy" decoding="async" width="1166" height="740"></a></figure>
 <p>三个区域各有分工：赫尔琉斯负责引入，青实原展开自由探索，引日殿作为远处一直能辨认的终点。下面分别看它们提供了哪些内容、难度怎样变化，以及玩家什么时候会放慢脚步。</p>
 <h3>1. 赫尔琉斯</h3>
 <p>这里最醒目的是巨大的环形石质建筑。营帐、花海和石环构成了一个边界清楚的过渡区，玩家先在这里熟悉新场景，再进入浮光林的主要区域。</p>
 <p>探索内容以藏宝地、采集物和小信标为主。按背景设定，这里的动物已经被驯化，经过它们时不会触发主动攻击。玩家可以把注意力放在光门和摩托上。</p>
 <p>这一段最集中的操作，是骑摩托穿过光门、收完沿线宝箱。随后玩家落进花海，刚才还在追逐的奖励变成了可以停下来看的风景。赫尔琉斯的第一个情绪高点就放在这里，其余路段留给玩家认识营地和石环。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-02-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-02-1.webp" alt="原稿第 2 页，图 1" loading="lazy" decoding="async" width="1082" height="1142"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-02-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-02-1.webp" alt="地图上的道路绕过数组聚集的标记点" loading="lazy" decoding="async" width="1082" height="1142"></a></figure>
 <h3>2. 青实原</h3>
 <p>青实原的主区域有高大的向日葵和明亮的黄绿色光线，呈现出未受虚质磁暴影响的样子。偏离主路后，场景转为紫色。玩家在遇到新的挑战之前，已经可以从色调察觉区域的变化。</p>
 <p>从大信标出发，青实原与引日殿是连在一起探索的。两条主要路线都把金色潮汐之遗放在末段，中间以战斗作节点，用收集、移动和探索挑战连接。难度在局部有起落，沿整条路线看逐渐提高。</p>
 <p>如果把其中一个挑战当成玩家重新出发的起点，完成后往往还能看到下一处收集物、可走的路或值得查看的高点。挑战之间的这种接续，让玩家可以自己选方向，也能在走完一小段后重新找到目标。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-03-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-03-1.webp" alt="原稿第 3 页，图 1" loading="lazy" decoding="async" width="1164" height="807"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-03-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-03-1.webp" alt="浮光林的收集物与挑战点分布图" loading="lazy" decoding="async" width="1164" height="807"></a></figure>
 <p>两条主路都留有进入次要区域的入口。喜欢继续往前走的玩家可以沿主路前进，想知道暗色区域里有什么的玩家也有路可以过去。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-04-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-04-1.webp" alt="原稿第 4 页，图 1" loading="lazy" decoding="async" width="1164" height="871"></a></figure>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-04-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-04-2.webp" alt="原稿第 4 页，图 2" loading="lazy" decoding="async" width="1164" height="589"></a></figure>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-05-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-05-1.webp" alt="原稿第 5 页，图 1" loading="lazy" decoding="async" width="1164" height="788"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-04-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-04-1.webp" alt="标出的路线分支通向地图东侧" loading="lazy" decoding="async" width="1164" height="871"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-04-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-04-2.webp" alt="一条弧形路线沿区域南缘延伸" loading="lazy" decoding="async" width="1164" height="589"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-05-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-05-1.webp" alt="平原中的主路及周围可探索的标记点" loading="lazy" decoding="async" width="1164" height="788"></a></figure>
 <h3>3. 引日殿</h3>
 <p>神殿上方悬着吸收光芒的圆球，主体像一本从中间打开的书，露出中央观星台。这个轮廓从远处就能辨认，也让前面路上反复出现的地标有了具体的落点。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-05-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-05-2.webp" alt="原稿第 5 页，图 2" loading="lazy" decoding="async" width="1162" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-05-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-05-2.webp" alt="神殿与上方发光球体的轮廓" loading="lazy" decoding="async" width="1162" height="650"></a></figure>
 <h3 id="pacing">4. 心流结构图</h3>
 <p>我把后文指引分析中的节奏点排在横轴上，为各点的挑战估计难度，再叠加成沿途的起伏。三张图依次给出推高指数、流程节点和青实归还之碑路线的曲线。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-06-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-06-1.webp" alt="原稿第 6 页，图 1" loading="lazy" decoding="async" width="867" height="1825"></a><figcaption>图一　推高指数图</figcaption></figure>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-07-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-07-1.webp" alt="原稿第 7 页，图 1" loading="lazy" decoding="async" width="1163" height="391"></a><figcaption>图二　浮光林流程节奏点</figcaption></figure>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-07-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-07-2.webp" alt="原稿第 7 页，图 2" loading="lazy" decoding="async" width="1163" height="841"></a><figcaption>图三　青实归还之碑路线心流结构图</figcaption></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-06-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-06-1.webp" alt="从遭遇、收集、移动与景观四类要素为探索节点计分" loading="lazy" decoding="async" width="867" height="1825"></a><figcaption>图一　推高指数图</figcaption></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-07-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-07-1.webp" alt="逐节点记录归还碑路线中的探索事件和评分" loading="lazy" decoding="async" width="1163" height="391"></a><figcaption>图二　浮光林流程节奏点</figcaption></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-07-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-07-2.webp" alt="探索节奏曲线。在 1.5 和 1.9 处分别达到 10 分和 14 分，在 1.21 处达到 21 分" loading="lazy" decoding="async" width="1163" height="841"></a><figcaption>图三　青实归还之碑路线心流结构图</figcaption></figure>
 <p>按我的游玩感受，这条路线的难度在几次回落之后继续上升。第一条路更像一段线性支线，做完也会回到青实归还之碑；第三条路的主路很短，探索量更多放在旁边的支路。下面主要沿第二条路看各个节奏点怎样衔接。</p>
 <p>这张图还少算了节点之间的距离。例如，第一次看见引日殿以后，到大信标之间有一段适合骑摩托的长路。路上没有密集地安排挑战，玩家却正好有时间熟悉新区域、准备开始探索。画节奏图时，这段骑行也应该占有长度。</p>
 </section>
@@ -42,87 +53,87 @@
 <h3>1. 路径指引</h3>
 <p>构图、指引物。走近一个节奏点时，我先看画面中最容易被注意到的物件，再看完成眼前的事以后，下一个目标出现在什么方向。浮光林反复用到了这层关系：玩家往一个地标靠近，途中又被更近的事物引到下一段路上。</p>
 <h4>赫尔琉斯指引分析</h4>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-08-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-08-1.webp" alt="原稿第 8 页，图 1" loading="lazy" decoding="async" width="1163" height="958"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-08-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-08-1.webp" alt="地图上用箭头标出这条样本路线经过的节点和方向" loading="lazy" decoding="async" width="1163" height="958"></a></figure>
 <p id="arrival"><span class="node" id="node-1-1">1.1</span> 在前往浮光林的路上，巨大的石环从周围环境中突出来。它的形状很像入口，中间却只看得见隐约的透明特效。玩家能认出这里可以进去，还看不清进去后会发生什么。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-09-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-09-1.webp" alt="原稿第 9 页，图 1" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-09-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-09-1.webp" alt="从道路望去，巨大的石环标志着入口" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
 <p><span class="node" id="node-1-2">1.2</span> 站在赫尔琉斯入口前，可以把这张画面分成三层。</p>
 <p>近景：层层升高的台阶给出前进方向，台阶尽头的开口留出负空间，让人想知道后面还有什么。</p>
 <p>中景：紫色植物和岩石建立当前区域的氛围，摩托交互物提示接下来会用到的移动方式。</p>
 <p>远景：巨大的石环框住后面的空间，告诉玩家眼前这段台阶只是入口。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-09-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-09-2.webp" alt="原稿第 9 页，图 2" loading="lazy" decoding="async" width="1163" height="646"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-09-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-09-2.webp" alt="入口处的拱形遗迹框住通往场景深处的台阶" loading="lazy" decoding="async" width="1163" height="646"></a></figure>
 <details><summary>1.3–1.8　从入口营帐，经花海到石环</summary>
 <p><span class="node" id="node-1-3">1.3</span> 穿过石头搭建的入口，道路尽头的 NPC 和带花纹的石柱把玩家引过去。对话结束后，镜头向两侧移动，近处是营帐，远一些是召唤摩托的光门。距离在这里排出了一个顺手的探索次序：先看营帐，再去光门。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-10-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-10-1.webp" alt="原稿第 10 页，图 1" loading="lazy" decoding="async" width="1163" height="649"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-10-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-10-1.webp" alt="道路尽头站着一名角色，旁边是帐篷" loading="lazy" decoding="async" width="1163" height="649"></a></figure>
 <p><span class="node" id="node-1-4">1.4</span> 骑摩托穿过光门，沿线的宝箱可以在一段连续的移动里收完。接连拿到奖励，让玩家的情绪第一次被推高。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-10-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-10-2.webp" alt="原稿第 10 页，图 2" loading="lazy" decoding="async" width="1163" height="651"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-10-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-10-2.webp" alt="蓝色光门悬在遗迹上方" loading="lazy" decoding="async" width="1163" height="651"></a></figure>
 <p id="vista"><span class="node" id="node-1-5">1.5</span> 落地后，前方是一整片花海。刚才需要盯着路线和宝箱，现在可以把目光放远，自己往花海里走。这里是进入赫尔琉斯后的第一个观景高点。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-11-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-11-1.webp" alt="原稿第 11 页，图 1" loading="lazy" decoding="async" width="1161" height="654"></a></figure>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-11-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-11-2.webp" alt="原稿第 11 页，图 2" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-11-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-11-1.webp" alt="玩家骑车经过沿途设有奖励的光门" loading="lazy" decoding="async" width="1161" height="654"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-11-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-11-2.webp" alt="通道尽头展开一片紫色花海" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
 <p><span class="node" id="node-1-6">1.6</span> 从花海调转镜头，前方有两条路。一条直接通往石环背后，目的地还看不清；另一条走向赫尔琉斯中心，路上有 NPC，尽头有建筑。大信标尚未点亮，喜欢全收集的玩家可以先去看得见的营地，想尽快知道石环后面有什么的玩家可以直接过去。两条路最后通往同一区域。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-12-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-12-1.webp" alt="原稿第 12 页，图 1" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-12-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-12-1.webp" alt="穿过花海，可以望见远处的亮点" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
 <p><span class="node" id="node-1-7">1.7</span> 花海之后，路面上只放了少量可顺手拾取的材料。玩家不用为新的密集挑战停下来，情绪在这里回落，给接下来的场景揭示留出空间。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-12-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-12-2.webp" alt="原稿第 12 页，图 2" loading="lazy" decoding="async" width="1163" height="647"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-12-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-12-2.webp" alt="花海外侧的路旁散落着材料与碎石" loading="lazy" decoding="async" width="1163" height="647"></a></figure>
 <p><span class="node" id="node-1-8">1.8</span> 石环占据了大半个画面，中央的通道通向一片空白。负空间暂时遮住了目的地，玩家开始期待穿过去之后会看见什么。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-13-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-13-1.webp" alt="原稿第 13 页，图 1" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-13-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-13-1.webp" alt="开阔地上的人物与低矮平台标记了前进的方向" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
 </details>
 <p id="reveal"><span class="node" id="node-1-9">1.9</span> 进入通道后，新区域的建筑才逐渐进入视线，原先的空白被带有科技感的部落景观填满。前方制高点把这次揭示推到高点。骑摩托经过这里时，车速也被压低了。我把这个安排理解为同时给场景加载和玩家观看留出时间。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-13-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-13-2.webp" alt="原稿第 13 页，图 2" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-14-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-14-1.webp" alt="原稿第 14 页，图 1" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-14-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-14-2.webp" alt="原稿第 14 页，图 2" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-13-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-13-2.webp" alt="石环中间框出一条背光的通道" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-14-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-14-1.webp" alt="从暗处的拱形通道可以看见明亮的出口" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-14-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-14-2.webp" alt="穿过通道后，高处的建筑从树林上方露出" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
 <p>前景：大片草地交代玩家脚下的位置。</p>
 <p>中景：巨大的向日葵占据视野，建立青实原富有生命力的印象。</p>
 <p>远景：引日殿的轮廓提示整段探索的终点。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-15-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-15-1.webp" alt="原稿第 15 页，图 1" loading="lazy" decoding="async" width="1163" height="652"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-15-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-15-1.webp" alt="观景点的近处被植被环绕，远处可以看见地标" loading="lazy" decoding="async" width="1163" height="652"></a></figure>
 <h4>青实原与引日殿指引分析</h4>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-15-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-15-2.webp" alt="原稿第 15 页，图 2" loading="lazy" decoding="async" width="1163" height="807"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-15-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-15-2.webp" alt="标有观景点及周边道路的区域地图" loading="lazy" decoding="async" width="1163" height="807"></a></figure>
 <details><summary>1.10–1.11　从引日殿远景到大信标</summary>
 <p><span class="node" id="node-1-10">1.10</span> 把视线从引日殿移回眼前，道路平直，途中没有需要停车的障碍，沿路的钩锁也在提示移动方向。玩家自然会召唤摩托往前走。随着场景音效变化，刚才看见全景时的兴奋慢慢平复，注意力回到即将展开的探索。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-16-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-16-1.webp" alt="原稿第 16 页，图 1" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-16-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-16-1.webp" alt="树林与遗迹之间留出可直接通行的道路" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
 <p><span class="node" id="node-1-11">1.11</span> 骑行一段时间后，玩家已经开始熟悉环境，但对整个区域还没有把握。这时大信标出现在道路尽头。点亮信标就能看清区域地图，玩家也从「这是什么地方」转向「接下来我想去哪里」。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-16-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-16-2.webp" alt="原稿第 16 页，图 2" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-16-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-16-2.webp" alt="阳光照亮前方地标，使其从林木间突出" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
 </details>
 <p id="choices"><span class="node" id="node-1-12">1.12</span> 以大信标为中心，有三个出发方向。它们最后都能接回之前看见的引日殿。</p>
 <p>一、开启支线任务「光的来处」，跟着任务前往头顶的浮空建筑。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-17-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-17-1.webp" alt="原稿第 17 页，图 1" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-17-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-17-1.webp" alt="支路上方可以看见悬浮的地形" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
 <p>二、前往青实归还之碑。这里是支线结束后会回到的地方，也可以用地图收集物兑换奖励，地图上有明确图标。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-17-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-17-2.webp" alt="原稿第 17 页，图 2" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-17-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-17-2.webp" alt="道路旁立着带标记的碑形设施" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
 <p>三、沿主路直接前往引日殿。这条路最快，但远处的迷雾削弱了它的吸引力，让近处可探索的目标更容易进入玩家视线。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-18-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-18-1.webp" alt="原稿第 18 页，图 1" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-18-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-18-1.webp" alt="沿直行道路望去，薄雾中可见远处轮廓" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
 <p>第一条路做完支线也会回到第二条路的目标点。下面从归还之碑这条路继续走。</p>
 <details><summary>1.13–1.17　从高处收集物到暗色区域</summary>
 <p id="vertical"><span class="node" id="node-1-13">1.13</span> 从牧者处出来，高点的收集物先吸引目光，附近的钩锁给出上去的方法。水池又压缩了骑摩托直穿的空间，让玩家转而跟着收集物登高。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-18-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-18-2.webp" alt="原稿第 18 页，图 2" loading="lazy" decoding="async" width="1163" height="648"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-18-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-18-2.webp" alt="树冠方向的亮色收集物引导视线向上" loading="lazy" decoding="async" width="1163" height="648"></a></figure>
 <p><span class="node" id="node-1-14">1.14</span> 站上高点，引日殿又回到视线中心。一近一远两个目标同时成立。</p>
 <p>近景：钩锁引向下一个终声残卷所在的位置。</p>
 <p>远景：引日殿提示这条路最终通向哪里。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-19-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-19-1.webp" alt="原稿第 19 页，图 1" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-19-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-19-1.webp" alt="近景建筑之间的空隙框出远处的神殿" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
 <p><span class="node" id="node-1-15">1.15</span> 在下一个终声残卷处，玩家会注意到紫色潮汐之遗。完成战斗挑战后，前方一头犀牛和一只麋鹿正在打架。它们的动作接过了刚才战斗留下的注意力，把人引向图中箭头所指的方向。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-19-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-19-2.webp" alt="原稿第 19 页，图 2" loading="lazy" decoding="async" width="1163" height="659"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-19-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-19-2.webp" alt="玩家下方空地上的两只动物吸引了注意" loading="lazy" decoding="async" width="1163" height="659"></a></figure>
 <p><span class="node" id="node-1-16">1.16</span> 打完犀牛，眼前出现摩托翘板和一大片可以加速的草地。玩家可以收起战斗时的注意力，换回摩托，沿地势驶向下一个探索点。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-20-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-20-1.webp" alt="原稿第 20 页，图 1" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-20-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-20-1.webp" alt="摩托车坡道从一段开阔草地上升起" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
 <p><span class="node" id="node-1-17">1.17</span> 借翘板飞过一段距离，落点已经是陌生的暗色区域。前一段明亮开阔，落地后的光线明显变暗，移动本身完成了一次场景转换。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-20-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-20-2.webp" alt="原稿第 20 页，图 2" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-20-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-20-2.webp" alt="跃过坡道后，落地区域的光线明显转暗" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
 </details>
 <p id="return"><span class="node" id="node-1-18">1.18</span> 继续骑行，会经过一处祭台。抬头能看见空洞上方的终声残卷，但骑得快时很容易从它下面穿过去。「上面有东西，暂时没拿到」就成了一个可以在回程兑现的记忆点。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-21-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-21-1.webp" alt="原稿第 21 页，图 1" loading="lazy" decoding="async" width="1163" height="652"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-21-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-21-1.webp" alt="一条低矮通道从带有收集物的岩体下穿过" loading="lazy" decoding="async" width="1163" height="652"></a></figure>
 <p><span class="node" id="node-1-19">1.19</span> 再往前有一个需要战斗和显像解谜才能开启的宝箱，玩家有了下车的理由。打完后，沿终声残卷登上高点，从这个角度才看见通往先前空洞上方的钩锁。刚才没拿到的收集物，现在有了可执行的路线。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-21-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-21-2.webp" alt="原稿第 21 页，图 2" loading="lazy" decoding="async" width="1163" height="656"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-21-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-21-2.webp" alt="倾斜的石板和发光物体标记出谜题所在的位置" loading="lazy" decoding="async" width="1163" height="656"></a></figure>
 <details><summary>1.20–1.21　从岔路挑战到殿前小信标</summary>
 <p><span class="node" id="node-1-20">1.20</span> 继续往前是岔路，左手边的金色潮汐之遗是这一段的最终挑战和奖励。引日殿正好落在挑战的背景里，让玩家意识到，走完这段路也就快到终点了。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-22-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-22-1.webp" alt="原稿第 22 页，图 1" loading="lazy" decoding="async" width="1163" height="659"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-22-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-22-1.webp" alt="明黄色的植被框出一条向上的岔路" loading="lazy" decoding="async" width="1163" height="659"></a></figure>
 <p><span class="node" id="node-1-21">1.21</span> 完成挑战后，可以沿较轻松的水路绕到引日殿正前方，解锁小信标。这条路线在殿前收束。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-22-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-22-2.webp" alt="原稿第 22 页，图 2" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-22-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-22-2.webp" alt="弯曲的水道通向前方明亮的开口" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
 </details>
 <p id="convergence"><span class="node" id="node-1-22">1.22</span> 从大信标出发的第三条路，可以直接抵达另一处金色潮汐之遗。终点挑战与第二条路相当，接下来往引日殿走的方向也很清楚。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-23-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-23-1.webp" alt="原稿第 23 页，图 1" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-23-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-23-2.webp" alt="原稿第 23 页，图 2" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-23-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-23-1.webp" alt="平原展开，露出石造遗迹与金色树冠" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-23-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-23-2.webp" alt="岩壁前的空地上设有挑战点" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
 <p><span class="node" id="node-1-23">1.23</span> 两条主路旁边还有大小不一的支路。玩家可以临时离开主路追一个目标，收完以后再找到回来的方向。</p>
 <p>先看 1.19 那处空洞的上方。抵达后可以望见引日殿背面，提前看到后续空间。这里没有继续铺很多挑战，拿完收集物就有理由回到主路。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-24-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-24-1.webp" alt="原稿第 24 页，图 1" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-24-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-24-2.webp" alt="原稿第 24 页，图 2" loading="lazy" decoding="async" width="780" height="1005"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-24-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-24-1.webp" alt="从高处望向神殿及它后方的空间" loading="lazy" decoding="async" width="1164" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-24-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-24-2.webp" alt="地图边缘的一小片额外探索点" loading="lazy" decoding="async" width="780" height="1005"></a></figure>
 <p>再看第三条路旁边的大范围探索区。直去引日殿的路虽然很短，旁边却留了足够大的支线区域。选这条路的玩家仍然可以自己决定要在这里待多久。</p>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-25-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-25-1.webp" alt="原稿第 25 页，图 1" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-25-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-25-2.webp" alt="原稿第 25 页，图 2" loading="lazy" decoding="async" width="1163" height="879"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-25-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-25-1.webp" alt="主路尽头，神殿占据了视野中心" loading="lazy" decoding="async" width="1163" height="650"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-25-2.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-25-2.webp" alt="地图上框出的可选探索区域紧邻较短的主路" loading="lazy" decoding="async" width="1163" height="879"></a></figure>
 <h3>2. 机遇指引</h3>
 <p>浮光林给了玩家足够多的路线和解法。选路时可以按自己的兴趣走，因为不同方向上都有能接续的内容，也都有值得抵达的奖励。</p>
 <h4>2.1 挑战与奖励</h4>
@@ -132,12 +143,10 @@
 </section>
 <section class="article-section" id="section-4">
 <h2 id="lessons">四、关卡总结</h2>
-<figure class="study-figure"><a href="/assets/studies/figures/waves-26-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-26-1.webp" alt="原稿第 26 页，图 1" loading="lazy" decoding="async" width="1170" height="919"></a></figure>
+<figure class="study-figure"><a href="/assets/studies/figures/waves-26-1.webp" target="_blank" rel="noopener"><img src="/assets/studies/figures/waves-26-1.webp" alt="拉海洛区域地图。浮光林在西部，从东侧有一条主要的进入路线" loading="lazy" decoding="async" width="1170" height="919"></a></figure>
 <p>浮光林只有一条主要通路连接外部区域，进入石环后，可以把它当作一个相对独立的探索空间。地标怎样出现、骑行何时加速、玩家在哪里停下来，都可以围绕这一区域自己的节奏安排。</p>
 <p>分析到这里，我想到《艾尔登法环》里的史东薇尔城。史东薇尔城之于宁姆格福，与浮光林之于拉海洛有相似之处：进入主要区域后，内部展开两条主要路线，旁边再接出支路。差别在于，玩家选较短的路时，要付出什么代价。</p>
 <p>史东薇尔城从正面走更短，但对操作的要求很高，初次进入的玩家很难直接通过。浮光林的短路线把玩家更快带到终点，末段挑战和长路线处在相近的难度上，玩家也可以先绕过挑战。这里选近路，主要改变探索的时长和内容。</p>
 <p>我认为，这和两款游戏给玩家建立的预期有关。在《鸣潮》的长线探索里，玩家习惯把看见的挑战和奖励当作自己可以逐步完成的目标。一个区域即使在地形上相对独立，也要接得上其他区域建立的难度预期。浮光林可以借鉴单机开放世界的路线变化和节奏起伏，同时把两条路的最终挑战控制在相近的水平上。</p>
 </section>
-<p class="study-end"><a class="line-link" href="/archive/?category=2">← 全部游戏拆解</a></p></article></div></main>
-<footer><div class="shell foot"><a href="/zh/">© Klein Yang</a><span>游戏设计作品集</span><a href="#main">返回顶部 ↑</a></div></footer>
-<dialog class="lightbox" aria-label="大图查看"><div class="light-head"><span id="light-caption"></span><button type="button" data-close>关闭 ×</button></div><div class="light-stage"><img alt=""></div><div class="light-controls"><button type="button" data-light-prev aria-label="上一张图片">←</button><span data-light-index></span><button type="button" data-light-next aria-label="下一张图片">→</button><button type="button" data-zoom-toggle>原始大小</button></div></dialog></body></html>
+<p class="study-end"><a class="line-link" href="/archive/?category=2">← 全部游戏拆解</a></p></article></div></div></main><footer class="rv-foot"><div class="shell"><a href="/zh/">杨郅恒</a><span>游戏设计作品集</span><a href="#main">回到顶部 ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="图片预览"><button type="button" data-close aria-label="关闭">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="放大图片"><img alt=""></button></div></dialog></body></html>

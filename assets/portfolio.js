@@ -88,7 +88,7 @@ if (toc) {
     if (small.matches && event.target.closest('a')) toc.open = false;
   });
 }
-const chapters = [...document.querySelectorAll('.board-page,.article-section')];
+const chapters = [...document.querySelectorAll('.board-page,.article-section,.folio-chapter[id],.rv-basin-intro')];
 let currentChapter;
 function updateChapter() {
   const offset = document.querySelector('.bar').getBoundingClientRect().height + 55;

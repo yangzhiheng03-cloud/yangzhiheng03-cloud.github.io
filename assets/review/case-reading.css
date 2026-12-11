@@ -1,0 +1,70 @@
+/* The project title, resources and recording share one reading width. */
+.rv .rv-project-head .rv-project-top {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-areas: "intro" "resources" "demo";
+  row-gap: 12px;
+}
+.rv-project-head .rv-project-top > div { grid-area: intro; }
+@media (min-width: 950px) {
+  .rv-project-head .rv-project-top > div {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);
+    column-gap: 4%;
+  }
+}
+.rv .case-recording { grid-area: demo; width: 100%; margin: 0; padding: 0; }
+.rv .case-recording[id] { scroll-margin-top: 54px; }
+.case-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #101915;
+  color: #fff;
+}
+.rv-city .case-stage { aspect-ratio: 16 / 10; }
+.case-stage :is(video,iframe),.rv .case-play-poster,.case-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  margin: 0;
+}
+.case-stage video { object-fit: contain; }
+.case-stage img { object-fit: cover; }
+.case-stage [hidden] { display: none !important; }
+.rv .case-play-poster { position: relative; padding: 0; }
+.case-play-poster span {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%,-50%);
+  border: 1px solid #eff9f0;
+  border-radius: 50%;
+  width: clamp(3.4rem,6vw,4.6rem);
+  aspect-ratio: 1;
+  background: #10251fdf;
+  display: grid;
+  place-items: center;
+}
+.case-play-poster span::after {
+  content: "";
+  margin-left: 4px;
+  border-block: .52rem solid transparent;
+  border-left: .88rem solid white;
+}
+.case-play-poster:is(:hover,:focus-visible) span { background: #174e3c; }
+.rv .case-recording figcaption {
+  display: flex; justify-content: space-between; gap: 1em;
+  margin: 7px 0 0; color: var(--muted); font-size: .84rem;
+}
+.case-recording time,.case-chapter-no,.case-toc-no { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.rv .case-chapter-no {
+  display: inline-block; color: var(--link-ink); margin-inline-end: .8rem;
+  vertical-align: .25em; font-size: clamp(.82rem,1.1vw,1rem); line-height: 1; letter-spacing: .02em;
+}
+.rv i.case-toc-no { display: inline-block; min-width: 1.7em; margin-inline-end: .4em; font-style: normal; font-size: .82em; }
+.rv .rv-basin-links > div { min-width: 0; }
+@media (max-width:550px) {
+  .rv .rv-basin-links { flex-wrap: wrap; gap: 0 14px; }
+  .rv .rv-basin-links > .rv-original-link { max-width: 100%; white-space: normal; }
+}

@@ -1,0 +1,143 @@
+.rs-study, .rs-archive {
+  --rs-rule: var(--line, #38554e);
+  --rs-dim: var(--muted, #93a9a2);
+  --rs-accent: var(--link-ink, #62cbb7);
+  min-width: 0;
+}
+.rs-back {
+  display: inline-block;
+  margin: 20px 0 22px;
+  padding: 8px 0;
+  color: var(--rs-dim);
+  font-size: .88rem;
+  text-decoration: none;
+}
+.rs-back:hover, .rs-back:focus-visible { color: var(--rs-accent); }
+.rs-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .87fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  margin: 0 0 clamp(36px, 5.5vw, 82px);
+  padding: clamp(20px, 3vw, 44px) 0;
+  border-block: 1px solid var(--rs-rule);
+}
+.rs-study h1, .rs-archive h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4.5vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.rs-study h1 span {
+  display: block;
+  margin-top: .5em;
+  font-size: .48em;
+  line-height: 1.25;
+  letter-spacing: -.018em;
+}
+.rs-head .lede { max-width: 53ch; margin: 1em 0 0; line-height: 1.6; }
+.rs-category {
+  margin: 0 0 .7em;
+  color: var(--rs-accent);
+  font: 650 .73rem/1.5 var(--mono, ui-monospace, monospace);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.rs-head figure { min-width: 0; margin: 0; }
+.rs-head figure img { display: block; width: 100%; height: auto; }
+.rs-head figcaption {
+  margin-top: .5em;
+  color: var(--rs-dim);
+  font-size: .8rem;
+  line-height: 1.4;
+}
+.rs-head figcaption a { text-decoration: underline; text-underline-offset: .15em; }
+.rs-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: clamp(20px, 3vw, 38px) 0 0;
+}
+.rs-facts div { min-width: 0; max-width: 27ch; }
+.rs-facts dt { color: var(--rs-dim); font-size: .78rem; }
+.rs-facts dd { margin: .15em 0 0; font-size: .94rem; line-height: 1.45; font-weight: 550; }
+.rs-study .rs-reader {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(26px, 6vw, 96px);
+  margin: 0 0 64px;
+}
+.rs-reader .side { position: sticky; top: 6.5rem; max-height: calc(100dvh - 8rem); overflow: auto; }
+.rs-reader .contents { border-top: 2px solid var(--rs-rule); padding: 9px 0; }
+.rs-reader .contents summary { cursor: pointer; font-size: .94rem; font-weight: 650; }
+.rs-reader .contents nav { display: grid; margin-top: .6rem; }
+.rs-reader .contents nav a { display: block; padding: .55rem .12rem; margin: 0; border-top: 1px solid var(--rs-rule); font-size: .86rem; line-height: 1.45; }
+.rs-reader .contents nav a:is(:hover,:focus-visible,[aria-current]) { color: var(--rs-accent); }
+.rs-reader .route-shortcuts a i { margin-right: .65em; }
+.rs-reader .prose { min-width: 0; max-width: 850px; }
+.rs-reader .prose p, .rs-reader .prose li { max-width: 70ch; line-height: 1.75; }
+.rs-reader .prose > p:first-child:not(.study-end) {
+  margin: 0 0 1.75em;
+  font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+  line-height: 1.62;
+}
+.rs-reader .article-section { padding-block: clamp(15px, 2.2vw, 32px); border-top: 1px solid var(--rs-rule); scroll-margin-top: 6rem; }
+.rs-reader .article-section h2 { margin: 0 0 .65em; font-size: clamp(1.55rem, 2.3vw, 2.3rem); line-height: 1.2; text-wrap: balance; }
+.rs-reader .article-section h3 { margin: 1.4em 0 .45em; font-size: clamp(1.12rem, 1.5vw, 1.5rem); line-height: 1.35; }
+.rs-reader .study-figure { margin: 1rem 0 1.7rem; }
+.rs-reader .study-figure img { display: block; max-width: 100%; height: auto; max-height: 650px; object-fit: contain; }
+.rs-reader .study-end { border-top: 1px solid var(--rs-rule); padding-top: 1.4rem; }
+:lang(zh) .rs-reader .prose p { max-width: 40em; line-height: 1.85; }
+:lang(zh) .rs-study h1, :lang(zh) .rs-archive h1 { line-height: 1.18; letter-spacing: -.028em; }
+.rs-archive-head {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 clamp(18px, 3vw, 40px);
+}
+.rs-archive #category-control { display: flex; align-items: center; gap: .6rem; }
+.rs-archive #category-control[hidden], .rs-archive .archive-list article[hidden] { display: none !important; }
+.rs-archive #category { min-height: 42px; padding: .4rem .65rem; }
+.rs-archive .archive-list { margin-bottom: 4rem; border-bottom: 1px solid var(--rs-rule); }
+.rs-archive .archive-list article { display: block; margin: 0; padding: 0; border: 0; border-top: 1px solid var(--rs-rule); }
+.rs-archive .rs-row {
+  display: grid;
+  grid-template-columns: 5.8rem clamp(6rem, 11vw, 10.3rem) minmax(0, 1fr) 1.5rem;
+  gap: clamp(12px, 2.4vw, 40px);
+  align-items: center;
+  padding: clamp(13px, 1.8vw, 26px) .3rem;
+  color: inherit;
+  text-decoration: none;
+}
+.rs-date { font: 580 .85rem/1.5 var(--mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; }
+.rs-thumb { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; background: var(--rs-rule); }
+.rs-entry .rs-category { margin: 0 0 .32em; }
+.rs-archive .rs-entry h2 { margin: 0; font-size: clamp(1.22rem, 2vw, 1.8rem); line-height: 1.18; letter-spacing: -.02em; }
+.rs-detail { margin: .3em 0 0; color: var(--rs-dim); font-size: .93rem; line-height: 1.5; }
+.rs-arrow { justify-self: end; font-size: 1.35rem; color: var(--rs-accent); }
+.rs-archive .rs-row:is(:hover,:focus-visible) h2 { color: var(--rs-accent); text-decoration: underline; text-underline-offset: .15em; }
+@media (max-width: 760px) {
+  .rs-head, .rs-study .rs-reader { grid-template-columns: minmax(0, 1fr); }
+  .rs-head { gap: 22px; margin-bottom: 25px; }
+  .rs-study .rs-reader { gap: 20px; }
+  .rs-reader .side { position: static; max-height: none; overflow: visible; }
+  .rs-reader .article-section { scroll-margin-top: 1rem; }
+  .rs-facts { margin-top: 22px; }
+  .rs-back { margin: 10px 0 15px; }
+  .rs-archive .rs-row {
+    grid-template-columns: clamp(4.3rem, 16vw, 6.5rem) minmax(0, 1fr) .8rem;
+    column-gap: .85rem;
+    row-gap: .22rem;
+    padding: 15px 0;
+  }
+  .rs-row .rs-date { grid-column: 2; grid-row: 1; color: var(--rs-dim); font-size: .77rem; }
+  .rs-row .rs-thumb { grid-column: 1; grid-row: 1 / 3; }
+  .rs-entry { grid-column: 2; grid-row: 2; }
+  .rs-arrow { grid-column: 3; grid-row: 1 / 3; font-size: 1rem; }
+  .rs-entry .rs-category { font-size: .68rem; }
+  .rs-detail { font-size: .84rem; }
+}

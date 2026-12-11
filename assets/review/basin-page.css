@@ -1,0 +1,22 @@
+body:has(.basin-nav-preview[open]) { overflow:hidden; }
+dialog.basin-nav-preview {
+  box-sizing:border-box; position:fixed; inset:0; margin:auto; padding:0;
+  width:min(96vw,1550px); height:92vh; height:92dvh; max-width:none; max-height:none;
+  border:1px solid #547263; background:var(--paper,#f4f6ee); overflow:hidden;
+}
+.basin-nav-preview[open] { display:grid; grid-template-rows:auto minmax(0,1fr); }
+.basin-nav-preview::backdrop { background:#0b1412df; }
+.basin-nav-preview > header {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:4px 8px 4px 18px; background:#152a20; color:#f3fcf6;
+}
+.basin-nav-preview > header button {
+  width:44px; height:44px; padding:0; border:0; background:transparent; color:inherit;
+  font:normal 30px/1 system-ui; cursor:pointer;
+}
+.basin-nav-preview > header button:focus-visible { outline:2px solid #a6efcd; outline-offset:-3px; }
+.basin-nav-frame { width:100%; height:100%; border:0; background:transparent; }
+.basin-language-status { font-size:.8rem; }
+@media (max-width:700px) {
+  dialog.basin-nav-preview { width:100%; height:100dvh; border:0; }
+}

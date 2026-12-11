@@ -1,0 +1,15 @@
+.rv-space-tower {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(18px, 3vw, 40px);
+  align-items: start;
+  margin-block: 1.2rem;
+}
+.rv-space-views { display: grid; gap: 1.25rem; }
+.rv .rv-space-tower figure { min-width: 0; margin: 0; }
+.rv-space-tower img { display: block; width: 100%; height: auto; }
+.rv-space-ground figure { align-self: start; }
+@media (max-width: 800px) {
+  .rv-space-tower { grid-template-columns: minmax(0, 1fr); }
+  .rv-space-tower > figure { width: min(100%, 400px); }
+}

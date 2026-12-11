@@ -1,0 +1,36 @@
+.rv .jam-route-notes {margin-block:1.25rem 2rem;}
+.rv .jam-route-notes details {
+  margin:0;
+  padding:0;
+  border:0;
+  border-top:1px solid var(--line);
+}
+.rv .jam-route-notes details:last-child {border-bottom:1px solid var(--line);}
+.rv .jam-route-notes summary {
+  display:list-item;
+  padding:.8rem .25rem;
+  color:var(--link-ink);
+  font-family:inherit;
+  font-weight:600;
+  font-size:1.05rem;
+  line-height:1.4;
+  cursor:pointer;
+}
+.rv .jam-route-notes summary small {
+  display:inline-block;
+  min-width:6.2em;
+  padding-inline:.35em .8em;
+  font:500 .8rem/1.5 var(--mono);
+}
+.jam-route-stops {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem 1.6rem;padding:.25rem 0 1.3rem;}
+.rv .jam-route-stops h4 {margin:.3rem 0;font-size:1rem;}
+.rv .jam-route-stops p {margin:.35em 0;}
+.rv .jam-route-stops small {color:var(--muted);}
+.rv .jam-levels {margin:1rem 0;}
+.rv .jam-levels>div {display:grid;align-items:start;gap:1.25rem;grid-template-columns:minmax(10rem,1fr) minmax(0,3fr);border-top:1px solid var(--line);padding:1.15rem 0;}
+.rv .jam-levels h3,.rv .jam-levels figure {margin:0;}
+.rv .jam-levels h3 {font-size:1.08rem;line-height:1.45;}
+.rv .jam-levels a,.rv .jam-levels img {display:block;}
+@media (max-width:800px) {
+  .rv .jam-levels>div {grid-template-columns:minmax(0,1fr);gap:.6rem;}
+}
