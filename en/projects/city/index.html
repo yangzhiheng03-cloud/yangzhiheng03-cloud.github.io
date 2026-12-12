@@ -1,40 +1,341 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The City’s Hidden Side | Klein Yang</title>
     <link rel="alternate" hreflang="en" href="/en/projects/city/"><link rel="alternate" hreflang="zh-CN" href="/projects/city/">
     <link rel="icon" href="/assets/review/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/prototypes/museum-structure/embed.css?v=3"><script defer src="/assets/prototypes/museum-structure/embed.js?v=4"></script><link rel="stylesheet" href="/assets/prototypes/city-reader/case.css"><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/assets/review/case-recording.js"></script><link rel="stylesheet" href="/assets/review/environment-reading.css">
+    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/assets/review/case-recording.js"></script><link rel="stylesheet" href="/assets/review/level-spreads.css"><link rel="stylesheet" href="/assets/review/city-routes.css?v=abe6cf3109"><script defer src="/assets/review/level-spreads.js"></script><link rel="stylesheet" href="/assets/review/city-floors.css?v=243ce32ce3"><script defer src="/assets/review/city-floors.js?v=11611b5a96"></script><script defer src="/assets/review/city-routes.js?v=64fa16d0f0"></script>
     <link rel="stylesheet" href="/assets/review/review.css"><script defer src="/assets/portfolio.js"></script>
     <link rel="stylesheet" href="/assets/lightbox.css"><script defer src="/assets/lightbox.js"></script></head>
     <body class="rv rv-city"><a href="#main" class="skip">Skip to content</a>
     <header class="bar rv-bar"><div class="shell bar-inner"><a class="brand" href="/"><span class="monogram" aria-hidden="true">KY</span><b>Klein Yang</b></a>
     <nav aria-label="Main navigation"><a href="/#work">Projects</a><a href="/#studies">Game studies</a><a href="/en/archive/">Archive</a><a href="/#about">About</a></nav><div class="settings"><div class="langs"><a href="/en/projects/city/" hreflang="en" data-language aria-current="true">EN</a><a href="/projects/city/" hreflang="zh-CN" data-language >中文</a></div>
-    <button type="button" class="theme" data-theme-toggle aria-label="Toggle dark mode">◐</button></div></div></header><main id="main" class="shell rv-main shell"><a class="back" href="/#personal-projects">← Personal Projects</a><div data-city-case><header class="rv-project-head" id="overview">
-    <div class="rv-project-top"><div><div><p class="rv-kicker">Personal project <span>/</span> Open-world exploration and stealth</p><h1>The City’s Hidden Side</h1></div><div><p class="rv-overview">The player is a student in a city affected by cognitive contamination. They scout the museum by day and return at night. The museum has six collection sites. Once the player collects at least four fragments, they can leave the museum. Purifying the fragments back at school completes the mission.</p></div></div>
-    <nav class="rv-basin-links" aria-label="Project resources"><div><a data-case-demo href="#gameplay-demo">Gameplay Demo</a></div><button type="button" class="rv-original-link" data-original-page="1" aria-haspopup="dialog" aria-controls="basin-original">Original portfolio</button></nav><figure class="case-recording" id="gameplay-demo"><div class="case-stage"><video controls playsinline preload="none" aria-label="The City’s Hidden Side · Gameplay Demo" poster="/assets/review/city-cover.webp" src="/assets/review/city-full.mp4"></video></div><figcaption><span>The district and museum blockout</span><time>7:51</time></figcaption></figure></div>
-    <dl class="rv-facts"><div><dt>Completed</dt><dd><time datetime="2026-04">2026.04</time></dd></div><div><dt>Duration</dt><dd>9 days</dd></div><div><dt>Software</dt><dd>Unreal Engine 5 · Blueprints</dd></div><div><dt>Production</dt><dd>Solo</dd></div></dl><div class="rv-credit-grid"><div><h2>My role <span>· Level design · Blueprints</span></h2><p>I designed the museum mission and its routes, built the city and museum blockouts, and implemented door and lift interactions in Blueprints.</p></div><div><h2>Design goal</h2><p>Players should be able to choose an entrance from what they saw by day and judge when another exit is worth the detour.</p></div></div></header><div class="doc-layout demo-reader city-reader"><aside class="side"><details class="contents"><summary>Chapters</summary><nav aria-label="Chapters"><a href="#design"><i class="case-toc-no">01</i>Inspiration and core loop</a><a href="#process"><i class="case-toc-no">02</i>Level design process</a><a href="#district"><i class="case-toc-no">03</i>District layout and landmarks</a><a href="#museum"><i class="case-toc-no">04</i>Museum golden route and branches</a><a href="#prototype"><i class="case-toc-no">05</i>Blockout checks and playtesting</a></nav></details></aside><article class="anchor-story"><section class="article-section city-section" id="design"><div class="rv-board-heading"><h2><span class="case-chapter-no">01</span>Inspiration and core loop</h2><button type="button" class="rv-original-link" data-original-page="2" aria-haspopup="dialog" aria-controls="basin-original">Original · p. 2</button></div><p>I wanted to see how a player learns a 500 × 500 m district through everyday activities. An errand gives you a reason to remember what a place is for, where it is and what connects to it. I gave the player a daytime role as a student, then set the night mission in the same district.</p><figure class="cc-loop"><figcaption>Core loop</figcaption><ol role="list"><li><svg class="cc-icon" viewBox="0 0 48 50" aria-hidden="true"><rect x="7" y="4" width="34" height="43" rx="2" class="cc-icon-paper"/><path d="M15 5v41 M4 13h7 M4 23h7 M4 33h7 M20 13h14 M20 20h8"/><path class="cc-icon-amber" d="m21 34 4-9 3 4-4 7-4 2Z"/></svg><strong>Scout by day</strong><span>Note guarded objects and at least two exits.</span></li><li><svg class="cc-icon" viewBox="0 0 48 50" aria-hidden="true"><path d="M14 44V6h26v38 M12 44h32"/><path class="cc-icon-green" d="m18 9 14 4v29l-14-4Z"/><path d="M2 28h22m-5-5 6 5-6 5 M28 24v3"/></svg><strong>Infiltrate at night</strong><span>Choose an entrance near a target seen earlier.</span></li><li><svg class="cc-icon" viewBox="0 0 48 50" aria-hidden="true"><path d="M7 45h36 M10 41h30"/><path class="cc-icon-paper" d="M19 5h12l-2 6h-2v4q0 2 5 5 8 4 6 10-2 6-9 8h-8q-8-2-10-8-2-7 6-11 5-3 5-5v-3h-2Z"/><path class="cc-icon-amber" d="m24 22 5 5-5 5-5-5Z"/></svg><strong>Collect fragments</strong><span>Read guard positions and choose what to take first.</span></li><li><svg class="cc-icon" viewBox="0 0 48 50" aria-hidden="true"><path d="M8 42h37 M12 41V24l14-12 15 12v17 M9 24l17-15 19 15"/><path class="cc-icon-green" d="M23 41V30h8v11"/><path d="M2 34h13m-5-4 5 4-5 4"/><path class="cc-icon-amber" d="M26 10V1l10 2-10 3"/></svg><strong>Escape and purify</strong><span>Collect at least four contaminants from the six sites, then leave. Purify them back at school to finish the mission.</span></li></ol><div class="cc-return"><span aria-hidden="true">↶</span> Return to daytime investigation</div></figure><dl class="cc-rules"><div><dt>Separate discovery from collection</dt><dd><div class="cc-transfer"><span><small>Daytime observation</small>Spot a target and nearby entrances</span><i aria-hidden="true">→</i><span><small>Nighttime decision</small>Choose a first target and entry point</span></div>Collection opens after dark, which gives daytime scouting a purpose.</dd></div><div><dt>Let the alert change the cost of a route</dt><dd><div class="cc-transfer"><span><small>Daytime observation</small>Note where two exits lead</span><i aria-hidden="true">→</i><span><small>Nighttime decision</small>Weigh the short way out against a detour</span></div>The front exit stays open. Extra guards make the familiar route riskier.</dd></div></dl></section><section class="article-section city-section" id="process"><h2><span class="case-chapter-no">02</span>Level design process</h2><p>Once I had the day and night rules, I worked backwards from a decision the museum needed to support. If a visitor could see into a staff area from the galleries, how might they approach it after dark?</p><ol class="cc-method" role="list"><li><strong>Real-world reference</strong><div><p>At the Saint Louis Art Museum I studied two uses of the same building. Visitors need a continuous exhibition route. The collection needs loading, conservation and storage. In my layout, the studio brings those uses close together.</p></div></li><li><strong>2D layout</strong><div><p>I drew the visitor and collection routes separately. The front entrance leads into the galleries, while lift E2 connects the loading bay to conservation. Daytime visitors can see the objective at the staff boundary and plan a return after dark.</p><div class="env-city-plans"><figure class="cc-circulation"><figcaption>How the two routes meet at the conservation studio</figcaption><div class="cc-lane cc-public"><b>Visitor route</b><div><span>Front entrance</span><span>Gallery junction</span><span>Gallery 7</span></div></div><div class="cc-sight"><span>Visible by day, access restricted</span></div><div class="cc-lane cc-service"><b>Collection handling</b><div><span>Loading bay</span><span>Studio</span><span>Storage</span></div></div></figure><figure><a class="zoom" href="/assets/prototypes/whitebox-en.png"><img src="/assets/prototypes/whitebox-en.webp" width="1050" height="1386" alt="Four levels share one frame of reference. The E1 shaft connects the vault level to B1." decoding="async" loading="lazy"></a><figcaption>Four levels share one frame of reference. The E1 shaft connects the vault level to B1.</figcaption></figure></div></div></li><li><strong>UE5 blockout</strong><div><p>From the player’s eye level I can check what the junction reveals and whether a door or lift leads onto a usable landing. A broken connection sends me back to the opening or landing. An unclear direction sends me back to the sightline.</p><figure class="rv-evidence-film" id="city-footage"><video controls playsinline preload="none" poster="/assets/review/city-blockout-poster.webp" aria-label="The player rounds a display plinth, follows the upper gallery, and passes through a door into the next exhibition room." src="/assets/review/city-blockout.mp4"></video><figcaption>The player rounds a display plinth, follows the upper gallery, and passes through a door into the next exhibition room.</figcaption></figure><!-- city-blockout-clip --></div></li><li><strong>Planned playtest</strong><div><p>Let a first-time player scout freely. Record their night entrance and hesitation points, then ask which daytime clue informed the choice. If they recognise the target but lose the route, revise the sightline and repeat the same task.</p></div></li></ol></section><section class="article-section city-section" id="district"><h2><span class="case-chapter-no">03</span>District layout and landmarks</h2><p>I used the relationship between the main square and its surrounding streets in Kraków’s Old Town to organise the district. On the south hill, a new player can see the museum and the school in a single view. One is the first investigation site. The other is where the night mission ends.</p><div class="city-district"><figure><a class="zoom city-map" href="/assets/prototypes/city-reader/district-en.webp"><img src="/assets/prototypes/city-reader/district-en.webp" width="1105" height="1101" alt="District plan with the hilltop plaza in the southwest, the museum to its northeast and the school north of the museum." decoding="async" loading="lazy"><span aria-hidden="true" class="city-map-pin" style="left:7%;top:76%">A</span><span aria-hidden="true" class="city-map-pin" style="left:24%;top:42%">B</span><span aria-hidden="true" class="city-map-pin" style="left:23%;top:27%">C</span></a><figcaption>District plan · 500 × 500 m</figcaption></figure><ol class="city-places"><li><b class="city-place-code" aria-hidden="true">A</b><div><h3>Hilltop plaza<small>Orient</small></h3><p>From the southern edge, use the museum’s silhouette and the school beyond it to establish a direction before descending.</p></div></li><li><b class="city-place-code" aria-hidden="true">B</b><div><h3>Museum<small>Investigate</small></h3><p>The public entrance leads into a visitor route. It gives a first-time player a reason to explore the building before the night mission.</p></div></li><li><b class="city-place-code" aria-hidden="true">C</b><div><h3>School<small>Return</small></h3><p>The school near the centre gives every museum exit a common destination once the player is back on the street.</p></div></li></ol></div><p>In the district plan, shopping on the commercial street and preparing for a night visit in the park give the student everyday reasons to move around the museum block. The 20 m main road establishes direction, 12 m streets connect the blocks, and 4 m footpaths lead to individual doors.</p><details class="city-vista-detail"><summary>Identify the landmarks in the player’s view</summary><figure><a class="zoom" style="width:min(100%, 1261px, 160.562vh)" href="/assets/prototypes/city-reader/hilltop-en.webp"><img src="/assets/prototypes/city-reader/hilltop-en.webp" width="1261" height="644" alt="From the hill the museum is the first destination, with the school behind it. The bank and church spire mark directions for later exploration." decoding="async" loading="lazy"></a><figcaption>From the hill the museum is the first destination, with the school behind it. The bank and church spire mark directions for later exploration.</figcaption></figure></details></section><section class="article-section city-section" id="museum"><h2><span class="case-chapter-no">04</span>Museum golden route and branches</h2><div class="city-route-case"><div class="city-route-read"><a class="museum-shot route-image" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=2" data-museum-shot="2" aria-label="Open capture 02 in 3D. Six spheres at the entrance introduce the collection goal."><img src="/assets/prototypes/museum-structure/captures/02.webp" width="627" height="400" alt="" loading="lazy" decoding="async"></a><div><h3>Day visit · Build a route back out</h3><p>I chose a museum because a first-time visitor already has a route to follow. Six glowing spheres in the foyer establish the number of objects. Staff draw attention to particular exhibits by stopping visitors who approach them.</p><p>The daytime task asks the player to locate the objects and note at least two exits. Knowing where an exit leads gives them a second way home if the entrance is watched at night.</p></div></div><h3 id="routes">Night entry · Learn along the public route</h3><p>I used the familiar entrance for the first infiltration so the player can concentrate on movement. Gallery 1 introduces crouching, Gallery 2 asks them to move between cover, and Gallery 3 rewards that practice with the first contaminant. The mezzanine introduces a takedown from behind before the next collection site.</p><div class="city-fork"><h4>The decision on 2F</h4><div class="city-fork-grid"><div><div class="city-fork-map" role="group" aria-label="Second-floor plan. Select a numbered capture."><svg viewBox="-30 -42 960 777" aria-hidden="true" focusable="false">
-      <path fill="#f7f2df" d="M0 0h900v600H519v103H375V600H0z"/>
-      <path fill="#d7e5d8" d="M647 0h253v374H647z"/>
-      <path fill="#dce0d5" d="M322 57h175v225H322z"/>
-      <path fill="#b2bba1" d="M322 352h70v10h-70z M425 422h72v10h-72z M546 336h10v71h-10z M546 422h10v70h-10z"/>
-      <path d="M0,0 900,0 900,600 519,600 M375,600 0,600 0,0 M375,600 375,703 519,703 519,600 M62,0 62,63 M124,0 124,63 M0,63 53,63 M62,63 117,63 M124,63 182,63 M192,0 192,101 90,101 M0,101 68,101 M322,57 497,57 497,535 553,535 M322,57 322,473 276,473 276,600 M83,282 497,282 M564,282 647,282 M129,282 129,545 M647,0 647,34 M647,69 647,568 M647,374 815,374 M861,374 900,374" stroke="#778779" stroke-width="4" fill="none"/>
-      <path d="M448 566H588V388 322L531 309V244L569 189V30" class="route-line"/>
-      <path d="M569 30H294L273 98 224 205" class="route-line route-next"/>
-      <path d="M569 30L609 51H695L760 116 797 275" class="route-line route-alt"/>
-      <path fill="#936018" d="M588 456l-12 22h24z M569 139l-12 22h24z M412 30l23-12v24z"/>
-      <path fill="#246c61" d="M687 51l-23-12v24z"/>
-    </svg><a class="museum-shot route-pin" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=18" data-museum-shot="18" style="left:49.792%;top:78.250%" aria-label="Open Gallery 5, capture 18">18</a><a class="museum-shot route-pin" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=20" data-museum-shot="20" style="left:64.375%;top:55.341%" aria-label="Open Gallery 6, capture 20">20</a><a class="museum-shot route-pin" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=22" data-museum-shot="22" style="left:62.396%;top:9.266%" aria-label="Open Junction, capture 22">22</a><a class="museum-shot route-pin" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=26" data-museum-shot="26" style="left:26.458%;top:31.789%" aria-label="Open Gallery 7, capture 26">26</a><a class="museum-shot route-pin side-pin" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=24" data-museum-shot="24" style="left:86.146%;top:40.798%" aria-label="Open Conservation studio, capture 24">24</a></div></div><ol class="city-fork-beats"><li><a class="museum-shot route-image" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=18" data-museum-shot="18" aria-label="Open capture 18 in 3D. Gallery 5"><img src="/assets/prototypes/museum-structure/captures/18.webp" width="775" height="604" alt="" loading="lazy" decoding="async"></a><div><small>18 · Gallery 5</small><strong>Use the takedown</strong><p>Several guards cover the second object. The player must find a moment to approach from behind.</p></div></li><li><a class="museum-shot route-image" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=20" data-museum-shot="20" aria-label="Open capture 20 in 3D. Gallery 6"><img src="/assets/prototypes/museum-structure/captures/20.webp" width="553" height="429" alt="" loading="lazy" decoding="async"></a><div><small>20 · Gallery 6</small><strong>Reveal the objective early</strong><p>A sightline in Gallery 6 reveals a later objective. The player can form an intention before choosing a direction.</p></div></li><li><a class="museum-shot route-image" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=22" data-museum-shot="22" aria-label="Open capture 22 in 3D. Junction"><img src="/assets/prototypes/museum-structure/captures/22.webp" width="1577" height="985" alt="" loading="lazy" decoding="async"></a><div><small>22 · Junction</small><strong>Split the public and staff routes</strong><p>One path continues through the galleries. The other reaches the rooms where staff handle the collection.</p></div></li></ol></div><div class="city-fork-choices"><div><small>Golden route</small><a class="museum-shot " href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=26" data-museum-shot="26">26 · Gallery 7 ↗</a><p>A lighter encounter leads on to the grand gallery.</p></div><div><small>Staff route</small><a class="museum-shot " href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=24" data-museum-shot="24">24 · Conservation studio ↗</a><p>Reaches the office, storage and loading bay. The object seen here cannot yet be collected on this visit.</p></div></div></div><figure id="museum-model" data-museum-embed><div class="museum-controls"><a data-museum-tour href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;tour=gold">Golden route · Second-floor galleries <span aria-hidden="true">→</span></a></div><div class="museum-stage" data-title="Interactive four-level museum model"><a class="museum-launch" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7"><span class="museum-poster"><img src="/assets/prototypes/museum-structure/overview.webp" alt="" loading="lazy" decoding="async"></span><span class="museum-prompt">Explore in 3D <span aria-hidden="true">↗</span></span></a></div><figcaption>Four levels share one frame of reference. The E1 shaft connects the vault level to B1. Choose a floor, then any numbered marker to open and enlarge its gameplay capture beside the model. Follow the E2 service lift from the loading bay (15) to the conservation studio (24).</figcaption><div class="museum-controls"><a class="museum-full" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7" target="_blank" rel="noopener">Open full-size viewer <span aria-hidden="true">↗</span></a><button class="museum-close" type="button" hidden>Close interactive view</button></div></figure><h3>Beyond the fork · Enter the staff areas</h3><p>From Gallery 7 the recommended route passes through the grand gallery. The return stair brings the player up to Gallery 8. Visiting conservation and collection storage then brings the player to the vault on 3F.</p><ul class="city-route-options"><li><strong>Enter the staff route earlier. </strong>A player who found the <a class="museum-shot " href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=15" data-museum-shot="15">loading bay</a> by day can take lift E2 to conservation. The shorter approach reaches the guards and cameras in restricted space sooner.</li><li><strong>Change the approach to Gallery 8. </strong>The guard faces Gallery 7. The <a class="museum-shot " href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=28" data-museum-shot="28">restroom shortcut</a> from 1F puts the player behind the display.</li></ul><h3 id="escape">After four objects · Leave or risk the vault</h3><p>The mission allows extraction after four of the six contaminants. Taking the vault object raises the alarm throughout the museum. I placed E1 beside the vault so that choosing this extra risk also opens a direct descent to the basement. The objective ends back at school, where the player purifies the objects.</p><div class="city-route-exit"><a class="museum-shot route-exit-shot" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=34" data-museum-shot="34"><img src="/assets/prototypes/museum-structure/captures/34.webp" width="759" height="594" alt="" loading="lazy" decoding="async"><span>34 · 3F · Vault ↗</span></a><a class="museum-shot route-exit-shot" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=37" data-museum-shot="37"><img src="/assets/prototypes/museum-structure/captures/37.webp?v=2" width="281" height="158" alt="" loading="lazy" decoding="async"><span>37 · B1 · E1 basement platform ↗</span></a></div><p class="route-return-note">A player who knows the E1 basement stop can also enter from below and reach storage and the studio in reverse order. The <a class="museum-shot " href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=40" data-museum-shot="40">E3 corridor</a> connects the south side of B1 to the ground outside.</p><details class="city-route-atlas"><summary>Capture index · 40 views on four floors</summary><figure><a class="zoom" style="width:min(100%, 1033px, 30.252vh)" href="/assets/prototypes/atlas-en.png?v=2"><img src="/assets/prototypes/atlas-en.webp?v=2" width="1033" height="2800" alt="Atlas of 40 gameplay captures." decoding="async" loading="lazy"></a><figcaption>The atlas locates all 40 views. Compare the <a class="museum-shot" data-museum-shot="15" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=15">loading bay (15)</a> with the <a class="museum-shot" data-museum-shot="24" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=24">conservation studio (24)</a> in the 3D model, or follow the connection between <a class="museum-shot" data-museum-shot="27" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=27">Gallery 8 (27)</a> and the <a class="museum-shot" data-museum-shot="28" href="/assets/prototypes/museum-structure/index.html?lang=en&amp;v=7&amp;photo=28">upper restroom shortcut (28–30)</a>.</figcaption></figure></details></div></section><section class="article-section city-section" id="prototype"><h2><span class="case-chapter-no">05</span>Blockout checks and playtesting</h2><dl class="case-review-scope" id="build-scope"><div><dt>What I built</dt><dd>In nine days I laid out the district, built the museum blockout and scripted its doors and lifts in UE5 Blueprints. I used it to check scale, sightlines and connections between floors.</dd></div><div><dt>Mission design</dt><dd>The design document covers the collection mission, the day/night transition, guard detection and pursuit, and the escalating alert.</dd></div></dl><ol class="city-checks"><li><div class="city-check-name"><small>Blockout walkthrough</small><h3>Can the player get through?</h3></div><div><p><b>Advance when</b>A continuous walk from the third-floor vault to the car park. The player can operate E1, arrive at B1 and walk off the lift without getting caught on a landing or losing the interaction.</p><p class="city-retest"><b>Revise and retest</b>If movement breaks, correct the opening, landing or trigger and repeat the same journey.</p></div></li><li><div class="city-check-name"><small>First playtest · planned</small><h3>Can the player use what they saw?</h3></div><div><p><b>Advance when</b>Record the exits noticed by day, the night entrance and any hesitation at the 2F fork. After the run, can the player point to a daytime observation that informed the choice? Either branch can meet this criterion.</p><p class="city-retest"><b>Revise and retest</b>If they remember the target but miss the turn, adjust the sightline. If either route feels equivalent, revisit its risk and reward. Retest the same decision.</p></div></li></ol></section></article></div></div><dialog id="basin-original" class="br-dialog" aria-labelledby="br-title">
-      <div class="br-tools">
-        <strong id="br-title">The City’s Hidden Side · Original portfolio</strong>
-        <div class="br-pages">
-          <button type="button" data-br-prev aria-label="Previous page">←</button>
-          <select aria-label="Portfolio page"><option value="1" data-image="/assets/review/city-original/en/page-01.webp">01 / 2 · Project introduction</option><option value="2" data-image="/assets/review/city-original/en/page-02.webp">02 / 2 · Inspiration and gameplay</option></select>
-          <button type="button" data-br-next aria-label="Next page">→</button>
+    <button type="button" class="theme" data-theme-toggle aria-label="Toggle dark mode">◐</button></div></div></header><main id="main" class="shell rv-main shell"><section class="rv-basin-intro" id="city-overview" aria-label="Project overview"><header class="rv-project-head" id="overview">
+    <div class="rv-project-top"><div><div><p class="rv-kicker">Personal project <span>/</span> Open-world level design</p><h1>The City’s Hidden Side</h1></div><div><p class="rv-overview">I built a 500 × 500 m open-world district around a four-level museum where three infiltration routes let players choose the order of their objectives.</p></div></div>
+    <section class="rv-project-info"><dl class="rv-facts"><div><dt>Completed</dt><dd><time datetime="2026-04">2026.04</time></dd></div><div><dt>Duration</dt><dd>9 days</dd></div><div><dt>Software</dt><dd>Unreal Engine 5 · Blueprints</dd></div><div><dt>Production</dt><dd>Solo</dd></div></dl><div class="rv-credit-grid"><div><h2>My role <span>· Level and mission design · Blueprints</span></h2><p>I designed the district and museum mission, built the blockout and scripted the doors and lifts in Blueprints.</p></div><div><h2>Design goal</h2><p>Give players a choice of entrances and exits so they can finish a mission and still have routes left to discover.</p></div></div></section>
+    </div></header></section><div class="doc-layout level-layout city-layout"><aside class="side"><details class="contents" open><summary>Chapters</summary><nav aria-label="Chapters"><a href="#study"><i class="case-toc-no">01</i>Design Reference</a><a href="#design"><i class="case-toc-no">02</i>Design Framework</a><a href="#draft"><i class="case-toc-no">03</i>Museum Notes</a><a href="#district"><i class="case-toc-no">04</i>District Layout</a><a href="#museum"><i class="case-toc-no">05</i>Museum Routes</a><a href="#process"><i class="case-toc-no">06</i>Entry Points</a><a href="#escape"><i class="case-toc-no">07</i>Extraction &amp; Re-entry</a></nav></details></aside><article class="anchor-story level-story"><section class="article-section level-chapter" id="study"><h2><span class="case-chapter-no">01</span>Level Design in Text</h2>
+    <div class="cy-study">
+      <figure>
+        <div class="cy-stills">
+          <img src="/assets/review/city-lee-goals.webp" alt="Goals" lang="en" width="388" height="24">
+          <img src="/assets/review/city-lee-elements.webp" alt="Elements" lang="en" width="388" height="25">
+          <img src="/assets/review/city-lee-beats.webp" alt="Gameplay Beats" lang="en" width="388" height="25">
+          <img src="/assets/review/city-lee-questions.webp" alt="Questions · Possible ways out of the first room include a crowbar or a vent." width="388" height="94">
+          <img src="/assets/review/city-lee-sequence.webp" alt="Sequence" lang="en" width="388" height="24">
         </div>
-        <button type="button" data-br-close autofocus aria-label="Close portfolio">×</button>
+        <figcaption>Steve Lee · <cite lang="en">How I design levels in text first, and why</cite><br>
+          Video stills · 01:27 / 01:31 / 01:36 / 01:41 / 01:55</figcaption>
+      </figure>
+      <div>
+        <p class="level-lead">In his demonstration, Steve Lee sketches out the player experience in words, exploring what players might do before deciding on a layout.</p>
+        <p>Questions that arise while drafting can suggest new gameplay ideas, which can in turn reshape the level.</p>
       </div>
-      <div class="br-stage" tabindex="0" aria-label="Portfolio board" role="region">
-        <button type="button" class="br-board" aria-label="Zoom in"
-         data-zoom-in="Zoom in" data-zoom-out="Zoom out" aria-pressed="false">
-          <img alt="" decoding="async">
-        </button>
+    </div></section><section class="article-section level-chapter" id="design"><h2><span class="case-chapter-no">02</span>Level Design Notes · The District</h2><div class="cy-notepad"><h3>GOALS</h3><p>I want to build an open-world district that players can explore freely.</p><p>What could players do in this district?</p><h3>ELEMENTS</h3><p>Buildings have several ways in and out, with public access by day and guards at night.</p><p>Contamination makes people value one object above everything else.</p><p>Treasures in the museum, gold in the bank, engineering plans in the factory.</p><h3>GAMEPLAY BEATS</h3><p>Look for an object that people seem unusually protective of.</p><p>Study the church from below during the day and enter from the roof at night.</p><p>Try slipping through the ducts to cross a heavily guarded part of the bank.</p><h3>QUESTIONS</h3><p>What keeps players exploring an open world?</p><p class="cy-reply">Let players finish a mission along one route, leaving entire areas to discover on another visit.</p><p>How do I give players a sense of purpose when they can go anywhere?</p><p class="cy-reply">Cast the player as a student who brings contaminated objects back to school for purification.</p><p>Which places are open to visitors by day and worth breaking into at night?</p><h3>SEQUENCE</h3><p>Explore by day and note suspicious objects, entrances and exits.</p><p>Choose a way in at night, evade the guards and collect the objects.</p><p>Leave by the chosen exit and return to school to purify the objects.</p></div></section><section class="article-section level-chapter" id="draft"><h2><span class="case-chapter-no">03</span>Museum Design Notes</h2><p class="level-lead">I chose a museum because visitors follow a set tour while exhibits enter the building by a different route.</p><div class="cy-notepad"><h3>GOALS</h3><p>Let the daytime tour teach one way in and leave other routes for players to find on later visits.</p><h3>ELEMENTS</h3><p>Visitors enter through the main doors and follow the gallery route.</p><p>Staff move exhibits from the loading bay to conservation or storage.</p><p>Display cases offer cover as guards patrol and cameras sweep the corridors.</p><h3>GAMEPLAY BEATS</h3><p>A staff member stops the player at the studio door during the tour.</p><p>Throw an object from behind a display case and cross the corridor while the camera turns toward it.</p><p>Each time the player collects a fragment, one of the glowing orbs in the lobby goes dark.</p><h3>QUESTIONS</h3><p>What spaces does a museum need besides galleries?</p><p class="cy-reply">Exhibits need a loading bay, a conservation studio, storage and a vault for the most valuable pieces.</p><p>Which staff areas could support stealth?</p><p class="cy-reply">Try following the exhibits from the loading bay to the studio, bypassing the galleries.</p><h3>SEQUENCE</h3><p>Enter through the main doors by day and note suspicious exhibits and at least two exits.</p><p>Return at night and choose an entrance and the order in which to collect the fragments.</p><p>Leave with four fragments or stay to find all six.</p><p>Taking the sixth triggers a museum-wide alert and a chase to the exit.</p></div></section><section class="article-section level-chapter" id="district"><h2><span class="case-chapter-no">04</span>District Layout &amp; Wayfinding</h2><p class="level-lead">I framed the museum and school together from the southern overlook so players could locate both their first objective and their final destination.</p>
+    <div class="cf-walk">
+      <div class="cf-switch" role="group" aria-label="3D views and floors"><button type="button" data-mode="city" aria-pressed="true">District</button><button type="button" data-mode="whole" aria-pressed="false">Museum</button><button type="button" data-mode="layers" aria-pressed="false">Exploded</button><button type="button" data-mode="B1" aria-pressed="false">B1</button><button type="button" data-mode="1F" aria-pressed="false">1F</button><button type="button" data-mode="2F" aria-pressed="false">2F</button><button type="button" data-mode="3F" aria-pressed="false">3F</button></div>
+      <div class="cy-pair">
+        <figure><div data-city-floors data-route="full">
+      <div class="cf-stage" tabindex="0" role="group" aria-label="Drag or use arrow keys to orbit. Space plays or pauses the recording.">
+        <canvas aria-hidden="true"></canvas>
+        <svg aria-hidden="true">
+          <g class="cf-path">
+            <path class="cf-under"/><path class="cf-trail"/><path class="cf-progress"/><path class="cf-transfer"/>
+            <circle class="cf-start" r="5"/><path class="cf-end" d="M-6 -6L7 0L-6 6Z"/>
+          </g>
+          <circle class="cf-marker" r="6"/>
+        </svg>
+        <div class="cf-labels"></div>
+        <span class="cf-status" role="status">Loading 3D model…</span>
       </div>
-    </dialog><nav class="rv-case-end" aria-label="More projects"><a href="/en/archive/">All work</a><a href="/en/projects/prison/"><small>Next project</small>Prison: Introductory Level →</a></nav></main><footer class="rv-foot"><div class="shell"><a href="/">Klein Yang</a><span>Game Design Portfolio</span><a href="#main">Back to top ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="Image viewer"><button type="button" data-close aria-label="Close">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="Zoom in"><img alt=""></button></div></dialog></body></html>
+      <div class="cf-tools" role="group" aria-label="3D camera">
+        <button type="button" data-action="out" aria-label="Zoom out">−</button>
+        <button type="button" data-action="in" aria-label="Zoom in">+</button>
+        <button type="button" data-action="top">Top</button>
+        <button type="button" data-action="expand" aria-pressed="false">Expand</button>
+        <button type="button" data-action="reset">Reset</button>
+      </div>
+    </div>
+          <figcaption>Rebuilt from plans. Drag to orbit or select a green marker to play the footage.</figcaption>
+        </figure>
+        <div class="cf-film">
+          <div class="cf-now"><strong></strong><button type="button" data-follow aria-pressed="true">Follow video</button></div>
+          <figure class="case-recording" id="gameplay-demo"><div class="case-stage"><video controls playsinline preload="none" aria-label="The City’s Hidden Side · Gameplay Demo" poster="/assets/prototypes/city-reader/hilltop-en.webp" src="/assets/review/city-full.mp4"></video></div><figcaption><span>UE5 walkthrough</span><span class="cf-key"><span>Covered</span><span>Ahead</span><span>Est. position</span></span><time>7:51</time></figcaption></figure>
+          <div class="cf-cues" role="group" aria-label="Locate in video and model"></div>
+        </div>
+      </div>
+    </div>
+    <div class="cy-pair cy-middle cy-district">
+      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/city-reader/district-en.webp"><img src="/assets/prototypes/city-reader/district-en.webp" alt="District plan · 500 × 500 m" loading="lazy" decoding="async" width="1105" height="1101"></a><figcaption>District plan · 500 × 500 m</figcaption></figure>
+      <div class="cy-notes">
+        <h3>Street hierarchy and access</h3>
+        <p>I used three street widths inspired by Kraków’s Main Market Square to guide players from the main avenue to individual entrances.</p>
+        <dl class="scale-list">
+          <div><dt>20 m</dt><dd>The main avenue divides the district into east and west.</dd></div>
+          <div><dt>12 m</dt><dd>Side streets offer alternate approaches to each block.</dd></div>
+          <div><dt>4 m</dt><dd>Footpaths lead to individual entrances.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="cy-pair cy-reference">
+      <figure class="level-plate"><a class="zoom" href="/assets/review/level-krakow.webp"><img src="/assets/review/level-krakow.webp" alt="Street reference · Main Market Square, Kraków. Google Maps." loading="lazy" decoding="async" width="809" height="504"></a><figcaption>Street reference · Main Market Square, Kraków. Google Maps.</figcaption></figure>
+      <figure class="cy-clip">
+      <button type="button" data-start="4" data-end="15" aria-label="Play footage · Sightline from the south plaza to the museum and school.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/01.webp" alt="Plaza outside the museum" width="830" height="324">
+        <span>Play footage</span>
+      </button>
+      <figcaption><time>00:04–00:15</time> Sightline from the south plaza to the museum and school.</figcaption>
+    </figure>
+    </div>
+    <p class="cy-observation">I placed the school at the center so players can return there for purification from the museum, bank, church or factory.</p></section><section class="article-section level-chapter" id="museum"><h2><span class="case-chapter-no">05</span>Public &amp; Service Routes</h2><p class="level-lead">I placed the conservation studio where the visitor and service routes meet.</p>
+    <div class="cy-pair cy-middle cy-reference">
+      <figure class="level-plate"><a class="zoom" href="/assets/review/level-museum-reference.webp"><img src="/assets/review/level-museum-reference.webp" alt="Floor plan reference · Saint Louis Art Museum" loading="lazy" decoding="async" width="1009" height="525"></a><figcaption>Floor plan reference · Saint Louis Art Museum</figcaption></figure>
+      <div class="cy-notes">
+        <h3>Public route · Sightlines</h3>
+        <p>Visitors can see the studio door from the second-floor balcony but can’t enter during the day.</p>
+        <h3>Service route · Shortcut discovery</h3>
+        <p>Only at night or on a return visit can players discover the E2 freight lift from the loading bay to the studio one floor above.</p>
+      </div>
+    </div>
+    <div class="level-subhead">
+      <h3>Second-floor junction · Route choice</h3>
+      <p>I left an opening in the wall of Gallery 6 so players can see their next objective before reaching the junction.</p>
+    </div>
+    <div class="cy-junction" data-current="22">
+      <div class="cy-pair">
+        <figure>
+          <div class="cy-plan">
+            <svg viewBox="-30 -45 960 785" aria-hidden="true">
+              <path class="cy-slab" d="M0,0H900V600H519V703H375V600H0Z"/>
+              <path class="cy-office" d="M647 0h253v374H647Z"/>
+              <path class="cy-fixtures" d="M322,57H497V282H322Z M322,352h71v10H322Z M425,422h72v10H425Z M546,336h10v71H546Z M546,422h10v70H546Z"/>
+              <path class="cy-walls" d="M0,0H900V600H519M375,600H0V0M375,600V703H519V600M62,0V63M124,0V63M0,63H53M62,63H117M124,63H182M192,0V101H90M0,101H68M322,57H497V535H553M322,57V473H276V600M83,282H497M564,282H647M129,282V545M647,0V34M647,69V568M647,374H815M861,374H900 M0 0H900V600H519V703H375V600H0Z"/>
+              <path class="cy-line" d="M448 566H588V322L531 309V244L569 189V30"/>
+              <path class="cy-line cy-gallery" d="M569 30H294L273 98 224 205"/>
+              <path class="cy-line cy-branch" d="M569 30L609 51H695L760 116 797 275 M760 116L802 76 870 32"/>
+              <text x="29" y="232">2F</text><text x="729" y="56">E2</text>
+              <circle r="13" cx="870" cy="32"/>
+            </svg><button type="button" data-view="20" aria-pressed="false" aria-controls="junction-photo" aria-label="20 · Gallery 6" style="left:64.38%;top:55.16%">20<span>Gallery 6</span></button><button type="button" data-view="22" aria-pressed="true" aria-controls="junction-photo" aria-label="22 · Junction" style="left:62.40%;top:9.55%">22<span>Junction</span></button><button type="button" data-view="26" aria-pressed="false" aria-controls="junction-photo" aria-label="26 · Gallery 7" style="left:26.46%;top:31.85%">26<span>Gallery 7</span></button><button type="button" data-view="24" aria-pressed="false" aria-controls="junction-photo" aria-label="24 · Studio" style="left:86.15%;top:40.76%">24<span>Studio</span></button>
+          </div>
+          <figcaption class="cy-key"><span>Visitor route</span><span>After dark · Service route</span></figcaption>
+        </figure>
+        <div id="junction-photo" aria-live="polite"><figure class="level-plate" data-shot="20" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/20.webp"><img src="/assets/prototypes/museum-structure/captures/20.webp" alt="Gallery 6" loading="lazy" width="553" height="429"></a><figcaption>UE5 view 20 · An opening frames the next objective.</figcaption></figure><figure class="level-plate" data-shot="22"><a class="zoom" href="/assets/prototypes/museum-structure/captures/22.webp"><img src="/assets/prototypes/museum-structure/captures/22.webp" alt="Junction" loading="lazy" width="1577" height="985"></a><figcaption>UE5 view 22 · The gallery route continues to Gallery 7. At night, the studio offers a second path.</figcaption></figure><figure class="level-plate" data-shot="26" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/26.webp"><img src="/assets/prototypes/museum-structure/captures/26.webp" alt="Gallery 7" loading="lazy" width="2614" height="1633"></a><figcaption>UE5 view 26 · The public route connects the main hall and the spiral stairs.</figcaption></figure><figure class="level-plate" data-shot="24" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/24.webp"><img src="/assets/prototypes/museum-structure/captures/24.webp" alt="Studio" loading="lazy" width="707" height="502"></a><figcaption>UE5 view 24 · Exploring at night or revisiting the studio can reveal the E2 freight lift.</figcaption></figure></div>
+      </div>
+      <div class="cy-picks" role="group" aria-label="Second-floor viewpoints"><button type="button" data-view="20" aria-pressed="false" aria-controls="junction-photo"><span>20</span> Gallery 6</button><button type="button" data-view="22" aria-pressed="true" aria-controls="junction-photo"><span>22</span> Junction</button><button type="button" data-view="26" aria-pressed="false" aria-controls="junction-photo"><span>26</span> Gallery 7</button><button type="button" data-view="24" aria-pressed="false" aria-controls="junction-photo"><span>24</span> Studio</button></div>
+    </div>
+    <div class="cy-evidence"><div class="cy-board" data-choice="gallery">
+      <div class="cy-picks" role="group" aria-label="Second-floor routes"><button type="button" data-path="gallery" aria-pressed="true" aria-controls="cy-junction-gallery">Visitor route</button><button type="button" data-path="studio" aria-pressed="false" aria-controls="cy-junction-studio">Service route</button></div>
+      <div class="cy-pair">
+        <figure><div data-city-floors data-route="gallery">
+      <div class="cf-stage" tabindex="0" role="group" aria-label="Drag or use arrow keys to orbit. Space plays or pauses the recording.">
+        <canvas aria-hidden="true"></canvas>
+        <svg aria-hidden="true">
+          <g class="cf-path">
+            <path class="cf-under"/><path class="cf-trail"/><path class="cf-progress"/><path class="cf-transfer"/>
+            <circle class="cf-start" r="5"/><path class="cf-end" d="M-6 -6L7 0L-6 6Z"/>
+          </g>
+          <circle class="cf-marker" r="6"/>
+        </svg>
+        <div class="cf-labels"></div>
+        <span class="cf-status" role="status">Loading 3D model…</span>
+      </div>
+      <div class="cf-tools" role="group" aria-label="3D camera">
+        <button type="button" data-action="out" aria-label="Zoom out">−</button>
+        <button type="button" data-action="in" aria-label="Zoom in">+</button>
+        <button type="button" data-action="top">Top</button>
+        <button type="button" data-action="expand" aria-pressed="false">Expand</button>
+        <button type="button" data-action="reset">Reset</button>
+      </div>
+    </div>
+          <figcaption>3D route · Drag to orbit. Click to play or pause.</figcaption>
+        </figure>
+        <div class="cy-scenes" aria-live="polite"><div id="cy-junction-gallery" data-scene="gallery" data-from="135" data-to="155"><h4>2F Gallery 6 → Junction → Gallery 7</h4><figure class="cy-clip">
+      <button type="button" data-start="135" data-end="155" aria-label="Play footage · Following the balcony to Gallery 7.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/26.webp" alt="Visitor route" width="2614" height="1633">
+        <span>Play footage</span>
+      </button>
+      <figcaption><time>02:15–02:35</time> Following the balcony to Gallery 7.</figcaption>
+    </figure></div><div id="cy-junction-studio" data-scene="studio" data-from="237.55" data-to="260" hidden><h4>2F Gallery 8 → Junction → Studio</h4><figure class="rv-evidence-film" id="city-footage"><video controls playsinline preload="none" poster="/assets/review/city-blockout-poster.webp" aria-label="Service route · Studio entrance via the Gallery 8 corridor." src="/assets/review/city-blockout.mp4"></video><figcaption>Service route · Studio entrance via the Gallery 8 corridor.</figcaption></figure></div></div>
+      </div>
+    </div></div>
+    <div class="cy-pair cy-middle cy-evidence">
+      <figure class="level-plate"><a class="zoom" href="/assets/review/level-door.png"><img src="/assets/review/level-door.png" alt="UE5 Blueprint · Interaction trigger and door rotation." loading="lazy" decoding="async" width="2048" height="555"></a><figcaption>UE5 Blueprint · Interaction trigger and door rotation.</figcaption></figure>
+      <div class="cy-notes">
+        <h3>Prototype · Door interaction</h3>
+        <p>I used a trigger volume and a Timeline to test how players approach, open and pass through the door from the balcony.</p>
+      </div>
+    </div></section><section class="article-section level-chapter" id="process"><h2><span class="case-chapter-no">06</span>Entry Points &amp; Encounter Order</h2><p class="level-lead">I designed the daytime tour to teach players the golden path for their first break-in.</p>
+    <div class="cy-comparison">
+      <table>
+        <thead><tr><th scope="col">Entry point</th><th scope="col">Nearest objective</th><th scope="col">Route trade-off</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Main entrance</th><td>1F Gallery 3</td><td>The familiar gallery route introduces crouching and moving between cover before security tightens.</td></tr>
+          <tr><th scope="row">Loading bay</th><td>2F Studio</td><td>E2 bypasses the early galleries but exposes players to more guards and cameras sooner.</td></tr>
+          <tr><th scope="row">Tunnel</th><td>3F Vault</td><td>E1 leads directly to the vault, putting the toughest stealth encounter first.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="routes"><div class="cy-board" data-choice="service">
+      <div class="cy-picks" role="group" aria-label="Entrance route"><button type="button" data-path="front" aria-pressed="false" aria-controls="cy-entry-front">Main entrance</button><button type="button" data-path="service" aria-pressed="true" aria-controls="cy-entry-service">Loading bay</button><button type="button" data-path="vault" aria-pressed="false" aria-controls="cy-entry-vault">Tunnel</button></div>
+      <div class="cy-pair">
+        <figure><div data-city-floors data-route="service">
+      <div class="cf-stage" tabindex="0" role="group" aria-label="Drag or use arrow keys to orbit. Space plays or pauses the recording.">
+        <canvas aria-hidden="true"></canvas>
+        <svg aria-hidden="true">
+          <g class="cf-path">
+            <path class="cf-under"/><path class="cf-trail"/><path class="cf-progress"/><path class="cf-transfer"/>
+            <circle class="cf-start" r="5"/><path class="cf-end" d="M-6 -6L7 0L-6 6Z"/>
+          </g>
+          <circle class="cf-marker" r="6"/>
+        </svg>
+        <div class="cf-labels"></div>
+        <span class="cf-status" role="status">Loading 3D model…</span>
+      </div>
+      <div class="cf-tools" role="group" aria-label="3D camera">
+        <button type="button" data-action="out" aria-label="Zoom out">−</button>
+        <button type="button" data-action="in" aria-label="Zoom in">+</button>
+        <button type="button" data-action="top">Top</button>
+        <button type="button" data-action="expand" aria-pressed="false">Expand</button>
+        <button type="button" data-action="reset">Reset</button>
+      </div>
+    </div>
+          <figcaption>3D route · Drag to orbit. Click to play or pause.</figcaption>
+        </figure>
+        <div class="cy-scenes" aria-live="polite"><div id="cy-entry-front" data-scene="front" data-from="56" data-to="103" hidden><h4>1F entrance → Gallery 3</h4><figure class="cy-clip">
+      <button type="button" data-start="56" data-end="103" aria-label="Play footage · Cover placement between the lobby and Gallery 3.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/08.webp" alt="Main entrance" width="590" height="522">
+        <span>Play footage</span>
+      </button>
+      <figcaption><time>00:56–01:43</time> Cover placement between the lobby and Gallery 3.</figcaption>
+    </figure></div><div id="cy-entry-service" data-scene="service" data-from="385" data-to="395"><h4><span class="cy-forward">1F loading bay → E2 → 2F studio</span><span class="cy-backward">2F studio → E2 → 1F loading bay</span></h4><figure class="cy-clip">
+      <button type="button" data-start="385" data-end="395" aria-label="Play footage · Reverse walkthrough · From the studio down to the loading bay.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/15.webp" alt="Loading bay" width="577" height="450">
+        <span>Play footage</span>
+      </button>
+      <figcaption><time>06:25–06:35</time> Reverse walkthrough · From the studio down to the loading bay.</figcaption>
+    </figure></div><div id="cy-entry-vault" data-scene="vault" data-from="344" data-to="371" hidden><h4>B1 tunnel → E1 → 3F vault landing</h4><figure class="cy-clip">
+      <button type="button" data-start="344" data-end="371" aria-label="Play footage · Ascent · Tunnel entrance to the vault floor via E1.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/37.webp" alt="Tunnel" width="281" height="158">
+        <span>Play footage</span>
+      </button>
+      <figcaption><time>05:44–06:11</time> Ascent · Tunnel entrance to the vault floor via E1.</figcaption>
+    </figure></div></div>
+      </div>
+    </div></div>
+    <div class="level-subhead">
+      <h3>Guard placement along the tour</h3>
+      <p>Mannequins mark planned guard positions in the blockout so I can compare sightlines along the visitor route.</p>
+    </div>
+    <div class="level-triptych cy-encounters">
+      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/11.webp"><img src="/assets/prototypes/museum-structure/captures/11.webp" alt="Mezzanine · A lone guard gives players room to practice approaching from behind." loading="lazy" decoding="async" width="575" height="446"></a><figcaption>Mezzanine · A lone guard gives players room to practice approaching from behind.</figcaption></figure>
+      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/18.webp"><img src="/assets/prototypes/museum-structure/captures/18.webp" alt="Gallery 5 · Approaching one guard can put players in sight of another." loading="lazy" decoding="async" width="775" height="604"></a><figcaption>Gallery 5 · Approaching one guard can put players in sight of another.</figcaption></figure>
+      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/27.webp"><img src="/assets/prototypes/museum-structure/captures/27.webp" alt="Gallery 8 · The guard faces the approach from Gallery 7." loading="lazy" decoding="async" width="2214" height="1383"></a><figcaption>Gallery 8 · The guard faces the approach from Gallery 7.</figcaption></figure>
+    </div>
+    <div class="level-subhead">
+      <h3>Local shortcut · Approach angle</h3>
+      <p>Players pass the first-floor restroom on the tour and only later discover that it leads upstairs to the back of the display in Gallery 8.</p>
+    </div>
+    <div class="cy-board" data-choice="shortcut">
+      
+      <div class="cy-pair">
+        <figure><div data-city-floors data-route="shortcut">
+      <div class="cf-stage" tabindex="0" role="group" aria-label="Drag or use arrow keys to orbit. Space plays or pauses the recording.">
+        <canvas aria-hidden="true"></canvas>
+        <svg aria-hidden="true">
+          <g class="cf-path">
+            <path class="cf-under"/><path class="cf-trail"/><path class="cf-progress"/><path class="cf-transfer"/>
+            <circle class="cf-start" r="5"/><path class="cf-end" d="M-6 -6L7 0L-6 6Z"/>
+          </g>
+          <circle class="cf-marker" r="6"/>
+        </svg>
+        <div class="cf-labels"></div>
+        <span class="cf-status" role="status">Loading 3D model…</span>
+      </div>
+      <div class="cf-tools" role="group" aria-label="3D camera">
+        <button type="button" data-action="out" aria-label="Zoom out">−</button>
+        <button type="button" data-action="in" aria-label="Zoom in">+</button>
+        <button type="button" data-action="top">Top</button>
+        <button type="button" data-action="expand" aria-pressed="false">Expand</button>
+        <button type="button" data-action="reset">Reset</button>
+      </div>
+    </div>
+          <figcaption>3D route · Drag to orbit. Click to play or pause.</figcaption>
+        </figure>
+        <div class="cy-scenes" aria-live="polite"><div id="cy-shortcut-shortcut" data-scene="shortcut" data-from="163" data-to="181"><h4>2F Gallery 8 → 1F restroom</h4><figure class="cy-clip">
+      <button type="button" data-start="163" data-end="181" aria-label="Play footage · Reverse walkthrough · Dropping through the opening to the first floor.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/30.webp" alt="2F Gallery 8 → 1F restroom" width="771" height="602">
+        <span>Play footage</span>
+      </button>
+      <figcaption><time>02:43–03:01</time> Reverse walkthrough · Dropping through the opening to the first floor.</figcaption>
+    </figure></div></div>
+      </div>
+    </div>
+    <div id="museum-model" class="cy-model-links">
+      <b>UE5 capture index · 40 viewpoints</b>
+      <div><button type="button" data-city-shot="2" aria-haspopup="dialog">Lobby</button><button type="button" data-city-shot="15" aria-haspopup="dialog">Loading bay</button><button type="button" data-city-shot="24" aria-haspopup="dialog">Conservation</button><button type="button" data-city-shot="35" aria-haspopup="dialog">E1 shaft</button>
+        <button type="button" data-city-shot="gold" aria-haspopup="dialog">Second-floor tour</button>
+      </div>
+    </div>
+    <dialog class="cy-viewer" aria-labelledby="cy-view-title">
+      <div><strong id="cy-view-title">Museum · 3D tour</strong>
+      <button type="button" class="museum-close" autofocus>Close ×</button></div>
+      <div class="museum-stage"></div>
+    </dialog></section><section class="article-section level-chapter" id="escape"><h2><span class="case-chapter-no">07</span>Extraction &amp; Re-entry</h2><p class="level-lead">Collecting all six is an optional challenge for players who know the layout well enough to plan backward from their preferred exit.</p>
+    <div class="cy-pair cy-thresholds">
+      <div><b>4 / 6</b><strong>Extraction available</strong>
+        <p>Players can extract with four or five fragments and complete the mission by purifying them at school.</p></div>
+      <div><b>6 / 6</b><strong>Museum-wide alert</strong>
+        <p>Only the sixth fragment triggers the alert, sending extra guards to the main exit and reinforcements in from the lobby and staff wing.</p></div>
+    </div>
+    <div class="level-subhead">
+      <h3>E1 · A two-way connection</h3>
+      <p>The E1 shaft beside the vault gives players a quick escape through the basement tunnel and a lift back to the third floor on a return visit.</p>
+    </div>
+    <div class="cy-exit" id="escape-route"><div class="cy-board" data-choice="escape">
+      <div class="cy-picks" role="group" aria-label="E1 direction"><button type="button" data-path="escape" aria-pressed="true" aria-controls="cy-exit-escape">Exit · Down</button><button type="button" data-path="vault" aria-pressed="false" aria-controls="cy-exit-vault">Return · Up</button></div>
+      <div class="cy-pair">
+        <figure><div data-city-floors data-route="escape">
+      <div class="cf-stage" tabindex="0" role="group" aria-label="Drag or use arrow keys to orbit. Space plays or pauses the recording.">
+        <canvas aria-hidden="true"></canvas>
+        <svg aria-hidden="true">
+          <g class="cf-path">
+            <path class="cf-under"/><path class="cf-trail"/><path class="cf-progress"/><path class="cf-transfer"/>
+            <circle class="cf-start" r="5"/><path class="cf-end" d="M-6 -6L7 0L-6 6Z"/>
+          </g>
+          <circle class="cf-marker" r="6"/>
+        </svg>
+        <div class="cf-labels"></div>
+        <span class="cf-status" role="status">Loading 3D model…</span>
+      </div>
+      <div class="cf-tools" role="group" aria-label="3D camera">
+        <button type="button" data-action="out" aria-label="Zoom out">−</button>
+        <button type="button" data-action="in" aria-label="Zoom in">+</button>
+        <button type="button" data-action="top">Top</button>
+        <button type="button" data-action="expand" aria-pressed="false">Expand</button>
+        <button type="button" data-action="reset">Reset</button>
+      </div>
+    </div>
+          <figcaption>3D route · Drag to orbit. Click to play or pause.</figcaption>
+        </figure>
+        <div class="cy-scenes" aria-live="polite"><div id="cy-exit-escape" data-scene="escape" data-from="310" data-to="339"><h4>3F vault → E1 → B1 tunnel</h4><figure class="cy-clip">
+      <button type="button" data-start="310" data-end="339" aria-label="Play footage · Descent · E1 shaft to street level via the tunnel ramp.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/35.webp" alt="Exit · Down" width="484" height="272">
+        <span>Play footage</span>
+      </button>
+      <figcaption><time>05:10–05:39</time> Descent · E1 shaft to street level via the tunnel ramp.</figcaption>
+    </figure></div><div id="cy-exit-vault" data-scene="vault" data-from="344" data-to="371" hidden><h4>B1 tunnel → E1 → 3F vault landing</h4><figure class="cy-clip">
+      <button type="button" data-start="344" data-end="371" aria-label="Play footage · Ascent · Tunnel entrance to the vault floor via E1.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/37.webp" alt="Return · Up" width="281" height="158">
+        <span>Play footage</span>
+      </button>
+      <figcaption><time>05:44–06:11</time> Ascent · Tunnel entrance to the vault floor via E1.</figcaption>
+    </figure></div></div>
+      </div>
+    </div></div>
+    <div class="cy-pair cy-middle cy-evidence" id="prototype">
+      <figure class="level-plate"><a class="zoom" href="/assets/review/level-lift.png"><img src="/assets/review/level-lift.png" alt="UE5 Blueprint · A Timeline controls the lift platform’s height." loading="lazy" decoding="async" width="2048" height="847"></a><figcaption>UE5 Blueprint · A Timeline controls the lift platform’s height.</figcaption></figure>
+      <div class="cy-notes" id="build-scope">
+        <h3>Blockout test · Route connectivity</h3>
+        <p>I tested both directions in UE5, confirming that the shaft, ramp and lift form a continuous route between the vault floor and the street.</p>
+        <h3>Planned playtest · Route recall</h3>
+        <p>I plan to invite players who escaped via E1 to return without entrance prompts, then record which entrance they choose and where they pause to reorient.</p>
+      </div>
+    </div>
+    <p class="cy-scope">Prototype scope · I built the district, museum, doors and lifts in UE5, while the day–night cycle, collection, guard behavior, pursuit and purification remain in the mission design.</p>
+    <p class="cy-credits">I used UE5, Blockout Tools and Game Animation Sample, with AI assistance for early ideas, scale references and research organization.</p></section></article></div></main><footer class="rv-foot"><div class="shell"><a href="/">Klein Yang</a><span>Game Design Portfolio</span><a href="#main">Back to top ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="Image viewer"><button type="button" data-close aria-label="Close">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="Zoom in"><img alt=""></button></div></dialog></body></html>

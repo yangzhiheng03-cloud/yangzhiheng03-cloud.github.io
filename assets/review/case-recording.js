@@ -24,12 +24,14 @@
     if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a');
     if (!link) return;
-    if (link.matches('[data-case-demo]')) {
+    if (link.matches('[data-case-demo],[data-case-time]')) {
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(null, '', link.hash);
       figure.scrollIntoView({block:'start', behavior:'instant'});
-      if (video) video.play().catch(() => video.focus({preventScroll:true}));
-      else showEmbed(poster);
+      if (video) {
+        if (link.hasAttribute('data-case-time')) video.currentTime = Number(link.dataset.caseTime);
+        video.play().catch(() => video.focus({preventScroll:true}));
+      } else showEmbed(poster);
     } else if (link === poster || link.hasAttribute('data-case-game')) {
       event.preventDefault();
       showEmbed(link);
@@ -48,28 +50,39 @@
       if (!other.paused) other.pause();
     });
   }, true);
-  // Carry the time of a local walkthrough across an explicit language change.
+  // Both dubs use the same timeline, including the short puzzle excerpt.
   if (video) {
-    const stateKey = 'case-film:' + video.getAttribute('src');
-    document.querySelectorAll('[data-language]:not([aria-current])').forEach(link => {
-      link.addEventListener('click', event => {
-        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !video.currentTime) return;
-        try {
-          sessionStorage.setItem(stateKey, JSON.stringify({path:link.pathname,time:video.currentTime,
-            playing:!video.paused,muted:video.muted,volume:video.volume,rate:video.playbackRate}));
-        } catch {}
-      });
+    const excerpt = document.querySelector('#factory-footage video');
+    const stateKey = 'case-film:' + (excerpt ? 'offshore-factory' : video.getAttribute('src'));
+    let current = video;
+    excerpt?.addEventListener('play', () => { current = excerpt; });
+    video.addEventListener('play', () => { current = video; });
+    document.addEventListener('click', event => {
+      const link = event.target.closest('[data-language]:not([aria-current])');
+      if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !current.currentTime) return;
+      // Keep the visible player in view after the chapter navigation sets its hash.
+      if (excerpt) {
+        const rect = current.getBoundingClientRect();
+        if (rect.top < innerHeight && rect.bottom > 100) link.hash = current.closest('figure').id;
+      }
+      try {
+        sessionStorage.setItem(stateKey, JSON.stringify({path:link.pathname,clip:current === excerpt,time:current.currentTime,
+          playing:!current.paused,muted:current.muted,volume:current.volume,rate:current.playbackRate,
+          captions:current.textTracks[0]?.mode}));
+      } catch {}
     });
     try {
       const saved = JSON.parse(sessionStorage.getItem(stateKey));
       sessionStorage.removeItem(stateKey);
       if (saved?.path === location.pathname && Number.isFinite(saved.time)) {
-        video.preload = 'metadata';
-        video.currentTime = saved.time;
-        video.muted = saved.muted;
-        video.volume = saved.volume;
-        video.playbackRate = saved.rate;
-        if (saved.playing) video.play().catch(() => {});
+        if (saved.clip && excerpt) current = excerpt;
+        current.preload = 'metadata';
+        current.currentTime = saved.time;
+        current.muted = saved.muted;
+        current.volume = saved.volume;
+        current.playbackRate = saved.rate;
+        if (saved.captions && current.textTracks[0]) current.textTracks[0].mode = saved.captions;
+        if (saved.playing) current.play().catch(() => {});
       }
     } catch {}
   }
