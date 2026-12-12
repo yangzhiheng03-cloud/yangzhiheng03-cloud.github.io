@@ -212,7 +212,7 @@ function makeImpactPuzzle(scene,model,spec,guide,texture) {
   });
   const trace=guide(ink,[start.toArray(),...descent],rust,{dashed:true,width:2.7,dash:.32,gap:.21});
   const impactCircle=groundRing(ink,[end.x,ground.y,end.z],.8,rust,guide);
-  const frozen=new MeshStandardMaterial({color:0x4fbac7,roughness:.33,emissive:0x10363e});
+  const frozen=new MeshStandardMaterial({side:DoubleSide,color:0x4fbac7,roughness:.33,emissive:0x10363e});
   const surfaces=[];block.traverse(m=>{if(m.isMesh)surfaces.push([m,m.material]);});
   const bPin=pin('drop-5','高处落物',spec.blockStart,[1,-1]);
   const ePin=pin('enemy-5','高温机器人',spec.enemy,[-1,1]);

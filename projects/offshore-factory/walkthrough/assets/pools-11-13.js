@@ -1,4 +1,4 @@
-import { Group, MeshStandardMaterial, Vector3 } from './three-vendor.js';
+import { DoubleSide, Group, MeshStandardMaterial, Vector3 } from './three-vendor.js';
 import { ueToWorld as w } from './factory-route.js';
 import { groundRing, makePort, pin, scaleFigure, vapourTexture } from './five-states.js';
 import { frozenSwimmer } from './pool-player.js';
@@ -80,7 +80,7 @@ function bridgePool(scene,model,guide) {
   const [start,edge,end]=path([[-4210,-4730,-1840],[-4360,-4730,-1840],[-4445,-4730,-2344]]);
   const blockCenter=new Vector3(),surfaces=[];
   block.traverse(o=>{if(o.isMesh)surfaces.push([o,o.material]);});
-  const frost=new MeshStandardMaterial({color:0xc9edf3,roughness:.3,emissive:0x225963});
+  const frost=new MeshStandardMaterial({side:DoubleSide,color:0xc9edf3,roughness:.3,emissive:0x225963});
   const fall=line(ink,guide,[start,edge,end],ochre,{dashed:true,width:2.8,dash:.32,gap:.22});
   const route=path([[-4435,-4185,-2400],[-4445,-4240,-2375],[-4445,-4310,-2294],[-4445,-5145,-2294]]);
   const from=route.at(-1),other=V(w(-4445,-5470,-2400));

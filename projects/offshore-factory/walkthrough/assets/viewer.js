@@ -107,18 +107,14 @@ function markers(pane, navigate, puzzles) {
   }
   const projected = new Vector3();
   return function place(camera, width, height, current, puzzle) {
-    const origin = pane.getBoundingClientRect();
-    const used = Array.from(pane.closest('#stage')?.querySelectorAll('.tools,.state-switch') || [], el => {
-      const r=el.getBoundingClientRect();
-      return {left:r.left-origin.left,top:r.top-origin.top,right:r.right-origin.left,bottom:r.bottom-origin.top};
-    });
+    const visible = [];
     for (const item of items) {
       const {tag, line, dot} = item;
       const active = current==='2' || current==='4';
       const inMode = (item.puzzleId===current && item.hint.show) || (item.id==='B' && (active || current==='overview')) || (item.id==='2' && current==='2') ||
         (current==='overview' && (item.id==='2' || item.id==='4')) || (item.id==='lift' && current==='4') ||
         (active && item.id==='block') || (current==='4' && item.id==='opened' && puzzle.progress>.97) ||
-        (current==='4' && item.id==='inlet' && width>=600);
+        (current==='4' && item.id==='inlet');
       if (item.hint && item.text!==item.hint.text) {
         item.text=item.hint.text;
         tag.textContent=modelText(item.text);
@@ -141,13 +137,19 @@ function markers(pane, navigate, puzzles) {
       line.style.display = dot.style.display = valid ? '' : 'none';
       if (!valid) continue;
       if (tag.tagName === 'BUTTON') tag.setAttribute('aria-pressed', String(item.id === current));
-      const x = (projected.x * 0.5 + 0.5) * width;
-      const y = (0.5 - projected.y * 0.5) * height;
+      item.x = (projected.x * 0.5 + 0.5) * width;
+      item.y = (0.5 - projected.y * 0.5) * height;
+      visible.push(item);
+    }
+    // Reserve all dots and place long labels first while both sides are still free.
+    const used = visible.map(({x,y}) => ({left:x-4,top:y-4,right:x+4,bottom:y+4}));
+    visible.sort((a,b)=>b.tag.offsetWidth-a.tag.offsetWidth);
+    for (const {x,y,tag,line,dot,side,id} of visible) {
       const tw = tag.offsetWidth, th = tag.offsetHeight;
-      const [sx, sy] = item.side;
+      const [sx, sy] = side;
       let best;
       for (const [dx,dy] of [[sx,sy],[-sx,sy],[sx,-sy],[-sx,-sy]]) {
-        for (const length of (item.id === 'B' ? [30, 48, 70] : [18, 42, 66])) {
+        for (const length of [id === 'B' ? 30 : 14, 42, 70, 98, 126]) {
           const left = MathUtils.clamp(x + (dx < 0 ? -tw-length : length), 5, Math.max(5, width-tw-5));
           const top = MathUtils.clamp(y + (dy < 0 ? -th-length : length), 6, Math.max(6, height-th-6));
           let cost = length + (dx===sx ? 0 : 7) + (dy===sy ? 0 : 7);
@@ -229,7 +231,8 @@ function makePuzzle(scene, model, spec, id) {
     makeGuide(steam,[a.toArray(),b.toArray()],0xb96532,{width:2.6});
   }
   let frozen=false, wasGhosted=false;
-  const puzzle={progress:0,state:'initial',stops:{initial:0,solved:1},duration:820,marker:start.clone(),gapMarker};
+  const stops=id==='4'?{initial:0,pushing:.55,solved:1}:{initial:0,solved:1};
+  const puzzle={progress:0,state:'initial',stops,duration:820,marker:start.clone(),gapMarker};
   puzzle.paint=(t,active,ghosted=false)=>{
     puzzle.progress=t;
     guides.visible=active;
@@ -301,6 +304,17 @@ export async function createFactoryViewer(container, { onStatus, onInteract, onN
   scene.add(model);
   const camera = new OrthographicCamera(-50,50,50,-50,0.05,1200);
   const controls = new OrbitControls(camera,canvas);
+  // OrbitControls locks touch and wheel input even when the reader only wants to scroll.
+  canvas.style.removeProperty('touch-action');
+  function keepReading(event) {
+    if (!container.matches('.study-viewport') && !document.documentElement.matches('.tour-embedded:not(.tour-wide)')) return;
+    if (event.type === 'wheel' ? !event.ctrlKey && !event.metaKey :
+        event.pointerType === 'touch' && !stage.classList.contains('fr-touch')) {
+      event.stopImmediatePropagation();
+    }
+  }
+  const gestures = ['wheel','pointerdown','pointercancel'];
+  for (const type of gestures) canvas.addEventListener(type,keepReading,{capture:true,passive:true});
   controls.enableDamping = false;
   controls.screenSpacePanning = true;
   controls.rotateSpeed = 0.78;
@@ -362,7 +376,7 @@ export async function createFactoryViewer(container, { onStatus, onInteract, onN
     }
     camera.updateMatrixWorld(true);
     renderer.render(scene,camera);
-    place(camera,width,height,mode,puzzles[mode]);
+    if(!overlay.hidden) place(camera,width,height,mode,puzzles[mode]);
   }
   function applyLayers() {
     const readingRoute=mode==='4' || mode==='1';
@@ -394,7 +408,6 @@ export async function createFactoryViewer(container, { onStatus, onInteract, onN
     const puzzle=puzzles[mode];
     if(!puzzle||dead||!Object.hasOwn(puzzle.stops,state))return;
     const to=puzzle.stops[state];
-    if(!immediate)transition=null;
     if(puzzle.state===state && !immediate)return;
     puzzle.state=state;
     stage.dataset.puzzleState=state;
@@ -464,6 +477,7 @@ export async function createFactoryViewer(container, { onStatus, onInteract, onN
   const ro=new ResizeObserver(resize);ro.observe(stage);resize();focus('overview',{immediate:true});
   function dispose(){
     if(dead)return;dead=true;cancelAnimationFrame(frame);ro.disconnect();
+    for (const type of gestures) canvas.removeEventListener(type,keepReading,true);
     controls.removeEventListener('start',beginFree);controls.removeEventListener('change',requestDraw);
     canvas.removeEventListener('keydown',onKey);controls.dispose();
     Object.values(puzzles).forEach(p=>p.dispose?.());
@@ -473,5 +487,9 @@ export async function createFactoryViewer(container, { onStatus, onInteract, onN
     sun.shadow.dispose();renderer.dispose();stage.remove();
   }
   onStatus?.('ready',modelText('工厂模型已加载。'));
-  return {focus,setState,reset:()=>focus(mode),zoomBy,dispose};
+  return {
+    focus,setState,reset:()=>focus(mode),zoomBy,dispose,
+    setTouchEnabled(enabled) { stage.classList.toggle('fr-touch',enabled); },
+    setLabelsVisible(visible) { overlay.hidden=!visible; if(visible) requestDraw(); }
+  };
 }

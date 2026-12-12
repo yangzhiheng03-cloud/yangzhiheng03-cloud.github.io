@@ -1,32 +1,468 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Offshore Factory | Klein Yang</title>
     <link rel="alternate" hreflang="en" href="/en/projects/offshore-factory/"><link rel="alternate" hreflang="zh-CN" href="/projects/offshore-factory/">
     <link rel="icon" href="/assets/review/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/projects/offshore-factory/walkthrough/article-embed.css"><script defer src="/projects/offshore-factory/walkthrough/article-embed.js"></script><link rel="stylesheet" href="/assets/factory-editorial/concept-map.css"><link rel="stylesheet" href="/assets/factory-bits/chapters.css"><link rel="stylesheet" href="/assets/factory-case/case.css"><script type="module" src="/assets/factory-bits/chapters.js"></script><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/assets/review/case-recording.js"></script><link rel="stylesheet" href="/assets/review/environment-reading.css">
+    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/projects/offshore-factory/walkthrough/article-embed.css?v=47aed923c3d0"><script defer src="/projects/offshore-factory/walkthrough/article-embed.js?v=47aed923c3d0"></script><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/projects/offshore-factory/walkthrough/recording.js?v=47aed923c3d0"></script><link rel="stylesheet" href="/assets/review/level-spreads.css?v=47aed923c3d0"><link rel="stylesheet" href="/assets/review/factory-plan.css?v=47aed923c3d0"><script defer src="/assets/review/level-spreads.js"></script><link rel="stylesheet" href="/projects/offshore-factory/walkthrough/assets/viewer.css?v=47aed923c3d0"><script type="module" src="/projects/offshore-factory/walkthrough/story.js?v=47aed923c3d0"></script>
     <link rel="stylesheet" href="/assets/review/review.css"><script defer src="/assets/portfolio.js"></script>
     <link rel="stylesheet" href="/assets/lightbox.css"><script defer src="/assets/lightbox.js"></script></head>
     <body class="rv rv-offshore-factory"><a href="#main" class="skip">Skip to content</a>
     <header class="bar rv-bar"><div class="shell bar-inner"><a class="brand" href="/"><span class="monogram" aria-hidden="true">KY</span><b>Klein Yang</b></a>
     <nav aria-label="Main navigation"><a href="/#work">Projects</a><a href="/#studies">Game studies</a><a href="/en/archive/">Archive</a><a href="/#about">About</a></nav><div class="settings"><div class="langs"><a href="/en/projects/offshore-factory/" hreflang="en" data-language aria-current="true">EN</a><a href="/projects/offshore-factory/" hreflang="zh-CN" data-language >中文</a></div>
-    <button type="button" class="theme" data-theme-toggle aria-label="Toggle dark mode">◐</button></div></div></header><main id="main" class="shell rv-main shell"><a class="back" href="/#personal-projects">← Personal Projects</a><article class="fc-page"><header class="rv-project-head" id="project-brief">
-    <div class="rv-project-top"><div><div><p class="rv-kicker">Personal project <span>/</span> 3D action puzzle</p><h1>Offshore Factory</h1></div><div><p class="rv-overview">I designed an offshore factory around the theme of ice and industry. The player enters the damaged platform as an engineer and uses ice to change the state of machinery, objects and enemies, opening routes through the factory to carry out repairs.</p></div></div>
-    <nav class="rv-basin-links" aria-label="Project resources"><div><a data-case-demo href="#gameplay-demo">Gameplay Demo</a><a href="#factory-walkthrough" data-tour-start="map">3D puzzle walkthrough</a></div><button type="button" class="rv-original-link" data-original-page="1" aria-haspopup="dialog" aria-controls="basin-original">Puzzle boards (Chinese)</button></nav><figure class="case-recording" id="gameplay-demo"><div class="case-stage"><video controls playsinline preload="none" aria-label="Offshore Factory · Gameplay Demo" poster="/assets/review/offshore-factory-cover.webp" src="/assets/review/offshore-factory-full.mp4"></video></div><figcaption><span>Factory blockout and mechanics · Chinese annotations</span><time>14:15</time></figcaption></figure></div>
-    <dl class="rv-facts"><div><dt>Completed</dt><dd><time datetime="2026-06">2026.06</time></dd></div><div><dt>Duration</dt><dd>14 days</dd></div><div><dt>Software</dt><dd>Unreal Engine 5 · Blueprints</dd></div><div><dt>Production</dt><dd>Solo</dd></div></dl><div class="rv-credit-grid"><div><h2>My role <span>· Game and level design · Blueprints</span></h2><p>I designed the freezing mechanic, puzzles and routes, built the blockout and scripted interactions in Blueprints. I used AI to help plan implementation and debug.</p></div><div><h2>Design goal</h2><p>Use freezing to repair equipment, then use that equipment to get past obstacles and reach the next area.</p></div></div></header><nav class="fc-nav" aria-label="Project chapters"><a data-fc-spotlight href="#factory-idea"><i class="case-toc-no">01</i><span>Concept map</span><span aria-hidden="true">↓</span></a><a data-fc-spotlight href="#pressure"><i class="case-toc-no">02</i><span>Puzzle progression</span><span aria-hidden="true">↓</span></a><a data-fc-spotlight href="#combat"><i class="case-toc-no">03</i><span>From puzzles to combat</span><span aria-hidden="true">↓</span></a><a data-fc-spotlight data-tour-start="map" href="#factory-walkthrough"><i class="case-toc-no">04</i><span>3D puzzle walkthrough</span><span aria-hidden="true">↓</span></a></nav><section class="fi-idea fc-chapter article-section" id="factory-idea"><h2><span class="case-chapter-no">01</span>From the properties of ice to the factory floor</h2><p class="env-concept-lead">Ice is a state. The factory supplies the objects. I look at what an object does on its own, then ask what the player can change by freezing or thawing it.</p><figure class="fi-concept-figure" id="objects"><a class="zoom fi-concept-wide" href="/assets/factory-editorial/factory-concept-en.svg"><img src="/assets/factory-editorial/factory-concept-en.svg" width="1040" height="681" alt="Four properties of ice mapped to industrial objects, then to puzzle and combat loops and their uses in the factory." decoding="async" loading="lazy"></a><a class="zoom fi-concept-tablet" href="/assets/factory-editorial/factory-concept-en-tablet.svg"><img src="/assets/factory-editorial/factory-concept-en-tablet.svg" width="664" height="924" alt="Four properties of ice mapped to industrial objects, then to puzzle and combat loops and their uses in the factory." decoding="async" loading="lazy"></a><a class="zoom fi-concept-mobile" href="/assets/factory-editorial/factory-concept-en-mobile.svg"><img src="/assets/factory-editorial/factory-concept-en-mobile.svg" width="324" height="1453" alt="Four properties of ice mapped to industrial objects, then to puzzle and combat loops and their uses in the factory." decoding="async" loading="lazy"></a><figcaption class="fi-concept-transcript"><ul><li><b>Hold still</b> · Moving parts and pursuing robots. I can stop its own motion. An outside force can still move it.</li><li><b>Stop flow</b> · A medium flowing through pipes. I can seal one point and change the flow at another outlet.</li><li><b>Slide</b> · A load beside a machine. A frozen load can slide under a push. Where it lands determines its use.</li><li><b>Brittleness</b> · A robot’s protective shell. I considered using heat and cold to make the shell brittle enough to break on impact.</li></ul><p>What can the player do with these changes?</p><ul><li><b>Puzzle loop</b><p>Stop the flow at one outlet. Use the push to slide a load.</p><ol><li>Look for what blocks the route.</li><li>Choose what to freeze or thaw.</li><li>Read the feedback. Try the route or adjust again.</li></ol><p>In the factory</p><ul><li>Steam pipes and cargo. Seal one vent. The other jet reaches the frozen load and pushes it clear.</li><li>Chemical pool · design study. The engineer freezes and floats. The jets now push the player across.</li></ul></li><li><b>Combat loop</b><p>Hold the pursuer still. Its frozen body can now be kicked.</p><ol><li>Evade the robot and cool it with ice shots.</li><li>Freeze it with the beam. Move into position.</li><li>Kick it toward a chosen target. Find room to act again.</li></ol><p>In the factory</p><ul><li>Robots and platform edges. Kick a frozen robot into a wall, off the platform or into a second robot.</li><li>Crane and brittle shell · early concept. A heavy impact from the crane could shatter the weakened shell.</li></ul></li></ul></figcaption></figure></section><section id="pressure" class="fc-chapter article-section" aria-labelledby="fc-puzzle-title"><header class="fc-heading"><div class="rv-board-heading"><h2 id="fc-puzzle-title"><span class="case-chapter-no">02</span>Building the puzzle sequence</h2><button type="button" class="rv-original-link" data-original-page="1" aria-haspopup="dialog" aria-controls="basin-original">Original · p. 1</button></div><p>To practise a familiar rule, I change the obstacle. To teach a new method, I give players an obstacle they already understand.</p></header><div class="fc-pair"><article class="fc-case" id="puzzle-1"><div class="fc-copy"><p class="fc-number">Puzzle 1</p><h3>Freeze the vent to open the doorway</h3><p>I put the freezing beam beside the doorway blocked by steam. As soon as players pick it up, they can aim at the leak, watch the jet stop and walk through the opening.</p></div><figure class="fc-figure"><a class="zoom" href="/assets/prototypes/factory-reader/puzzle-04-en.webp"><img src="/assets/prototypes/factory-reader/puzzle-04-en.webp" width="1400" height="452" loading="lazy" decoding="async" alt="The entrance before and after the player freezes the vent."></a></figure></article><article class="fc-case" id="puzzle-2"><div class="fc-copy"><p class="fc-number">Puzzle 2</p><h3>Thaw the vent to push a load</h3><p>Around the bend, a load blocks the walkway and the vent is already frozen. Players freeze the load, then thaw the vent so the jet pushes it aside. From the railing they can see a chest below.</p></div><figure class="fc-figure"><a class="zoom" href="/assets/prototypes/factory-reader/puzzle-05-en.webp"><img src="/assets/prototypes/factory-reader/puzzle-05-en.webp" width="1400" height="452" loading="lazy" decoding="async" alt="A jet of steam pushes the frozen load clear of the bend."></a></figure></article></div><article class="fc-case" id="puzzle-3"><div class="fc-copy"><p class="fc-number">Puzzle 3</p><h3>Two vents on one pipe</h3><p>I placed the two vents at different heights. When players seal the lower vent, they can see the upper jet stretch across the next walkway from where they stand. Both vents are within reach.</p></div><div class="fc-frames"><figure class="fc-figure"><a class="zoom" href="/assets/factory-editorial/upper-vents-1.webp"><img src="/assets/factory-editorial/upper-vents-1.webp" width="764" height="430" loading="lazy" decoding="async" alt="Steam blocks the lower path."></a><figcaption>Steam blocks the lower path.</figcaption></figure><figure class="fc-figure"><a class="zoom" href="/assets/factory-editorial/upper-vents-2.webp"><img src="/assets/factory-editorial/upper-vents-2.webp" width="764" height="430" loading="lazy" decoding="async" alt="Sealing the lower vent extends the upper jet."></a><figcaption>Sealing the lower vent extends the upper jet.</figcaption></figure><figure class="fc-figure"><a class="zoom" href="/assets/factory-editorial/upper-vents-3.webp"><img src="/assets/factory-editorial/upper-vents-3.webp" width="764" height="430" loading="lazy" decoding="async" alt="Freezing the upper vent clears the walkway."></a><figcaption>Freezing the upper vent clears the walkway.</figcaption></figure></div><p class="env-puzzle-outcome">Players get to see how the pressure changes before they have to put it to use.</p></article><article class="fc-case" id="puzzle-4"><div class="fc-copy"><p class="fc-number">Puzzle 4</p><h3>Reach the chest from outside the railing</h3><p>The route loops back to the chest first seen from above. I placed a railing between the player and the inner vent to block a direct shot.</p></div><div class="fc-frames"><figure class="fc-figure"><a class="zoom" href="/assets/factory-editorial/chest-gallery-1.webp"><img src="/assets/factory-editorial/chest-gallery-1.webp" width="751" height="466" loading="lazy" decoding="async" alt="The railing blocks the shot. The load blocks the entrance."></a><figcaption>The railing blocks the shot. The load blocks the entrance.</figcaption></figure><figure class="fc-figure"><a class="zoom" href="/assets/factory-editorial/chest-gallery-2.webp"><img src="/assets/factory-editorial/chest-gallery-2.webp" width="751" height="466" loading="lazy" decoding="async" alt="Changing the pressure from outside pushes the block aside."></a><figcaption>Changing the pressure from outside pushes the block aside.</figcaption></figure><figure class="fc-figure"><a class="zoom" href="/assets/factory-editorial/chest-gallery-3.webp"><img src="/assets/factory-editorial/chest-gallery-3.webp" width="751" height="466" loading="lazy" decoding="async" alt="The player can reach the chest and seal the inner vent."></a><figcaption>The player can reach the chest and seal the inner vent.</figcaption></figure></div><p class="env-puzzle-outcome">From outside, players can still freeze the load and seal the connected vent. The longer jet pushes the load clear of the entrance.</p><figure class="rv-evidence-film" id="factory-footage"><video controls playsinline preload="none" poster="/assets/review/factory-blockout-poster.webp" aria-label="The player freezes a crate, seals a steam vent, then crosses the cleared passage to reach a chest." src="/assets/review/factory-blockout.mp4"></video><figcaption>The player freezes a crate, seals a steam vent, then crosses the cleared passage to reach a chest.</figcaption></figure><a class="fc-link" href="#factory-walkthrough" data-tour-start="4">Explore puzzle 4 in 3D <span aria-hidden="true">↓</span></a></article></section><section id="combat" class="fc-chapter article-section" aria-labelledby="fc-combat-title"><header class="fc-heading"><div class="rv-board-heading"><h2 id="fc-combat-title"><span class="case-chapter-no">03</span>From puzzles to combat</h2><button type="button" class="rv-original-link" data-original-page="2" aria-haspopup="dialog" aria-controls="basin-original">Original · p. 2</button></div></header><article class="fc-case" id="puzzle-5"><div class="fc-copy"><p class="fc-number">Puzzle 5</p><h3>Drop a block on the robot, then climb it</h3><p>I placed the first robot below a ledge, before players get the cooling orb. The robot is too hot to freeze, but players already know how to move a frozen load with steam.</p></div><figure class="fc-figure"><a class="zoom" href="/assets/prototypes/factory-reader/puzzle-08-en.webp"><img src="/assets/prototypes/factory-reader/puzzle-08-en.webp" width="1400" height="452" loading="lazy" decoding="async" alt="The frozen load drops onto the robot, then becomes a step beside the platform."></a></figure><p class="env-puzzle-outcome">The falling block strikes the robot and lands beside the ledge, leaving a step up to the next platform.</p><a class="fc-link" href="#factory-walkthrough" data-tour-start="5">Explore puzzle 5 in 3D <span aria-hidden="true">↓</span></a></article><div class="fc-transition"><h3>After picking up the cooling orb</h3><ol class="fc-sequence"><li>Cool with the ice orb</li><li>Freeze with the beam</li><li>Close in and kick</li></ol></div><h3 class="env-encounter-question" id="encounter-comparison">How does the room change the angle of the kick?</h3><div class="fc-pair"><article class="fc-case" id="puzzle-8"><div class="fc-copy"><p class="fc-number">Puzzle 8</p><h3>The L-shaped corridor lines up the kick</h3><p>I placed two enemies around a corner. As players freeze the first, the second approaches along the line of the kick. One kick can hit both robots.</p></div><figure class="fc-figure"><a class="zoom" href="/assets/factory-case/combat-corridor.webp"><img src="/assets/factory-case/combat-corridor.webp" width="960" height="540" loading="lazy" decoding="async" alt="The frozen robot and the approaching robot are aligned along the narrow corridor."></a></figure></article><article class="fc-case" id="puzzle-9"><div class="fc-copy"><p class="fc-number">Puzzle 9</p><h3>In the open, players choose the angle</h3><p>I kept the same two enemies but opened up the space around them. Players have seen the collision once. This time they have to move around the frozen robot to line up a kick into the second one.</p></div><figure class="fc-figure"><a class="zoom" href="/assets/factory-case/combat-floor.webp"><img src="/assets/factory-case/combat-floor.webp" width="960" height="540" loading="lazy" decoding="async" alt="In the open room, the player moves around the frozen robot to aim at the second robot."></a></figure></article></div></section><section class="factory-tour article-section" id="factory-walkthrough" aria-labelledby="factory-tour-title">
-<header class="factory-tour__bar"><h2 id="factory-tour-title"><span class="case-chapter-no">04</span>3D puzzle walkthrough</h2>
-<button type="button" aria-controls="factory-puzzles" aria-expanded="false" data-tour-expand data-open="Expand walkthrough" data-close="Collapse walkthrough"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg><span>Expand walkthrough</span></button></header>
-<iframe id="factory-puzzles" title="Factory map and interactive walkthrough of the 17 puzzles" src="/projects/offshore-factory/walkthrough/?embed=1&amp;lang=en#map" loading="lazy"></iframe></section></article><dialog id="basin-original" class="br-dialog" aria-labelledby="br-title">
-      <div class="br-tools">
-        <strong id="br-title">Offshore Factory · Puzzle boards (Chinese)</strong>
-        <div class="br-pages">
-          <button type="button" data-br-prev aria-label="Previous page">←</button>
-          <select aria-label="Portfolio page"><option value="1" data-image="/assets/review/offshore-factory-original/page-01.webp">01 / 2 · Puzzle progression</option><option value="2" data-image="/assets/review/offshore-factory-original/page-02.webp">02 / 2 · From puzzles to combat</option></select>
-          <button type="button" data-br-next aria-label="Next page">→</button>
+    <button type="button" class="theme" data-theme-toggle aria-label="Toggle dark mode">◐</button></div></div></header><main id="main" class="shell rv-main shell"><section class="rv-basin-intro" id="factory-overview" aria-label="Project overview"><header class="rv-project-head" id="project-brief">
+    <div class="rv-project-top"><div><div><p class="rv-kicker">Personal project <span>/</span> 3D action puzzle</p><h1>Offshore Factory</h1></div><div><p class="rv-overview">The first robot is too hot to freeze. By the time players meet it, they already know how to move the crate above its head.</p><p class="rv-method-note">I held back the cooling orb until after this fight. That gives players a reason to try the steam jet on the crate.</p></div></div>
+    <section class="rv-project-info"><dl class="rv-facts"><div><dt>Completed</dt><dd><time datetime="2026-06">2026.06</time></dd></div><div><dt>Duration</dt><dd>14 days</dd></div><div><dt>Software</dt><dd>Unreal Engine 5 · Blueprints</dd></div><div><dt>Production</dt><dd>Solo</dd></div></dl><div class="rv-credit-grid"><div><h2>My role <span>· Game and level design · Blueprints</span></h2><p>I designed the freezing mechanic and 17 puzzles, built the level and scripted it in Blueprints. I used AI to help plan and debug the implementation.</p></div><div><h2>Design goal</h2><p>I wanted players to work out how to fight and cross water with a trick they first learned to clear a doorway.</p></div></div></section>
+    <figure class="case-recording" id="gameplay-demo"><div class="case-stage"><video controls playsinline preload="none" aria-label="Offshore Factory · Gameplay Demo" poster="/assets/review/level-rig.webp" src="/assets/review/factory-demo-en.mp4"><track default kind="captions" srclang="en" label="English" src="/assets/review/factory-demo-en.vtt"></video></div><figcaption><span>UE5 walkthrough · AI narration in English · English captions</span><time>09:59</time></figcaption></figure></div></header></section><div class="doc-layout level-layout factory-layout"><aside class="side"><details class="contents" open><summary>Chapters</summary><nav aria-label="Chapters"><a href="#factory-idea"><i class="case-toc-no">01</i>Inspiration</a><a href="#design-framework"><i class="case-toc-no">02</i>Design framework</a><a href="#pressure"><i class="case-toc-no">03</i>Pipe puzzles</a><a href="#combat"><i class="case-toc-no">04</i>Combat</a><a href="#traversal"><i class="case-toc-no">05</i>Pool crossings</a><a href="#factory-walkthrough" data-tour-start="map"><i class="case-toc-no">06</i>Layout and 3D tour</a></nav></details></aside><article class="anchor-story level-story"><section class="article-section level-chapter" id="factory-idea"><h2><span class="case-chapter-no">01</span>Inspiration &amp; study focus</h2><p class="factory-summary level-lead" id="study-focus"><span id="inspiration">How does <cite>Breath of the Wild</cite> teach players to use Cryonis to climb, lift a gate and steer a ball?</span></p><article class="factory-study-row" id="keh-namut"><h3>Lifting the gate</h3><div class="level-pair"><figure class="level-plate"><a class="zoom" href="/assets/review/factory-reference-lift.jpg"><img src="/assets/review/factory-reference-lift.jpg" alt="The Cryonis reticle points at the water under the gate." loading="lazy" decoding="async" width="768" height="432"></a><figcaption>Keh Namut Shrine · © Nintendo · <span data-source="https://game8.co/games/Zelda-Breath-of-the-Wild/archives/292683">Game8</span></figcaption></figure><div><figure class="level-plate"><a class="zoom" href="/assets/review/factory-study-lift-en.svg"><img src="/assets/review/factory-study-lift-en.svg" alt="A rising pillar lifts the player, then a gate." loading="lazy" decoding="async"></a></figure><p>The clue was the strip of water under the gate. I’d just seen a pillar lift me out of the water. Could it lift the gate too?</p></div></div></article><article class="factory-study-row" id="ha-dahamar"><h3>Guiding the ball</h3><div class="level-pair"><figure class="level-plate"><a class="zoom" href="/assets/review/factory-reference-water.jpg"><img src="/assets/review/factory-reference-water.jpg" alt="Three pillars guide the ball across a tilting platform." loading="lazy" decoding="async" width="480" height="270"></a><figcaption>Ha Dahamar Shrine · © Nintendo · <span data-source="https://chucco.com/botw-hayudama-shrine/">ちゅこっと陽だまる</span></figcaption></figure><div><figure class="level-plate"><a class="zoom" href="/assets/review/factory-study-water-en.svg"><img src="/assets/review/factory-study-water-en.svg" alt="Ice on a waterfall provides a foothold, then props up a ramp to steer the ball." loading="lazy" decoding="async"></a></figure><p>On the waterfall, I planned my next step. With the ball, I had to watch where it rolled before deciding where to prop up the ramp.</p></div></div></article><div class="level-afterword"><h3>What I took from the shrines</h3><p>When I change the obstacle, I keep one familiar clue in sight. The water under the gate gives players a reason to try a skill they just learned.</p></div></section><section class="article-section level-chapter" id="design-framework"><h2><span class="case-chapter-no">02</span>Design framework</h2><h3>What should players encounter before they learn a new skill?</h3><div class="factory-teaching"><div><p class="factory-summary">Show players the lock before giving them the key.</p><p>For practice, I change the obstacle and keep the rule. To teach a new ability, I give players a problem they already understand.</p></div><div class="factory-cycle"><ol class="factory-sequence" role="list"><li><b><span aria-hidden="true">01</span> New obstacle</b><span>Introduce new content through a puzzle with a clear goal.</span></li><li><b><span aria-hidden="true">02</span> Familiar skill</b><span>Use it to solve the new puzzle.</span></li><li><b><span aria-hidden="true">03</span> New key</b><span>A new ability offers another way to solve a familiar puzzle.</span></li><li><b><span aria-hidden="true">04</span> Final test</b><span>Use both in a harder puzzle.</span></li></ol><div class="cycle-mark"><svg class="factory-wheel" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="stage-arrow">
+      <path d="M116 12A89 89 0 0 1 185 73" fill="none" stroke="currentColor" stroke-width="3.5"/>
+      <path d="M177 71l11 15 3-19Z" fill="currentColor"/>
+    </g>
+  </defs>
+  <use href="#stage-arrow"/>
+  <use href="#stage-arrow" transform="rotate(90 100 100)"/>
+  <use href="#stage-arrow" transform="rotate(180 100 100)"/>
+  <use href="#stage-arrow" transform="rotate(270 100 100)" stroke-dasharray="6 6" class="stage-restart"/>
+  <g stroke="#204a44" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M35 139l57-21 73 20-61 26Z" fill="#88b4a5" opacity=".36" stroke="none"/>
+    <path d="M39 86l32-13 61 18-32 14Z" fill="#b6ece0"/>
+    <path d="M66 86V64c0-42 48-26 48 11v20" fill="none" stroke-width="17"/>
+    <path d="M66 86V64c0-42 48-26 48 11v20" fill="none" stroke="#9cbeb7" stroke-width="12"/>
+    <path d="M63 81V63c0-36 41-24 48 6" fill="none" stroke="#f4fff6" stroke-width="4"/>
+    <path d="M39 86l61 19v52l-61-19Z" fill="#60c3b1"/>
+    <path d="M100 105l32-14v51l-32 15Z" fill="#19756c"/>
+    <path d="M45 114V93l48 15" fill="none" stroke="#acf0db" stroke-width="3"/>
+    <path d="M66 121a7 7 0 1 1 8 2l2 13-13-4Z" fill="#163d39" stroke="none"/>
+    <g transform="translate(144 100) rotate(44)" stroke="#6f401d">
+      <path d="M-7 14v55H12V58H6v-7h10V40H6V14Z" fill="#f3b750"/>
+      <path d="M-3 19v45" stroke="#fff2ad" fill="none" stroke-width="3"/>
+      <circle r="20" fill="#ffd579"/>
+      <circle r="10" fill="#fff6d8"/>
+      <path d="M-15 0q0-14 14-15" stroke="#fff5bf" fill="none" stroke-width="4"/>
+    </g>
+  </g>
+</svg><span class="stage-restart">Next lesson</span></div></div></div><section class="mechanic-notes">
+      <h3 id="objects">What can ice change in a factory?</h3>
+      <div class="ice-roots">
+        <div><b>Ice · What players can do</b><span>Players can freeze and thaw objects.</span></div>
+        <div><b>Industry · The goal</b><span>Repair the leaking pipes and restart the drill.</span></div>
+      </div>
+      <p class="ice-joint">The object’s state is the lock. What changes when it freezes?</p>
+      <ul class="ice-studies"><li><img src="/assets/review/ice-vent.svg" width="80" height="58" alt=""><div><h4>Vent</h4><p>Seal one vent and the other jet reaches farther.</p><strong>Redirect steam</strong></div></li><li><img src="/assets/review/ice-load.svg" width="80" height="58" alt=""><div><h4>Crate</h4><p>Once the crate freezes, a jet can slide it off a ledge.</p><strong>Make a step or a bridge</strong></div></li><li><img src="/assets/review/ice-bot.svg" width="80" height="58" alt=""><div><h4>Robot</h4><p>Cool and freeze a pursuer, then kick it into motion.</p><strong>Hit a second robot</strong></div></li><li><img src="/assets/review/ice-self.svg" width="80" height="58" alt=""><div><h4>Player</h4><p>Freezing lets me float but takes away my ability to steer.</p><strong>Ride the steam</strong></div></li></ul>
+      <ol class="ice-spaces" start="3">
+        <li><b>Pipes</b>Where can a jet send the crate?</li>
+        <li><b>Combat</b>Where should I stand to line up a kick?</li>
+        <li><b>Pools</b>If I am the block, where should I enter the water?</li>
+      </ol>
+    </section></section><section class="article-section level-chapter" id="pressure"><h2><span class="case-chapter-no">03</span>Upper deck · From sealing vents to routing steam</h2><p class="factory-summary level-lead">Players enter the factory to stop the leaks. Once they learn to shut off the steam, I give them a problem that only releasing it can solve.</p>
+    <div class="factory-plan"><figure class="level-plate">
+        <div class="plan-map">
+          <img src="/assets/review/factory-plan-key.webp" width="2160" height="1820" loading="lazy"
+               alt="Upper deck route through puzzles 1 to 5"><button type="button" data-plan-puzzle="1" style="left:47.8%;top:31.0%" aria-controls="plan-detail" aria-expanded="false" aria-label="Puzzle 1">1</button><button type="button" data-plan-puzzle="2" style="left:83.0%;top:37.6%" aria-controls="plan-detail" aria-expanded="false" aria-label="Puzzle 2">2</button><button type="button" data-plan-puzzle="3" style="left:57.6%;top:58.7%" aria-controls="plan-detail" aria-expanded="false" aria-label="Puzzle 3">3</button><button type="button" data-plan-puzzle="4" style="left:52.9%;top:79.4%" aria-controls="plan-detail" aria-expanded="false" aria-label="Puzzle 4">4</button><button type="button" data-plan-puzzle="5" style="left:15.6%;top:50.8%" aria-controls="plan-detail" aria-expanded="false" aria-label="Puzzle 5">5</button>
         </div>
-        <button type="button" data-br-close autofocus aria-label="Close portfolio">×</button>
+        <figcaption>Upper deck · Entrance to the first robot
+          <span>Select a number for the diagram and gameplay.</span>
+        </figcaption>
+      </figure>
+      <div>
+        <h3>Start with a jet over the door</h3>
+        <p>The opening walkway teaches sealing a vent, moving cargo and redirecting steam. On the way back for the chest, players need all three.</p>
+        <p>Players can see the chest below from the corner. By the time they reach the bars, they know where they want to go.</p>
       </div>
-      <div class="br-stage" tabindex="0" aria-label="Portfolio board" role="region">
-        <button type="button" class="br-board" aria-label="Zoom in"
-         data-zoom-in="Zoom in" data-zoom-out="Zoom out" aria-pressed="false">
-          <img alt="" decoding="async">
-        </button>
-      </div>
-    </dialog><nav class="rv-case-end" aria-label="More projects"><a href="/en/archive/">All work</a><a href="/en/projects/city/"><small>Next project</small>The City’s Hidden Side →</a></nav></main><footer class="rv-foot"><div class="shell"><a href="/">Klein Yang</a><span>Game Design Portfolio</span><a href="#main">Back to top ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="Image viewer"><button type="button" data-close aria-label="Close">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="Zoom in"><img alt=""></button></div></dialog></body></html>
+    </div>
+    <iframe id="plan-detail" title="Upper deck diagrams and gameplay"
+            src="/projects/offshore-factory/walkthrough/?v=47aed923c3d0&amp;embed=plan&amp;lang=en" loading="lazy" hidden></iframe>
+    <article class="factory-study" id="puzzle-1" data-study="1" data-step="1">
+          <h3><span class="level-index">Puzzle 1</span>Look up, then turn</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-1-1.svg"
+                alt="Look up, then turn" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 1"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 1">
+            <img src="/assets/review/factory-still-01.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>I put the beam beside the door so players could see it and the steam together. A second vent just inside the door gives them another try from a different angle.</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-2" data-study="2" data-step="1">
+          <h3><span class="level-index">Puzzle 2</span>Let the steam back out</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-2-1.svg"
+                alt="Let the steam back out" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 2"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 2">
+            <img src="/assets/review/factory-still-02.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>I aimed an already frozen vent at a crate. Players use the same beam three times here. Freeze the crate, thaw the vent, then seal it again to pass.</p>
+            </div>
+          </div>
+        </article>
+    <div class="study-turn"><h3>One pipe, two consequences</h3>
+      <p>I split pressure control into two puzzles. First players see what changes at the other end of the pipe. Then they use that change to move a crate.</p>
+    </div>
+    <article class="factory-study" id="puzzle-3" data-study="3" data-step="1">
+          <h3><span class="level-index">Puzzle 3</span>Show where the pressure goes</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-3-1.svg"
+                alt="Show where the pressure goes" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 3"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 3">
+            <img src="/assets/review/factory-still-03.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>I kept both vents in view. As soon as the lower one closes, the upper jet reaches the walkway. Players see the consequence of their last shot.</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-4" data-study="4" data-step="1">
+          <h3><span class="level-index">Puzzle 4</span>How do you move a crate through bars?</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-4-1.svg"
+                alt="How do you move a crate through bars?" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 4"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <figure class="rv-evidence-film" id="factory-footage"><video controls playsinline preload="none" poster="/assets/review/factory-still-04.webp" aria-label="Puzzle 4 · Retrieving the chest in UE5 · 20 sec" src="/assets/review/factory-clip-en.mp4"><track default kind="captions" srclang="en" label="English" src="/assets/review/factory-clip-en.vtt"></video></figure>
+              <h4>Design intent</h4>
+              <p>A wall would hide the pipe. An open gap would allow a direct shot. I left a sightline to the crate but blocked the inner vent, so players have to adjust the pressure from outside.</p>
+            </div>
+          </div>
+        </article>
+    <div class="study-turn"><h3>What if the far end is out of sight?</h3>
+      <p>Two more pipe puzzles interrupt the fights upstairs. I add a third vent to make players backtrack, then put walls between two pipe networks.</p>
+    </div>
+    <article class="factory-study" id="puzzle-7" data-study="7" data-step="2">
+          <h3><span class="level-index">Puzzle 7</span>Closing two vents makes the third worse</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-7-2.svg"
+                alt="Closing two vents makes the third worse" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 7"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 7">
+            <img src="/assets/review/factory-still-07.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>Once the first two vents are sealed, the third jet blocks the path. I left the pressure release behind the player, who has to double back and reopen a vent.</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-10" data-study="10" data-step="0">
+          <h3><span class="level-index">Puzzle 10</span>The far end is out of sight</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-10-0.svg"
+                alt="The far end is out of sight" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 10"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 10">
+            <img src="/assets/review/factory-still-10.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>I gave players a view of both pipe networks from above. Inside the maze, walls hide the distant vents. Players have to remember which path their last shot might have closed.</p>
+            </div>
+          </div>
+        </article></section><section class="article-section level-chapter" id="combat"><h2><span class="case-chapter-no">04</span>Robots · From puzzles to combat</h2><p class="factory-summary level-lead">I treated the first robot as a puzzle that chases you. It is too hot to freeze, so the answer is the crate overhead. Once players have the cooling orb, the robot itself can become a moving block.</p>
+    <article class="factory-study" id="puzzle-5" data-study="5" data-step="1">
+          <h3><span class="level-index">Puzzle 5</span>The first enemy is still a crate puzzle</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-5-1.svg"
+                alt="The first enemy is still a crate puzzle" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 5"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 5">
+            <img src="/assets/review/factory-still-05.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>Players have no cooling orb yet. I placed the hot robot under the crate, right beside a ledge. The falling block knocks out the robot and leaves a step up.</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-6" data-study="6" data-step="2">
+          <h3><span class="level-index">Puzzle 6</span>A new tool for a familiar enemy</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-6-2.svg"
+                alt="A new tool for a familiar enemy" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 6"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 6">
+            <img src="/assets/review/factory-still-06.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>The orb is visible from the entrance but only accessible after the climb. I sent another robot of the same type. This time players can cool it on the run, then freeze it.</p>
+            </div>
+          </div>
+        </article>
+    <div class="study-turn"><h3>Once it freezes, where should the kick go?</h3>
+      <p>When the heat gauge reaches zero, the beam can freeze the robot. A kick can then send it into a wall, off a ledge or into a second robot. Could the layout suggest that last option?</p>
+    </div>
+    <div class="level-pair kick-lines">
+      <figure class="level-plate"><a class="zoom" href="/assets/factory-case/combat-corridor.webp"><img src="/assets/factory-case/combat-corridor.webp" alt="Two robots approaching along the corridor" loading="lazy" decoding="async" width="960" height="540"></a><figcaption>Corridor · The bend limits the approach.</figcaption></figure>
+      <figure class="level-plate"><a class="zoom" href="/assets/factory-case/combat-floor.webp"><img src="/assets/factory-case/combat-floor.webp" alt="A flanking route on the open floor" loading="lazy" decoding="async" width="960" height="540"></a><figcaption>Open floor · The player chooses the angle.</figcaption></figure>
+    </div>
+    <article class="factory-study" id="puzzle-8" data-study="8" data-step="1">
+          <h3><span class="level-index">Puzzle 8</span>Let the corridor line up the kick</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-8-1.svg"
+                alt="Let the corridor line up the kick" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 8"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 8">
+            <img src="/assets/review/factory-still-08.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>I sent the second robot down an L-shaped corridor. When players freeze the first robot at the bend, the corridor funnels its partner into the path of the kick.</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-9" data-study="9" data-step="1">
+          <h3><span class="level-index">Puzzle 9</span>Leave the angle to the player</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-9-1.svg"
+                alt="Leave the angle to the player" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 9"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 9">
+            <img src="/assets/review/factory-still-09.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>The two robots now start on opposite sides of the landing. To take out both with one kick, players have to circle the frozen target and line up the second robot.</p>
+            </div>
+          </div>
+        </article>
+    <div class="level-afterword"><h3>I still dealt with the robots one at a time</h3>
+      <p>Both layouts offer a line for a chain hit. In my recording I took the first robot out before the second caught up. In the next playtest I would vary the timing of the second arrival and watch when players choose to kick.</p>
+    </div></section><section class="article-section level-chapter" id="traversal"><h2><span class="case-chapter-no">05</span>Lower deck · From cargo to crossings</h2><p class="factory-summary level-lead">After players collect the key at the power station, the return route closes. The detour leads past the pools below. I put a crate in front of a vent again, but this time the landing spot matters.</p>
+    <article class="factory-study" id="puzzle-11" data-study="11" data-step="2">
+          <h3><span class="level-index">Puzzle 11</span>Leave a dry route along the edge</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-11-2.svg"
+                alt="Leave a dry route along the edge" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 11"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 11">
+            <img src="/assets/review/factory-still-11.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>I showed players the blocked upper walkway before leading them down. They can follow the bank here. A fall into the pool simply returns them to shore.</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-12" data-study="12" data-step="2">
+          <h3><span class="level-index">Puzzle 12</span>Change where the crate lands</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-12-2.svg"
+                alt="Change where the crate lands" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 12"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 12">
+            <img src="/assets/review/factory-still-12.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>The next pool is too wide to jump. I put a familiar long crate above it. Once pushed into the water, its exposed surface gives players just enough room to jump to the far bank.</p>
+            </div>
+          </div>
+        </article>
+    <div class="study-turn"><h3>What if the jet pushed the player?</h3>
+      <p>I kept the rule that steam can push a frozen object and changed the target to the player. Floating costs the ability to walk, jump and steer. That moves the route decision to the bank.</p>
+    </div>
+    <article class="factory-study" id="puzzle-13" data-study="13" data-step="2">
+          <h3><span class="level-index">Puzzle 13</span>Remove the crate, keep the vent</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-13-2.svg"
+                alt="Remove the crate, keep the vent" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 13"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 13">
+            <img src="/assets/review/factory-still-13.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>A one-way door sends players around to the pool, where I placed the self-freeze device. They can now float across and open the door from behind.</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-14" data-study="14" data-step="1">
+          <h3><span class="level-index">Puzzle 14</span>What turns the corner for you?</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-14-1.svg"
+                alt="What turns the corner for you?" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 14"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 14">
+            <img src="/assets/review/factory-still-14.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>I put the bend where two jets meet. Frozen players cannot steer, so they have to check where the first jet ends before entering the water.</p>
+            </div>
+          </div>
+        </article>
+    <div class="study-turn"><h3>A second look from above</h3>
+      <p>Players pass the pool with three jets before riding a lift back through familiar space. The upper walkway brings them down to the same pool from another angle.</p>
+    </div>
+    <article class="factory-study" id="puzzle-15" data-study="15" data-step="3">
+          <h3><span class="level-index">Puzzle 15</span>Reopen the upper path from behind</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-15-3.svg"
+                alt="Reopen the upper path from behind" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 15"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 15">
+            <img src="/assets/review/factory-still-15.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>I put a lift beside the pool. From above, players find the vent they used to build the bridge and reach the back of the barrier they saw at the start.</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-16" data-study="16" data-step="2">
+          <h3><span class="level-index">Puzzle 16</span>Two turns from one launch</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-16-2.svg"
+                alt="Two turns from one launch" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 16"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 16">
+            <img src="/assets/review/factory-still-16.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>Back at the pool, three vents face different stretches of water. I ask players to set the pressure from shore and check that each jet can carry them into the next.</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-17" data-study="17" data-step="2">
+          <h3><span class="level-index">Puzzle 17</span>Build only half a bridge</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>Solution steps</b>
+                <button type="button" class="study-model">3D model</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-17-2.svg"
+                alt="Build only half a bridge" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="Puzzle 17"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 gameplay</b></div>
+              <button type="button" class="study-movie" aria-label="Play footage of puzzle 17">
+            <img src="/assets/review/factory-still-17.webp" loading="lazy" width="960" height="400" alt="">
+            <span>Play footage</span>
+          </button>
+              <h4>Design intent</h4>
+              <p>I widened the pool and lined up the landing spot with the next jet. The end of the bridge becomes the launch point for a frozen player to ride three jets across.</p>
+            </div>
+          </div>
+        </article></section><section class="article-section level-chapter" id="factory-walkthrough"><h2><span class="case-chapter-no">06</span>Spatial design and 3D tour</h2><p class="factory-summary level-lead">I put a window facing the drill in both the control room and the power station. Players see the destination twice before reaching it.</p>
+    <div class="level-triptych">
+      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/control-room.webp"><img src="/assets/prototypes/control-room.webp" alt="Control room window" loading="lazy" decoding="async" width="1600" height="955"></a><figcaption>Control room · The drill is visible through the window. The door is locked.</figcaption></figure>
+      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/factory-reader/power-window.webp"><img src="/assets/prototypes/factory-reader/power-window.webp" alt="Power station · The key and the second view of the drill." loading="lazy" decoding="async" width="1400" height="833"></a><figcaption>Power station · The key and the second view of the drill.</figcaption></figure>
+      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/factory-reader/rig-crane.webp"><img src="/assets/prototypes/factory-reader/rig-crane.webp" alt="Drilling platform · The lift returns players to the door they can now unlock." loading="lazy" decoding="async" width="1400" height="831"></a><figcaption>Drilling platform · The lift returns players to the door they can now unlock.</figcaption></figure>
+    </div>
+
+    <div class="level-subhead"><h3>Reading the pipes above and the pools below</h3>
+      <p>On the upper deck, a lookout reveals the pipes before the maze walls hide the far vents. Players have to remember where each pipe leads. Below, I put the bends in the pools where two jets meet, so players can trace their drift before stepping in.</p>
+    </div>
+    <div class="factory-tour" id="puzzle-tour"><header class="factory-tour__bar"><h3 id="factory-tour-title">Factory tour · 17 puzzles</h3>
+<button type="button" aria-controls="factory-puzzles" aria-expanded="false" data-tour-expand data-open="Full screen" data-close="Exit full screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg><span>Full screen</span></button></header>
+<iframe id="factory-puzzles" title="Factory map and interactive walkthrough of the 17 puzzles" src="/projects/offshore-factory/walkthrough/?v=47aed923c3d0&amp;embed=1&amp;lang=en#map" loading="lazy"></iframe></div></section></article></div></main><footer class="rv-foot"><div class="shell"><a href="/">Klein Yang</a><span>Game Design Portfolio</span><a href="#main">Back to top ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="Image viewer"><button type="button" data-close aria-label="Close">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="Zoom in"><img alt=""></button></div></dialog></body></html>

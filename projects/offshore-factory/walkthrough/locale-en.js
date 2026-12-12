@@ -36,7 +36,8 @@ export const englishPuzzles = {
     'I positioned the railing so the player can see the far vent but cannot hit it with the beam. Adjusting pressure from the accessible side pushes the block out of the entrance to chest B.',
     'The railing, the blocked entrance and the lower corridor leading to chest B', [
     ['initial', 'Initial state', 'The railing blocks the shot. The object blocks the entrance.', 'Lift to the obstruction', 'At the foot of the lift, the player stands outside the railing. A block fills the entrance to the chest corridor. The opposite vent is out of reach of the beam.'],
-    ['solved', 'Reach chest B', 'Enter the corridor, collect the chest and seal the inner vent.', 'Route to chest B', 'The player freezes the block and seals the outer vent. The inner jet extends, pushing the block into a wall recess. Its original footprint becomes the entrance. The corridor beyond leads to chest B.']
+    ['pushing', 'Redirect the jet', 'Seal the outside vent to push the frozen crate.', 'Crate in motion', 'Freeze the crate and seal the vent outside the railing. The longer jet on the other side pushes the crate into the recess.'],
+    ['solved', 'Reach chest B', 'Enter the corridor, collect the chest and seal the inner vent.', 'Route to chest B', 'The space where the crate stood is now the entrance. Walk along the corridor to chest B.']
   ]),
   5: puzzle(5, 'Drop platform', 'Drop the block, then climb it',
     'I placed an overheated robot under the falling block, next to a high ledge. The block deals with the robot and lands exactly where the player needs a step.',
@@ -143,9 +144,6 @@ export const englishPuzzles = {
   ])
 };
 
-// Puzzle 4 has a third diagram for the pressure change between its two model states.
-englishPuzzles[4].states.splice(1, 0, ['Pressure change', 'Freeze the obstruction and adjust pressure from outside the railing to push it into the recess.']);
-
 export function localizeControls() {
   document.title = 'Offshore Factory · 3D Puzzle Walkthrough | Klein Yang';
   document.querySelector('meta[name="description"]').content =
@@ -156,17 +154,17 @@ export function localizeControls() {
   project.textContent = '← Offshore Factory project';
 
   const text = {
-    '#back-to-map': '← Back to factory map',
-    '#back-after-steps': '← Back to factory map',
-    '#intent-heading': 'Design goal',
-    '#analysis-heading': 'Puzzle diagrams',
-    '#status': 'Loading the factory model…',
-    '#state-initial': 'Initial state',
-    '#place': englishPuzzles[1].place,
-    '#explanation': englishPuzzles[1].explanation,
-    '#observation': englishPuzzles[1].observation.initial,
-    '#legend': englishPuzzles[1].legend.initial,
-    '#reset-camera': 'Reset view',
+    '#back-to-map': 'Map',
+    '#prev-puzzle': '← Previous',
+    '#next-puzzle': 'Next →',
+    '#view-3d': '3D model',
+    '#view-plan': 'Diagram',
+    '#drag-hint': 'Drag to rotate · Right-drag to pan',
+    '#label-switch': 'Labels',
+    '#touch-switch': 'Rotate',
+    '#intent-heading': 'Design intent',
+    '#analysis-heading': 'Solution steps',
+    '#reset-camera': 'Reset',
     '.sight-key': 'Sightline to chest B',
     '.clear-key': 'Newly opened path',
     '.origin-key': 'Original block position',
@@ -175,8 +173,6 @@ export function localizeControls() {
     '.drop-key': 'Falling block trajectory',
     '.kick-key': 'Slide after the kick',
     '.cut-key': 'Walkway and walls cut away to reveal the pool',
-    '.desktop-tip': 'Drag to rotate · Right-drag to pan · Scroll to zoom',
-    '.touch-tip': 'Drag to rotate · Pinch to zoom · Two fingers to pan'
   };
   for (const [selector, value] of Object.entries(text)) {
     const el = document.querySelector(selector);
@@ -192,7 +188,8 @@ export function localizeControls() {
     '.tools': 'Camera controls',
     '#zoom-in': 'Zoom in',
     '#zoom-out': 'Zoom out',
-    '.detail-footer': 'Puzzle navigation'
+    '.detail-bar nav': 'Puzzle navigation',
+    '.view-picker': 'View'
   };
   for (const [selector, label] of Object.entries(labels)) {
     const el = document.querySelector(selector);

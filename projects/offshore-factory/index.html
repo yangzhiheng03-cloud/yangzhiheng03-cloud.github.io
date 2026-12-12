@@ -1,32 +1,468 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>海上工厂｜杨郅恒</title>
     <link rel="alternate" hreflang="en" href="/en/projects/offshore-factory/"><link rel="alternate" hreflang="zh-CN" href="/projects/offshore-factory/">
     <link rel="icon" href="/assets/review/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/projects/offshore-factory/walkthrough/article-embed.css"><script defer src="/projects/offshore-factory/walkthrough/article-embed.js"></script><link rel="stylesheet" href="/assets/factory-editorial/concept-map.css"><link rel="stylesheet" href="/assets/factory-bits/chapters.css"><link rel="stylesheet" href="/assets/factory-case/case.css"><script type="module" src="/assets/factory-bits/chapters.js"></script><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/assets/review/case-recording.js"></script><link rel="stylesheet" href="/assets/review/environment-reading.css">
+    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/projects/offshore-factory/walkthrough/article-embed.css?v=47aed923c3d0"><script defer src="/projects/offshore-factory/walkthrough/article-embed.js?v=47aed923c3d0"></script><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/projects/offshore-factory/walkthrough/recording.js?v=47aed923c3d0"></script><link rel="stylesheet" href="/assets/review/level-spreads.css?v=47aed923c3d0"><link rel="stylesheet" href="/assets/review/factory-plan.css?v=47aed923c3d0"><script defer src="/assets/review/level-spreads.js"></script><link rel="stylesheet" href="/projects/offshore-factory/walkthrough/assets/viewer.css?v=47aed923c3d0"><script type="module" src="/projects/offshore-factory/walkthrough/story.js?v=47aed923c3d0"></script>
     <link rel="stylesheet" href="/assets/review/review.css"><script defer src="/assets/portfolio.js"></script>
     <link rel="stylesheet" href="/assets/lightbox.css"><script defer src="/assets/lightbox.js"></script></head>
     <body class="rv rv-offshore-factory"><a href="#main" class="skip">跳至正文</a>
     <header class="bar rv-bar"><div class="shell bar-inner"><a class="brand" href="/zh/"><span class="monogram" aria-hidden="true">KY</span><b>杨郅恒</b></a>
     <nav aria-label="主导航"><a href="/zh/#work">项目</a><a href="/zh/#studies">游戏拆解</a><a href="/archive/">总览</a><a href="/zh/#about">关于我</a></nav><div class="settings"><div class="langs"><a href="/en/projects/offshore-factory/" hreflang="en" data-language >EN</a><a href="/projects/offshore-factory/" hreflang="zh-CN" data-language aria-current="true">中文</a></div>
-    <button type="button" class="theme" data-theme-toggle aria-label="切换深色模式">◐</button></div></div></header><main id="main" class="shell rv-main shell"><a class="back" href="/zh/#personal-projects">← 个人项目</a><article class="fc-page"><header class="rv-project-head" id="project-brief">
-    <div class="rv-project-top"><div><div><p class="rv-kicker">个人项目 <span>/</span> 三维动作解谜</p><h1>海上工厂</h1></div><div><p class="rv-overview">我围绕“冰与工业”设计了一座发生设备故障的海上工厂。玩家以工程师的身份进入现场，利用冰能力改变机关、物体与敌人的状态，恢复通路并完成修复任务。</p></div></div>
-    <nav class="rv-basin-links" aria-label="项目入口"><div><a data-case-demo href="#gameplay-demo">实况演示</a><a href="#factory-walkthrough" data-tour-start="map">三维谜题导览</a></div><button type="button" class="rv-original-link" data-original-page="1" aria-haspopup="dialog" aria-controls="basin-original">谜题设计原稿</button></nav><figure class="case-recording" id="gameplay-demo"><div class="case-stage"><video controls playsinline preload="none" aria-label="海上工厂 · 实况演示" poster="/assets/review/offshore-factory-cover.webp" src="/assets/review/offshore-factory-full.mp4"></video></div><figcaption><span>工厂白盒与机制演示</span><time>14:15</time></figcaption></figure></div>
-    <dl class="rv-facts"><div><dt>完成时间</dt><dd><time datetime="2026-06">2026.06</time></dd></div><div><dt>制作周期</dt><dd>14 天</dd></div><div><dt>使用软件</dt><dd>Unreal Engine 5 · 蓝图</dd></div><div><dt>制作形式</dt><dd>独立制作</dd></div></dl><div class="rv-credit-grid"><div><h2>我的职责 <span>· 玩法、关卡设计与蓝图开发</span></h2><p>我设计了冻结机制、谜题与路线，搭建白盒，并用蓝图实现交互。实现方案的梳理与调试使用了 AI 辅助。</p></div><div><h2>设计目标</h2><p>玩家利用冻结能力修复设备，并利用设备越过障碍前往目标区域。</p></div></div></header><nav class="fc-nav" aria-label="项目章节"><a data-fc-spotlight href="#factory-idea"><i class="case-toc-no">01</i><span>创意构思</span><span aria-hidden="true">↓</span></a><a data-fc-spotlight href="#pressure"><i class="case-toc-no">02</i><span>谜题递进</span><span aria-hidden="true">↓</span></a><a data-fc-spotlight href="#combat"><i class="case-toc-no">03</i><span>从解谜到战斗</span><span aria-hidden="true">↓</span></a><a data-fc-spotlight data-tour-start="map" href="#factory-walkthrough"><i class="case-toc-no">04</i><span>3D 谜题导览</span><span aria-hidden="true">↓</span></a></nav><section class="fi-idea fc-chapter article-section" id="factory-idea"><h2><span class="case-chapter-no">01</span>从冰的特征到工厂里的玩法</h2><p class="env-concept-lead">冰是状态，工业是对象。 我先看一个对象在自然状态下会做什么，再想玩家能用冻结和解冻改变什么。</p><figure class="fi-concept-figure" id="objects"><a class="zoom fi-concept-wide" href="/assets/factory-editorial/factory-concept-zh.svg"><img src="/assets/factory-editorial/factory-concept-zh.svg" width="1040" height="620" alt="从冰的四种特征和对应的工业对象，分出解谜与战斗循环，并连接到设施实例。" decoding="async" loading="lazy"></a><a class="zoom fi-concept-tablet" href="/assets/factory-editorial/factory-concept-zh-tablet.svg"><img src="/assets/factory-editorial/factory-concept-zh-tablet.svg" width="664" height="784" alt="从冰的四种特征和对应的工业对象，分出解谜与战斗循环，并连接到设施实例。" decoding="async" loading="lazy"></a><a class="zoom fi-concept-mobile" href="/assets/factory-editorial/factory-concept-zh-mobile.svg"><img src="/assets/factory-editorial/factory-concept-zh-mobile.svg" width="324" height="1232" alt="从冰的四种特征和对应的工业对象，分出解谜与战斗循环，并连接到设施实例。" decoding="async" loading="lazy"></a><figcaption class="fi-concept-transcript"><ul><li><b>固定</b> · 运动部件、追击中的机器人。冻结可以让它停下自己的动作，外力仍然能改变它的位置。</li><li><b>不流动</b> · 管路中流动的介质。我可以封住一处，让相连出口的流动也发生变化。</li><li><b>易滑</b> · 设备旁待搬运的重物。重物冻成冰块后可以受外力推动。它落在哪里，决定了它能做什么。</li><li><b>易碎</b> · 机器人的保护外壳。我设想用冷热变化让外壳变脆，使它能被撞击打碎。</li></ul><p>改变了对象的状态，玩家能用它做什么？</p><ul><li><b>解谜循环</b><p>从「不流动」想到封住管路，从「易滑」想到借力推物。</p><ol><li>观察是哪一处状态挡住了路。</li><li>选择要冻结或解冻的对象。</li><li>看相连设备的反馈，尝试通过，或再次调整。</li></ol><p>落实到设施</p><ul><li>蒸汽管道与货物。封住一个泄漏口，另一端增压，蒸汽够到冻住的货物并把它推开。</li><li>生化池 · 设计稿。把可推动的对象换成玩家。自身冰块化后能漂浮，由喷流推过池面。</li></ul></li><li><b>战斗循环</b><p>从「固定」想到中止追击，再让冻住的敌人能被外力踢飞。</p><ol><li>一边躲开追击，一边用冰球降温。</li><li>用射线冻住机器人，靠近找准角度。</li><li>踢向选定的落点，为下次交手留出空间。</li></ol><p>落实到设施</p><ul><li>机器人与平台边缘。将冻结的机器人踢向墙面、踢下高台，或让它撞上另一个敌人。</li><li>吊机与脆化外壳 · 早期构想。设想由吊机或重型设备提供撞击，击碎已经脆化的外壳。</li></ul></li></ul></figcaption></figure></section><section id="pressure" class="fc-chapter article-section" aria-labelledby="fc-puzzle-title"><header class="fc-heading"><div class="rv-board-heading"><h2 id="fc-puzzle-title"><span class="case-chapter-no">02</span>谜题挑战的递进编排</h2><button type="button" class="rv-original-link" data-original-page="1" aria-haspopup="dialog" aria-controls="basin-original">原稿第 1 页</button></div><p>要练习旧规则，就换一个障碍。要教新方法，就先让玩家用它解决一个已经理解的障碍。</p></header><div class="fc-pair"><article class="fc-case" id="puzzle-1"><div class="fc-copy"><p class="fc-number">第 1 题</p><h3>冻结喷口开路</h3><p>我把冻结射线装置放在被蒸汽封住的门洞旁。玩家拿到射线就能瞄准眼前的泄漏口，看见蒸汽停止，再从刚才被挡住的位置穿过去。</p></div><figure class="fc-figure"><a class="zoom" href="/assets/prototypes/factory-reader/puzzle-04-zh.webp"><img src="/assets/prototypes/factory-reader/puzzle-04-zh.webp" width="1400" height="452" loading="lazy" decoding="async" alt="同一个门洞在喷口冻结前后的对照。"></a></figure></article><article class="fc-case" id="puzzle-2"><div class="fc-copy"><p class="fc-number">第 2 题</p><h3>解冻喷口，让蒸汽推物</h3><p>我把挡路物放在已经冻结的喷口前，让玩家判断该冻住什么、又该解冻什么。先冻结物体，再解冻喷口，蒸汽就能把冰块推开。从栈道栏边还能看见下方的宝箱。</p></div><figure class="fc-figure"><a class="zoom" href="/assets/prototypes/factory-reader/puzzle-05-zh.webp"><img src="/assets/prototypes/factory-reader/puzzle-05-zh.webp" width="1400" height="452" loading="lazy" decoding="async" alt="蒸汽推开冻结的物体，露出栈道转角的通路。"></a></figure></article></div><article class="fc-case" id="puzzle-3"><div class="fc-copy"><p class="fc-number">第 3 题</p><h3>观察双喷口联动</h3><p>我把同一根管道的两个泄漏口放在不同高度。冻住低处喷口后，玩家从原地就能看到高处的蒸汽伸长，挡住前面的栈道。</p></div><div class="fc-frames"><figure class="fc-figure"><a class="zoom" href="/assets/factory-editorial/upper-vents-1.webp"><img src="/assets/factory-editorial/upper-vents-1.webp" width="764" height="430" loading="lazy" decoding="async" alt="低处的蒸汽挡住通道。"></a><figcaption>低处的蒸汽挡住通道。</figcaption></figure><figure class="fc-figure"><a class="zoom" href="/assets/factory-editorial/upper-vents-2.webp"><img src="/assets/factory-editorial/upper-vents-2.webp" width="764" height="430" loading="lazy" decoding="async" alt="封住低处喷口，高处的蒸汽伸到栈道上。"></a><figcaption>封住低处喷口，高处的蒸汽伸到栈道上。</figcaption></figure><figure class="fc-figure"><a class="zoom" href="/assets/factory-editorial/upper-vents-3.webp"><img src="/assets/factory-editorial/upper-vents-3.webp" width="764" height="430" loading="lazy" decoding="async" alt="再冻住高处喷口，栈道恢复通行。"></a><figcaption>再冻住高处喷口，栈道恢复通行。</figcaption></figure></div><p class="env-puzzle-outcome">这一题两个喷口都能直接冻结，让玩家先看清封住一端会怎样影响另一端。</p></article><article class="fc-case" id="puzzle-4"><div class="fc-copy"><p class="fc-number">第 4 题</p><h3>隔栏调压取宝</h3><p>玩家从另一端下到回廊，绕回第 2 题从高处看见的宝箱旁。我用横栏挡住射向内侧喷口的角度。</p></div><div class="fc-frames"><figure class="fc-figure"><a class="zoom" href="/assets/factory-editorial/chest-gallery-1.webp"><img src="/assets/factory-editorial/chest-gallery-1.webp" width="751" height="466" loading="lazy" decoding="async" alt="横栏挡住射线，物体堵住入口。"></a><figcaption>横栏挡住射线，物体堵住入口。</figcaption></figure><figure class="fc-figure"><a class="zoom" href="/assets/factory-editorial/chest-gallery-2.webp"><img src="/assets/factory-editorial/chest-gallery-2.webp" width="751" height="466" loading="lazy" decoding="async" alt="在栏外调压，蒸汽推开冰块。"></a><figcaption>在栏外调压，蒸汽推开冰块。</figcaption></figure><figure class="fc-figure"><a class="zoom" href="/assets/factory-editorial/chest-gallery-3.webp"><img src="/assets/factory-editorial/chest-gallery-3.webp" width="751" height="466" loading="lazy" decoding="async" alt="绕到栏内取宝，再封住内侧喷口。"></a><figcaption>绕到栏内取宝，再封住内侧喷口。</figcaption></figure></div><p class="env-puzzle-outcome">玩家仍然可以从栏外冻结挡路物，再封住与内侧相连的喷口。伸长的蒸汽把冰块推开，露出通往宝箱的入口。</p><figure class="rv-evidence-film" id="factory-footage"><video controls playsinline preload="none" poster="/assets/review/factory-blockout-poster.webp" aria-label="玩家先冻结货箱，再封住漏气的管口，穿过原先被蒸汽挡住的通道抵达宝箱。" src="/assets/review/factory-blockout.mp4"></video><figcaption>玩家先冻结货箱，再封住漏气的管口，穿过原先被蒸汽挡住的通道抵达宝箱。</figcaption></figure><a class="fc-link" href="#factory-walkthrough" data-tour-start="4">在 3D 导览中查看第 4 题 <span aria-hidden="true">↓</span></a></article></section><section id="combat" class="fc-chapter article-section" aria-labelledby="fc-combat-title"><header class="fc-heading"><div class="rv-board-heading"><h2 id="fc-combat-title"><span class="case-chapter-no">03</span>从解谜过渡到战斗</h2><button type="button" class="rv-original-link" data-original-page="2" aria-haspopup="dialog" aria-controls="basin-original">原稿第 2 页</button></div></header><article class="fc-case" id="puzzle-5"><div class="fc-copy"><p class="fc-number">第 5 题</p><h3>用落物击敌，再踩着它登高</h3><p>我把第一次遇敌放在拿到降温冰球之前。冻结射线冻不住高温机器人，玩家手里能用的是刚学会的推物办法。我把敌人放在高台下方，让蒸汽推落的物体砸中它。</p></div><figure class="fc-figure"><a class="zoom" href="/assets/prototypes/factory-reader/puzzle-08-zh.webp"><img src="/assets/prototypes/factory-reader/puzzle-08-zh.webp" width="1400" height="452" loading="lazy" decoding="async" alt="冻结的物体落下砸中机器人，停在高台旁成为台阶。"></a></figure><p class="env-puzzle-outcome">物体落地后，又正好成为登上平台的一级台阶。</p><a class="fc-link" href="#factory-walkthrough" data-tour-start="5">在 3D 导览中查看第 5 题 <span aria-hidden="true">↓</span></a></article><div class="fc-transition"><h3>取得降温冰球后</h3><ol class="fc-sequence"><li>冰球降温</li><li>射线冻结</li><li>靠近踢飞</li></ol></div><h3 class="env-encounter-question" id="encounter-comparison">两种场地怎么改变踢飞角度？</h3><div class="fc-pair"><article class="fc-case" id="puzzle-8"><div class="fc-copy"><p class="fc-number">第 8 题</p><h3>L 形过道让敌人排成一线</h3><p>我把两名敌人放进 L 形过道。玩家冻住面前的敌人时，第二名敌人沿过道进入踢飞方向。一次近身处决就有机会同时解决两个目标。</p></div><figure class="fc-figure"><a class="zoom" href="/assets/factory-case/combat-corridor.webp"><img src="/assets/factory-case/combat-corridor.webp" width="960" height="540" loading="lazy" decoding="async" alt="窄廊限制了接近方向，冻结的机器人与后方追来的机器人处在同一条踢飞线上。"></a></figure></article><article class="fc-case" id="puzzle-9"><div class="fc-copy"><p class="fc-number">第 9 题</p><h3>在开阔场地自己找角度</h3><p>下一处仍然是两名敌人，但场地变得开阔。玩家已经见过两个敌人相撞的结果，这次需要绕着冻住的敌人移动，自己找到能让第二名敌人落在踢飞方向上的位置。</p></div><figure class="fc-figure"><a class="zoom" href="/assets/factory-case/combat-floor.webp"><img src="/assets/factory-case/combat-floor.webp" width="960" height="540" loading="lazy" decoding="async" alt="玩家在开阔场地绕到冻结目标的一侧，让踢飞方向对准第二名敌人。"></a></figure></article></div></section><section class="factory-tour article-section" id="factory-walkthrough" aria-labelledby="factory-tour-title">
-<header class="factory-tour__bar"><h2 id="factory-tour-title"><span class="case-chapter-no">04</span>3D 谜题导览</h2>
-<button type="button" aria-controls="factory-puzzles" aria-expanded="false" data-tour-expand data-open="展开导览" data-close="收起导览"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg><span>展开导览</span></button></header>
-<iframe id="factory-puzzles" title="工厂总图与上下层 17 道谜题的交互导览" src="/projects/offshore-factory/walkthrough/?embed=1&amp;lang=zh#map" loading="lazy"></iframe></section></article><dialog id="basin-original" class="br-dialog" aria-labelledby="br-title">
-      <div class="br-tools">
-        <strong id="br-title">海上工厂 · 谜题设计原稿</strong>
-        <div class="br-pages">
-          <button type="button" data-br-prev aria-label="上一页">←</button>
-          <select aria-label="原稿页码"><option value="1" data-image="/assets/review/offshore-factory-original/page-01.webp">01 / 2 · 谜题挑战的递进编排</option><option value="2" data-image="/assets/review/offshore-factory-original/page-02.webp">02 / 2 · 从解谜过渡到战斗</option></select>
-          <button type="button" data-br-next aria-label="下一页">→</button>
+    <button type="button" class="theme" data-theme-toggle aria-label="切换深色模式">◐</button></div></div></header><main id="main" class="shell rv-main shell"><section class="rv-basin-intro" id="factory-overview" aria-label="项目简介"><header class="rv-project-head" id="project-brief">
+    <div class="rv-project-top"><div><div><p class="rv-kicker">个人项目 <span>/</span> 三维动作解谜</p><h1>海上工厂</h1></div><div><p class="rv-overview">第一次遇到机器人，射线冻不住它。机器人头顶的货箱，玩家倒是知道怎么推。</p><p class="rv-method-note">我把降温冰球留到下一段。这样，玩家得先想想怎么用蒸汽把货箱推下来。</p></div></div>
+    <section class="rv-project-info"><dl class="rv-facts"><div><dt>完成时间</dt><dd><time datetime="2026-06">2026.06</time></dd></div><div><dt>制作周期</dt><dd>14 天</dd></div><div><dt>使用软件</dt><dd>Unreal Engine 5 · 蓝图</dd></div><div><dt>制作形式</dt><dd>独立制作</dd></div></dl><div class="rv-credit-grid"><div><h2>我的职责 <span>· 玩法、关卡设计与蓝图开发</span></h2><p>我设计了冻结机制和 17 道谜题，搭建关卡白盒并编写蓝图。实现思路的梳理和调试有 AI 辅助。</p></div><div><h2>设计目标</h2><p>我把推箱开路时学到的规则带进战斗和渡池，让玩家自己想出熟悉的能力还能怎么用。</p></div></div></section>
+    <figure class="case-recording" id="gameplay-demo"><div class="case-stage"><video controls playsinline preload="none" aria-label="海上工厂 · 实况演示" poster="/assets/review/level-rig.webp" src="/assets/review/factory-demo-zh.mp4"><track default kind="captions" srclang="zh" label="中文" src="/assets/review/factory-demo-zh.vtt"></video></div><figcaption><span>工厂白盒与机制演示 · AI 中文配音 · 中文字幕</span><time>09:59</time></figcaption></figure></div></header></section><div class="doc-layout level-layout factory-layout"><aside class="side"><details class="contents" open><summary>章节目录</summary><nav aria-label="章节目录"><a href="#factory-idea"><i class="case-toc-no">01</i>灵感与研究</a><a href="#design-framework"><i class="case-toc-no">02</i>设计框架</a><a href="#pressure"><i class="case-toc-no">03</i>管道解谜</a><a href="#combat"><i class="case-toc-no">04</i>机器人战斗</a><a href="#traversal"><i class="case-toc-no">05</i>从推箱到渡池</a><a href="#factory-walkthrough" data-tour-start="map"><i class="case-toc-no">06</i>空间与导览</a></nav></details></aside><article class="anchor-story level-story"><section class="article-section level-chapter" id="factory-idea"><h2><span class="case-chapter-no">01</span>灵感与研究</h2><p class="factory-summary level-lead" id="study-focus"><span id="inspiration">《旷野之息》里，玩家先学会用制冰器登高。什么线索让他们想到，冰柱还能抬门、给球改道？</span></p><article class="factory-study-row" id="keh-namut"><h3>从垫脚到抬门</h3><div class="level-pair"><figure class="level-plate"><a class="zoom" href="/assets/review/factory-reference-lift.jpg"><img src="/assets/review/factory-reference-lift.jpg" alt="制冰器的准星对准闸门下方的水面。" loading="lazy" decoding="async" width="768" height="432"></a><figcaption>图米·恩科神庙 · © Nintendo · <span data-source="https://game8.co/games/Zelda-Breath-of-the-Wild/archives/292683">Game8</span></figcaption></figure><div><figure class="level-plate"><a class="zoom" href="/assets/review/factory-study-lift-zh.svg"><img src="/assets/review/factory-study-lift-zh.svg" alt="冰柱向上生长，先托起玩家，再托起闸门。" loading="lazy" decoding="async"></a></figure><p>闸门下露出的那一小片水是关键。刚才冰柱能把我托起来，换到门底下，它也能把门顶起来。</p></div></div></article><article class="factory-study-row" id="ha-dahamar"><h3>从搭路到引球</h3><div class="level-pair"><figure class="level-plate"><a class="zoom" href="/assets/review/factory-reference-water.jpg"><img src="/assets/review/factory-reference-water.jpg" alt="三根冰柱改变机关球的去向，中央的冰柱托住斜板。" loading="lazy" decoding="async" width="480" height="270"></a><figcaption>哈尤·达玛神庙 · © Nintendo · <span data-source="https://chucco.com/botw-hayudama-shrine/">ちゅこっと陽だまる</span></figcaption></figure><div><figure class="level-plate"><a class="zoom" href="/assets/review/factory-study-water-zh.svg"><img src="/assets/review/factory-study-water-zh.svg" alt="瀑布上的冰柱先给玩家垫脚，再通过斜板改变球的路线。" loading="lazy" decoding="async"></a></figure><p>过瀑布时，我先找自己的落脚点。到了下一题，我先看球的落点，再用冰柱垫起斜板，把球引向凹槽。</p></div></div></article><div class="level-afterword"><h3>我借鉴的思路</h3><p>换一个障碍，留一条熟悉的线索。就像闸门下那片水，让玩家有理由再试一次刚学会的能力。</p></div></section><section class="article-section level-chapter" id="design-framework"><h2><span class="case-chapter-no">02</span>设计框架</h2><h3>先遇到什么，再学会什么？</h3><div class="factory-teaching"><div><p class="factory-summary">先让玩家看见锁，<span>再给钥匙。</span></p><p>练习旧规则，我换一个障碍。<br>教新方法，我先让玩家拿它解决一个已经理解的问题。</p></div><div class="factory-cycle"><ol class="factory-sequence" role="list"><li><b><span aria-hidden="true">01</span> 新障碍</b><span>先给玩家一个看得懂的新目标。</span></li><li><b><span aria-hidden="true">02</span> 旧方法</b><span>换了障碍，熟悉的办法仍然管用。</span></li><li><b><span aria-hidden="true">03</span> 新钥匙</b><span>给出新能力，先解一道熟悉的题。</span></li><li><b><span aria-hidden="true">04</span> 组合检验</b><span>让新旧能力共同解开一道难题。</span></li></ol><div class="cycle-mark"><svg class="factory-wheel" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="stage-arrow">
+      <path d="M116 12A89 89 0 0 1 185 73" fill="none" stroke="currentColor" stroke-width="3.5"/>
+      <path d="M177 71l11 15 3-19Z" fill="currentColor"/>
+    </g>
+  </defs>
+  <use href="#stage-arrow"/>
+  <use href="#stage-arrow" transform="rotate(90 100 100)"/>
+  <use href="#stage-arrow" transform="rotate(180 100 100)"/>
+  <use href="#stage-arrow" transform="rotate(270 100 100)" stroke-dasharray="6 6" class="stage-restart"/>
+  <g stroke="#204a44" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M35 139l57-21 73 20-61 26Z" fill="#88b4a5" opacity=".36" stroke="none"/>
+    <path d="M39 86l32-13 61 18-32 14Z" fill="#b6ece0"/>
+    <path d="M66 86V64c0-42 48-26 48 11v20" fill="none" stroke-width="17"/>
+    <path d="M66 86V64c0-42 48-26 48 11v20" fill="none" stroke="#9cbeb7" stroke-width="12"/>
+    <path d="M63 81V63c0-36 41-24 48 6" fill="none" stroke="#f4fff6" stroke-width="4"/>
+    <path d="M39 86l61 19v52l-61-19Z" fill="#60c3b1"/>
+    <path d="M100 105l32-14v51l-32 15Z" fill="#19756c"/>
+    <path d="M45 114V93l48 15" fill="none" stroke="#acf0db" stroke-width="3"/>
+    <path d="M66 121a7 7 0 1 1 8 2l2 13-13-4Z" fill="#163d39" stroke="none"/>
+    <g transform="translate(144 100) rotate(44)" stroke="#6f401d">
+      <path d="M-7 14v55H12V58H6v-7h10V40H6V14Z" fill="#f3b750"/>
+      <path d="M-3 19v45" stroke="#fff2ad" fill="none" stroke-width="3"/>
+      <circle r="20" fill="#ffd579"/>
+      <circle r="10" fill="#fff6d8"/>
+      <path d="M-15 0q0-14 14-15" stroke="#fff5bf" fill="none" stroke-width="4"/>
+    </g>
+  </g>
+</svg><span class="stage-restart">下一段教学</span></div></div></div><section class="mechanic-notes">
+      <h3 id="objects">冰和工业能怎样结合？</h3>
+      <div class="ice-roots">
+        <div><b>冰 · 玩家的能力</b><span>冻结和解冻，改变物体的状态。</span></div>
+        <div><b>工业 · 玩家的目标</b><span>修复泄漏的管道，重启钻井。</span></div>
+      </div>
+      <p class="ice-joint">我把对象的状态当成锁。冻住它，什么会改变？</p>
+      <ul class="ice-studies"><li><img src="/assets/review/ice-vent.svg" width="80" height="58" alt=""><div><h4>喷口</h4><p>封住一处，另一处就喷得更远。</p><strong>改变通路</strong></div></li><li><img src="/assets/review/ice-load.svg" width="80" height="58" alt=""><div><h4>货箱</h4><p>箱子结冰，蒸汽就推得动了。</p><strong>推箱、垫脚、搭桥</strong></div></li><li><img src="/assets/review/ice-bot.svg" width="80" height="58" alt=""><div><h4>机器人</h4><p>降温再冻结，机器人就停下来。</p><strong>踢飞它，撞向另一台</strong></div></li><li><img src="/assets/review/ice-self.svg" width="80" height="58" alt=""><div><h4>玩家自己</h4><p>结冰后能浮在水上，却不能自己走。</p><strong>借蒸汽渡池</strong></div></li></ul>
+      <ol class="ice-spaces" start="3">
+        <li><b>管道解谜</b>蒸汽能把箱子推到哪里？</li>
+        <li><b>机器人战斗</b>从哪边踢，才能撞倒第二台？</li>
+        <li><b>从推箱到渡池</b>轮到我被推动，该从哪里下水？</li>
+      </ol>
+    </section></section><section class="article-section level-chapter" id="pressure"><h2><span class="case-chapter-no">03</span>上层管道 · 从封口到调压</h2><p class="factory-summary level-lead">玩家进工厂是来修漏气的管道。我想让他们先把蒸汽关掉，再遇到一个非得把它放出来才能解决的问题。</p>
+    <div class="factory-plan"><figure class="level-plate">
+        <div class="plan-map">
+          <img src="/assets/review/factory-plan-key.webp" width="2160" height="1820" loading="lazy"
+               alt="上层工厂第 1 至 5 题的布局和行进路线"><button type="button" data-plan-puzzle="1" style="left:47.8%;top:31.0%" aria-controls="plan-detail" aria-expanded="false" aria-label="第 1 题">1</button><button type="button" data-plan-puzzle="2" style="left:83.0%;top:37.6%" aria-controls="plan-detail" aria-expanded="false" aria-label="第 2 题">2</button><button type="button" data-plan-puzzle="3" style="left:57.6%;top:58.7%" aria-controls="plan-detail" aria-expanded="false" aria-label="第 3 题">3</button><button type="button" data-plan-puzzle="4" style="left:52.9%;top:79.4%" aria-controls="plan-detail" aria-expanded="false" aria-label="第 4 题">4</button><button type="button" data-plan-puzzle="5" style="left:15.6%;top:50.8%" aria-controls="plan-detail" aria-expanded="false" aria-label="第 5 题">5</button>
         </div>
-        <button type="button" data-br-close autofocus aria-label="关闭原稿">×</button>
+        <figcaption>上层栈道 · 从入口到第一台机器人
+          <span>点选图中编号，查看图解与实况。</span>
+        </figcaption>
+      </figure>
+      <div>
+        <h3>从门口的一道蒸汽开始</h3>
+        <p>去程我把封口、推箱、调压拆成三道题。折回来取宝时，三件事要一起做。</p>
+        <p>在转角能提前看见下方的宝箱。等走到栏杆外，玩家已经知道自己要去哪儿了。</p>
       </div>
-      <div class="br-stage" tabindex="0" aria-label="原稿画面" role="region">
-        <button type="button" class="br-board" aria-label="放大原稿"
-         data-zoom-in="放大原稿" data-zoom-out="缩小原稿" aria-pressed="false">
-          <img alt="" decoding="async">
-        </button>
-      </div>
-    </dialog><nav class="rv-case-end" aria-label="更多项目"><a href="/archive/">作品总览</a><a href="/projects/city/"><small>下一个项目</small>城市暗面 →</a></nav></main><footer class="rv-foot"><div class="shell"><a href="/zh/">杨郅恒</a><span>游戏设计作品集</span><a href="#main">回到顶部 ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="图片预览"><button type="button" data-close aria-label="关闭">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="放大图片"><img alt=""></button></div></dialog></body></html>
+    </div>
+    <iframe id="plan-detail" title="上层谜题图解与实况"
+            src="/projects/offshore-factory/walkthrough/?v=47aed923c3d0&amp;embed=plan&amp;lang=zh" loading="lazy" hidden></iframe>
+    <article class="factory-study" id="puzzle-1" data-study="1" data-step="1">
+          <h3><span class="level-index">第 1 题</span>先抬头，再转身</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-1-1.svg"
+                alt="先抬头，再转身" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 1 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 1 题实况">
+            <img src="/assets/review/factory-still-01.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>我把射线放在门边，让玩家一眼看见它和挡路的蒸汽。第二个喷口藏在门内侧，转个身就能再试一次。</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-2" data-study="2" data-step="1">
+          <h3><span class="level-index">第 2 题</span>这一次，要把蒸汽放出来</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-2-1.svg"
+                alt="这一次，要把蒸汽放出来" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 2 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 2 题实况">
+            <img src="/assets/review/factory-still-02.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>我让喷口一开始就处在冻结状态。先冻箱，再解冻喷口，最后重新封口。同一束射线，这次得用三次。</p>
+            </div>
+          </div>
+        </article>
+    <div class="study-turn"><h3>一根管道，两处变化</h3>
+      <p>我把调压拆成两道题。先让玩家看见另一头的变化，再让他们借那一头的蒸汽推箱。</p>
+    </div>
+    <article class="factory-study" id="puzzle-3" data-study="3" data-step="1">
+          <h3><span class="level-index">第 3 题</span>让玩家看见压力去了哪里</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-3-1.svg"
+                alt="让玩家看见压力去了哪里" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 3 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 3 题实况">
+            <img src="/assets/review/factory-still-03.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>我把两个喷口放进同一视野。低处的蒸汽刚停，高处的喷流就伸到栈道上，玩家能看清自己刚才做了什么。</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-4" data-study="4" data-step="1">
+          <h3><span class="level-index">第 4 题</span>隔着栏杆，怎么推开货箱？</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-4-1.svg"
+                alt="隔着栏杆，怎么推开货箱？" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 4 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <figure class="rv-evidence-film" id="factory-footage"><video controls playsinline preload="none" poster="/assets/review/factory-still-04.webp" aria-label="第 4 题 · 隔栏取宝 · UE5 白盒实录 · 约 20 秒" src="/assets/review/factory-clip-zh.mp4"><track default kind="captions" srclang="zh" label="中文" src="/assets/review/factory-clip-zh.vtt"></video></figure>
+              <h4>设计意图</h4>
+              <p>实墙会遮住管道，敞开又能直接瞄准。我留下能射中箱子、却瞄不到内侧喷口的角度，让玩家从外侧调压。</p>
+            </div>
+          </div>
+        </article>
+    <div class="study-turn"><h3>如果看不见管道的另一头呢？</h3>
+      <p>上层还有两道管道题，穿插在战斗之间。我先增加一个喷口，让玩家回头调压，再用墙隔开两组管道。</p>
+    </div>
+    <article class="factory-study" id="puzzle-7" data-study="7" data-step="2">
+          <h3><span class="level-index">第 7 题</span>封得越多，路反而越窄</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-7-2.svg"
+                alt="封得越多，路反而越窄" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 7 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 7 题实况">
+            <img src="/assets/review/factory-still-07.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>前两个喷口都封住后，第三股蒸汽挡住了去路。我把能泄压的喷口留在身后，玩家得回头解冻一处。</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-10" data-study="10" data-step="0">
+          <h3><span class="level-index">第 10 题</span>把两组管道藏进迷宫</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-10-0.svg"
+                alt="把两组管道藏进迷宫" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 10 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 10 题实况">
+            <img src="/assets/review/factory-still-10.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>我先让玩家从高台看清两组管道。进了迷宫，墙挡住了远端的喷口，玩家要记住哪条路会被自己刚才的操作封住。</p>
+            </div>
+          </div>
+        </article></section><section class="article-section level-chapter" id="combat"><h2><span class="case-chapter-no">04</span>机器人 · 从解谜到战斗</h2><p class="factory-summary level-lead">我把高温机器人当成一道会追人的谜题。第一次，玩家得借货箱砸倒它。学会降温后，机器人自己就成了能被踢出去的冰块。</p>
+    <article class="factory-study" id="puzzle-5" data-study="5" data-step="1">
+          <h3><span class="level-index">第 5 题</span>第一次遇敌，还是一道推箱题</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-5-1.svg"
+                alt="第一次遇敌，还是一道推箱题" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 5 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 5 题实况">
+            <img src="/assets/review/factory-still-05.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>玩家还没有降温冰球。我把机器人放在货箱的落点上，旁边紧挨着高台。冰块砸倒敌人后，刚好能给玩家垫脚。</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-6" data-study="6" data-step="2">
+          <h3><span class="level-index">第 6 题</span>换一把钥匙，遇见同样的敌人</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-6-2.svg"
+                alt="换一把钥匙，遇见同样的敌人" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 6 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 6 题实况">
+            <img src="/assets/review/factory-still-06.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>我让玩家从入口就能看见冰球装置，登上高台才拿得到。下一台机器人仍在追来，这次可以边跑边降温，再冻住它。</p>
+            </div>
+          </div>
+        </article>
+    <div class="study-turn"><h3>冻住以后，往哪儿踢？</h3>
+      <p>高温值降到零，射线才能冻住机器人。接下来可以把它踢向墙面、踢下平台，或者撞向另一台机器人。我想试试，能不能只靠场地让玩家想到最后一种。</p>
+    </div>
+    <div class="level-pair kick-lines">
+      <figure class="level-plate"><a class="zoom" href="/assets/factory-case/combat-corridor.webp"><img src="/assets/factory-case/combat-corridor.webp" alt="窄廊里两台机器人的相对位置" loading="lazy" decoding="async" width="960" height="540"></a><figcaption>窄廊 · 转角限制来路。</figcaption></figure>
+      <figure class="level-plate"><a class="zoom" href="/assets/factory-case/combat-floor.webp"><img src="/assets/factory-case/combat-floor.webp" alt="开阔地中的绕行与踢飞方向" loading="lazy" decoding="async" width="960" height="540"></a><figcaption>开阔地 · 站位决定方向。</figcaption></figure>
+    </div>
+    <article class="factory-study" id="puzzle-8" data-study="8" data-step="1">
+          <h3><span class="level-index">第 8 题</span>窄廊替玩家排好角度</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-8-1.svg"
+                alt="窄廊替玩家排好角度" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 8 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 8 题实况">
+            <img src="/assets/review/factory-still-08.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>我让第二台机器人沿着 L 形过道追来。玩家在转角冻住第一台时，走廊把后面那台也引到踢飞的路线上。</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-9" data-study="9" data-step="1">
+          <h3><span class="level-index">第 9 题</span>撤掉走廊，让玩家自己找角度</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-9-1.svg"
+                alt="撤掉走廊，让玩家自己找角度" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 9 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 9 题实况">
+            <img src="/assets/review/factory-still-09.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>我把两台机器人分到落点两侧。想一脚撞倒两台，就得先冻住一台，再绕到它背后，把另一台放进自己的视线。</p>
+            </div>
+          </div>
+        </article>
+    <div class="level-afterword"><h3>我走查时，还是把两台分开解决了</h3>
+      <p>两张图里我都留出了连锁踢飞的角度，但实录里我没等第二台追上来。下次试玩，我想调整第二台的出场时间，看玩家会不会等它靠近再踢。</p>
+    </div></section><section class="article-section level-chapter" id="traversal"><h2><span class="case-chapter-no">05</span>生化池 · 从推箱到渡池</h2><p class="factory-summary level-lead">拿到供电区的钥匙后，原路被封，玩家得从下层的生化池绕回去。我又把货箱摆在了喷口前，这次玩家得先想清楚，它掉在哪里才有用。</p>
+    <article class="factory-study" id="puzzle-11" data-study="11" data-step="2">
+          <h3><span class="level-index">第 11 题</span>先给池边留一条路</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-11-2.svg"
+                alt="先给池边留一条路" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 11 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 11 题实况">
+            <img src="/assets/review/factory-still-11.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>我让玩家先看见被挡住的高路，再把他们引到池边。这里可以沿岸走，失足落水也只会回到岸上。</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-12" data-study="12" data-step="2">
+          <h3><span class="level-index">第 12 题</span>把箱子的落点移到水里</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-12-2.svg"
+                alt="把箱子的落点移到水里" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 12 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 12 题实况">
+            <img src="/assets/review/factory-still-12.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>下一座池子绕不过去，也跳不过去。我把熟悉的长货箱摆在高台上。推下去后，露出水面的那一段刚好够玩家起跳。</p>
+            </div>
+          </div>
+        </article>
+    <div class="study-turn"><h3>如果被蒸汽推走的是玩家呢？</h3>
+      <p>我沿用货箱结冰后能被推动的规则，把冻结对象换成了玩家。浮起来的代价是失去走跳和转向的能力，路线要在入水前决定。</p>
+    </div>
+    <article class="factory-study" id="puzzle-13" data-study="13" data-step="2">
+          <h3><span class="level-index">第 13 题</span>拿走货箱，留下喷口</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-13-2.svg"
+                alt="拿走货箱，留下喷口" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 13 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 13 题实况">
+            <img src="/assets/review/factory-still-13.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>单向门从这边打不开。我把自冻装置放在绕行的池边。冻住自己，玩家也能被推到对岸，再从背面把门打开。</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-14" data-study="14" data-step="1">
+          <h3><span class="level-index">第 14 题</span>谁来替冰块转弯？</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-14-1.svg"
+                alt="谁来替冰块转弯？" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 14 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 14 题实况">
+            <img src="/assets/review/factory-still-14.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>我把弯道放在两股蒸汽交接的位置。入水以后不能转向，站在岸上就要先看清第一股蒸汽会把自己送到哪里。</p>
+            </div>
+          </div>
+        </article>
+    <div class="study-turn"><h3>从高处再看一次池面</h3>
+      <p>我让玩家先经过三喷口池，再乘升降台回到走过的区域。等他们从高路下来，又回到同一座池子前。</p>
+    </div>
+    <article class="factory-study" id="puzzle-15" data-study="15" data-step="3">
+          <h3><span class="level-index">第 15 题</span>从背面打开来时的高路</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-15-3.svg"
+                alt="从背面打开来时的高路" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 15 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 15 题实况">
+            <img src="/assets/review/factory-still-15.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>我在池边留了升降台。玩家从高处重新遇到搭桥时用过的喷口，又能绕到最初那条高路的背面，把它清出来。</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-16" data-study="16" data-step="2">
+          <h3><span class="level-index">第 16 题</span>两次转向，一次起步</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-16-2.svg"
+                alt="两次转向，一次起步" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 16 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 16 题实况">
+            <img src="/assets/review/factory-still-16.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>回到刚才的池边，三处喷口分别朝向三段水面。我让玩家在岸上先调好压力，确认前一股蒸汽能把自己送进下一股。</p>
+            </div>
+          </div>
+        </article><article class="factory-study" id="puzzle-17" data-study="17" data-step="2">
+          <h3><span class="level-index">第 17 题</span>让桥只搭到一半</h3>
+          <div class="study-spread">
+            <div>
+              <div class="study-line"><b>解法步骤</b>
+                <button type="button" class="study-model">3D 模型</button></div>
+              <div class="study-diagram"><img src="/projects/offshore-factory/walkthrough/assets/step-17-2.svg"
+                alt="让桥只搭到一半" decoding="async" loading="lazy"></div>
+              <div class="study-steps" role="group" aria-label="第 17 题"></div>
+              <p class="study-caption"></p>
+            </div>
+            <div>
+              <div class="study-line"><b>UE5 实况</b></div>
+              <button type="button" class="study-movie" aria-label="播放第 17 题实况">
+            <img src="/assets/review/factory-still-17.webp" loading="lazy" width="960" height="400" alt="">
+            <span>播放实况</span>
+          </button>
+              <h4>设计意图</h4>
+              <p>我把池面加宽，让货箱落在下一股蒸汽前。桥的尽头正好是自冻的起点，剩下的水面要靠三股蒸汽接力。</p>
+            </div>
+          </div>
+        </article></section><section class="article-section level-chapter" id="factory-walkthrough"><h2><span class="case-chapter-no">06</span>空间组织与三维导览</h2><p class="factory-summary level-lead">我在控制室和供电区各留了一扇朝向钻井的窗。玩家沿途两次看见目标，最后才走到它身边。</p>
+    <div class="level-triptych">
+      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/control-room.webp"><img src="/assets/prototypes/control-room.webp" alt="控制室的窗" loading="lazy" decoding="async" width="1600" height="955"></a><figcaption>控制室 · 看得到钻井，旁边的门还打不开。</figcaption></figure>
+      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/factory-reader/power-window.webp"><img src="/assets/prototypes/factory-reader/power-window.webp" alt="供电区 · 拿到钥匙，窗外又出现了钻井。" loading="lazy" decoding="async" width="1400" height="833"></a><figcaption>供电区 · 拿到钥匙，窗外又出现了钻井。</figcaption></figure>
+      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/factory-reader/rig-crane.webp"><img src="/assets/prototypes/factory-reader/rig-crane.webp" alt="钻井平台 · 乘升降台折返，开门抵达目标。" loading="lazy" decoding="async" width="1400" height="831"></a><figcaption>钻井平台 · 乘升降台折返，开门抵达目标。</figcaption></figure>
+    </div>
+
+    <div class="level-subhead"><h3>上层看管道，下层看落点</h3>
+      <p>上层，玩家能从高台看清管道。走进迷宫后，墙挡住了远端的喷口，调压时就得记住管道通向哪里。下层，我把池子的转弯放在两股蒸汽交接的地方，让玩家在下水前先看清自己会漂到哪儿。</p>
+    </div>
+    <div class="factory-tour" id="puzzle-tour"><header class="factory-tour__bar"><h3 id="factory-tour-title">工厂导览 · 17 道谜题</h3>
+<button type="button" aria-controls="factory-puzzles" aria-expanded="false" data-tour-expand data-open="全屏查看" data-close="退出全屏"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg><span>全屏查看</span></button></header>
+<iframe id="factory-puzzles" title="工厂总图与上下层 17 道谜题的交互导览" src="/projects/offshore-factory/walkthrough/?v=47aed923c3d0&amp;embed=1&amp;lang=zh#map" loading="lazy"></iframe></div></section></article></div></main><footer class="rv-foot"><div class="shell"><a href="/zh/">杨郅恒</a><span>游戏设计作品集</span><a href="#main">回到顶部 ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="图片预览"><button type="button" data-close aria-label="关闭">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="放大图片"><img alt=""></button></div></dialog></body></html>

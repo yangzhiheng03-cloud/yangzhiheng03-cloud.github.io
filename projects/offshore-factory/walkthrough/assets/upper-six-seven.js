@@ -1,4 +1,4 @@
-import { BoxGeometry, Group, Mesh, MeshStandardMaterial, SphereGeometry, Vector3 } from './three-vendor.js';
+import { DoubleSide, BoxGeometry, Group, Mesh, MeshStandardMaterial, SphereGeometry, Vector3 } from './three-vendor.js';
 import { ueToWorld as w } from './factory-route.js';
 import { groundRing, makePort, pin, scaleFigure, vapourTexture } from './five-states.js';
 
@@ -36,8 +36,8 @@ function basicFight(scene,model,guide) {
   const mark=groundRing(ink,hostile.toArray(),.47,green,guide);
   const mats=[];
   enemy.traverse(m=>{if(m.isMesh)mats.push([m,m.material]);});
-  const cooled=new MeshStandardMaterial({color:0x548586,roughness:.72});
-  const frozen=new MeshStandardMaterial({color:0x64c9d4,roughness:.29,emissive:0x10363c});
+  const cooled=new MeshStandardMaterial({side:DoubleSide,color:0x548586,roughness:.72});
+  const frozen=new MeshStandardMaterial({side:DoubleSide,color:0x64c9d4,roughness:.29,emissive:0x10363c});
   const ePin=pin('heat-6','高温机器人',hit.toArray(),[-1,-1]);
   const pPin=pin('player-6','玩家 · 冰球',muzzle.toArray(),[1,1]);
   const p={state:'initial',progress:0,duration:920,stops:{initial:0,cooled:1,frozen:2,solved:3},pins:[ePin,pPin]};

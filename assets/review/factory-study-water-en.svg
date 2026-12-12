@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" lang="en" role="img" aria-labelledby="title desc">
+<title id="title">Make a ledge / Guide the ball</title>
+<desc id="desc">Ice projects from falling water to form a ledge. Ice blocks redirect a ball, support a tilted plank and extend its route into a recess.</desc>
+<defs>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="11" cy="11" r="1.15" fill="#d7ded5"/>
+  </pattern>
+  <pattern id="hatch" width="11" height="11" patternUnits="userSpaceOnUse">
+    <rect width="11" height="11" fill="#dce2d6"/>
+    <path d="M0 11L11 0" stroke="#a7b9aa" stroke-width="1.5"/>
+  </pattern>
+  <pattern id="flow" width="56" height="98" patternUnits="userSpaceOnUse">
+    <rect width="56" height="98" fill="#d8eeea"/>
+    <path d="M9 8v64m20-40v54m17-78v34m0 14v18" stroke="#b3dbd6" fill="none" stroke-width="3" stroke-linecap="round"/>
+  </pattern>
+  <marker id="tip" viewBox="0 0 14 14" refX="11" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M0 0L14 7L0 14L3 7Z" fill="#2d6052"/>
+  </marker>
+  <marker id="orange" viewBox="0 0 20 20" refX="17" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M0 0L20 10L0 20L4 10Z" fill="#d36320"/>
+  </marker>
+</defs>
+<rect width="900" height="430" fill="#faf9f2"/>
+<rect x="24" y="74" width="852" height="310" fill="url(#grid)"/>
+<path d="M450 29V394M30 71H420M480 71H870" fill="none" stroke="#c5d2c6" stroke-width="2"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#153d33">
+  <text x="30" y="50">Make a ledge</text><text x="480" y="50">Guide the ball</text>
+</g>
+<g stroke-linejoin="round">
+  <g transform="translate(55 123)">
+  <rect width="86" height="234" fill="url(#flow)"/>
+  <path d="M0 0v234M86 0v234" stroke="#77b1ad" fill="none" stroke-width="2"/>
+</g>
+  <path d="M28 104H147V128H28M422 298H315V366H422" fill="url(#hatch)" stroke="#24453b" stroke-width="4"/>
+  <path d="M28 104H147M315 299H422" stroke="#24453b" stroke-width="8"/>
+  <path d="M70 168v68m35 26v58" fill="none" stroke="#67a9a6" stroke-width="3.5"/>
+  <g transform="translate(140 209)">
+  <rect width="121" height="68" rx="3" fill="#83dbdc" stroke="#176463" stroke-width="3.5"/>
+  <path fill="#c3f4ee" d="M3 3H117L106 14H14V54L3 64Z"/>
+  <path fill="#55bdc1" d="M118 5V65H5L15 54H106V15Z"/>
+  <path fill="none" stroke="#ddfffa" stroke-width="3" d="M20 28L26 22M21 39L38 22"/>
+</g>
+  <path d="M167 244H238" fill="none" stroke="#d36320" stroke-width="5" marker-end="url(#orange)"/>
+  <path d="M364 282Q322 157 235 193" fill="none" stroke="#2d6052" stroke-width="3.8" stroke-dasharray="8 5" marker-end="url(#tip)"/>
+  <path d="M194 191Q178 91 120 93" fill="none" stroke="#2d6052" stroke-width="3.8" stroke-dasharray="8 5" marker-end="url(#tip)"/>
+  <circle cx="364" cy="282" r="6" fill="#2d6052"/>
+  <path d="M28 345H312V365H28Z" fill="#c8e6e3"/>
+  <path d="M28 345H312M47 355H98M167 355h33" stroke="#77b1ad" stroke-width="3"/>
+  <path d="M28 367H422v24H28Z" fill="url(#hatch)"/><path d="M28 366H422" stroke="#24453b" stroke-width="4"/>
+  <g transform="translate(450)">
+    <g transform="translate(92 91)">
+  <rect width="284" height="258" fill="url(#flow)"/>
+  <path d="M0 0v258M284 0v258" stroke="#77b1ad" fill="none" stroke-width="2"/>
+</g>
+    <path d="M30 115L232 177V195L30 133Z" fill="url(#hatch)" stroke="#24453b" stroke-width="4"/>
+    <path d="M177 345L220 263L260 345Z" fill="url(#hatch)" stroke="#24453b" stroke-width="4"/>
+    <g transform="translate(296 131)">
+  <rect width="67" height="76" rx="3" fill="#83dbdc" stroke="#176463" stroke-width="3.5"/>
+  <path fill="#c3f4ee" d="M3 3H63L52 14H14V62L3 72Z"/>
+  <path fill="#55bdc1" d="M64 5V73H5L15 62H52V15Z"/>
+  <path fill="none" stroke="#ddfffa" stroke-width="3" d="M20 28L26 22M21 39L38 22"/>
+</g>
+    <g transform="translate(263 254)">
+  <rect width="60" height="64" rx="3" fill="#83dbdc" stroke="#176463" stroke-width="3.5"/>
+  <path fill="#c3f4ee" d="M3 3H56L45 14H14V50L3 60Z"/>
+  <path fill="#55bdc1" d="M57 5V61H5L15 50H45V15Z"/>
+  <path fill="none" stroke="#ddfffa" stroke-width="3" d="M20 28L26 22M21 39L38 22"/>
+</g>
+    <g transform="translate(103 283)">
+  <rect width="55" height="59" rx="3" fill="#83dbdc" stroke="#176463" stroke-width="3.5"/>
+  <path fill="#c3f4ee" d="M3 3H51L40 14H14V45L3 55Z"/>
+  <path fill="#55bdc1" d="M52 5V56H5L15 45H40V15Z"/>
+  <path fill="none" stroke="#ddfffa" stroke-width="3" d="M20 28L26 22M21 39L38 22"/>
+</g>
+    <path d="M142 270L330 214L335 231L147 287Z" fill="#8ba698" stroke="#24453b" stroke-width="4"/>
+    <circle cx="220" cy="257" r="7" fill="#faf9f2" stroke="#24453b" stroke-width="3"/>
+    <path d="M28 326H43Q63 368 85 326H116V345H422V389H28Z" fill="url(#hatch)"/>
+    <path d="M28 326H43Q63 368 85 326H116V345H422" fill="none" stroke="#24453b" stroke-width="4"/>
+    <path d="M110 124L227 160Q279 177 279 195Q279 208 262 217L159 248Q111 267 93 267Q64 267 64 309" fill="none" stroke="#d36320" stroke-dasharray="9 5" stroke-width="4.5" marker-end="url(#orange)"/>
+    <path fill="#d36320" d="M173 135L188 148L168 151L174 144ZM211 224L197 237L216 240L211 233Z"/>
+    <circle cx="92" cy="116" r="16" fill="#f6a350" stroke="#8a4116" stroke-width="3.5"/>
+    <circle cx="86" cy="110" r="4" fill="#ffedc8"/>
+    <circle cx="64" cy="331" r="14" fill="#f9d5a9" stroke="#d36320" stroke-width="3" stroke-dasharray="5 4"/>
+  </g>
+</g>
+</svg>

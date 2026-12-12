@@ -1,4 +1,4 @@
-import { Group, MeshStandardMaterial, Vector3 } from './three-vendor.js';
+import { DoubleSide, Group, MeshStandardMaterial, Vector3 } from './three-vendor.js';
 import { ueToWorld as w } from './factory-route.js';
 import { groundRing, makePort, pin, vapourTexture } from './five-states.js';
 import { frozenSwimmer } from './pool-player.js';
@@ -179,7 +179,7 @@ function bigPool(scene,model,guide){
   const upperSteam=pressure(ink,guide,texture,upperPorts),current=pressure(ink,guide,texture,jets17);
   const block=absoluteActor(model,'PoolBlock17');
   const original=[];block.node.traverse(m=>{if(m.isMesh)original.push([m,m.material]);});
-  const frost=new MeshStandardMaterial({color:0x5dc2ce,emissive:0x11464a,roughness:.3});
+  const frost=new MeshStandardMaterial({side:DoubleSide,color:0xc9edf3,emissive:0x225963,roughness:.3});
   let frozenBefore=false;
   const swimmer=frozenSwimmer();ink.add(swimmer.figure);
   const start=[-860,-4960,-1850],edge=[-713,-4960,-1850],down=[-650,-4960,-2370];

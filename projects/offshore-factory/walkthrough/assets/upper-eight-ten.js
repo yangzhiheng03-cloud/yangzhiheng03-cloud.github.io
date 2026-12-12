@@ -1,4 +1,4 @@
-import { Group, MeshStandardMaterial, Vector3 } from './three-vendor.js';
+import { DoubleSide, Group, MeshStandardMaterial, Vector3 } from './three-vendor.js';
 import { ueToWorld as w } from './factory-route.js';
 import { groundRing, makePort, pin, scaleFigure, vapourTexture } from './five-states.js';
 
@@ -23,10 +23,10 @@ function fighter(model,name) {
   const actor=model.getObjectByName(name);
   if(!actor)throw new Error('厂房模型缺少 '+name);
   const origin=actor.position.clone();
-  const ice=new MeshStandardMaterial({color:0x71cbd4,emissive:0x163841,roughness:.31});
+  const ice=new MeshStandardMaterial({side:DoubleSide,color:0x71cbd4,emissive:0x163841,roughness:.31});
   const surfaces=[];
   actor.traverse(o=>{if(o.isMesh)surfaces.push([o,o.material]);});
-  const faded=new MeshStandardMaterial({color:0xbfc5ba,transparent:true,opacity:.22,depthWrite:false,roughness:1});
+  const faded=new MeshStandardMaterial({side:DoubleSide,color:0xbfc5ba,transparent:true,opacity:.22,depthWrite:false,roughness:1});
   let previous=false, muted=false;
   const recolour=()=>{for(const [mesh,original] of surfaces)mesh.material=muted?faded:previous?ice:original;};
   return {

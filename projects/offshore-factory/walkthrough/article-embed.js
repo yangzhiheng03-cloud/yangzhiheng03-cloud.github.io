@@ -3,18 +3,36 @@
   const frame = tour.querySelector('iframe');
   const toggle = tour.querySelector('[data-tour-expand]');
   const label = toggle.querySelector('span');
-  let pendingPuzzle;
-  let observer;
+  const plan = document.getElementById('plan-detail');
+  const pins = document.querySelectorAll('[data-plan-puzzle]');
+  const frames = [frame, plan];
+  function syncTheme() {
+    for (const panel of frames) {
+      const root = panel.contentDocument?.documentElement;
+      if (root) root.dataset.theme = document.documentElement.dataset.theme || 'light';
+    }
+  }
+  new MutationObserver(syncTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
   let readingPosition = 0;
 
-  function selectPuzzle() {
-    const main = frame.contentDocument?.querySelector('main');
-    if (!main || !pendingPuzzle) return;
-    const target = new URL(frame.src);
-    target.hash = pendingPuzzle;
-    if (frame.contentWindow.location.href !== target.href) frame.contentWindow.location.replace(target.href);
-    pendingPuzzle = undefined;
+  function select(panel, id) {
+    panel.loading = 'eager';
+    if (!panel.hasAttribute('data-connected')) {
+      panel.dataset.pending = id;
+      return;
+    }
+    panel.contentWindow.dispatchEvent(new CustomEvent('puzzleselect', {detail:id}));
   }
+
+  function pauseOthers(current) {
+    for (const video of document.querySelectorAll('main video')) {
+      if (current !== video && !video.paused) video.pause();
+    }
+    for (const panel of frames) {
+      if (panel !== current) panel.contentDocument?.querySelector('#gameplay')?.pause();
+    }
+  }
+  document.addEventListener('play', event => pauseOthers(event.target), true);
 
   function setExpanded(expanded) {
     tour.classList.toggle('is-expanded', expanded);
@@ -52,29 +70,65 @@
   }
   document.addEventListener('keydown', handleEscape);
 
-  function connect() {
-    const doc = frame.contentDocument;
+  function align(panel, target) {
+    if (panel === frame && tour.classList.contains('is-expanded')) return;
+    const rect = panel.getBoundingClientRect();
+    const margin = innerWidth <= 900 ? 134 : 90;
+    const y = target ? rect.top + target.getBoundingClientRect().top : rect.top;
+    if (y < margin || y > margin + 48) window.scrollBy({top:y - margin, behavior:'instant'});
+  }
+
+  function connect(panel) {
+    const doc = panel.contentDocument;
     const main = doc?.querySelector('main');
-    if (!main) return;
-    doc.documentElement.classList.toggle('tour-wide', tour.classList.contains('is-expanded'));
+    if (!main || doc.readyState !== 'complete' || main.dataset.connected) return;
+    main.dataset.connected = panel.dataset.connected = 'true';
+    doc.documentElement.classList.toggle('tour-wide', panel === frame && tour.classList.contains('is-expanded'));
+    syncTheme();
     doc.addEventListener('keydown', handleEscape);
-    observer?.disconnect();
-    observer = new ResizeObserver(() => {
-      if (!tour.classList.contains('is-expanded')) {
-        frame.style.setProperty('--tour-height', Math.ceil(main.getBoundingClientRect().height) + 'px');
+    const resize = () => {
+      if (panel === frame && tour.classList.contains('is-expanded')) return;
+      panel.style.setProperty('--tour-height', Math.ceil(main.getBoundingClientRect().height) + 'px');
+    };
+    new ResizeObserver(resize).observe(main);
+    panel.addEventListener('puzzlechange', event => {
+      const closed = event.detail === 'map';
+      if (panel === plan) {
+        const previous = document.querySelector('[data-plan-puzzle][aria-expanded="true"]');
+        for (const pin of pins) pin.setAttribute('aria-expanded', String(pin.dataset.planPuzzle === event.detail));
+        plan.hidden = closed;
+        if (closed) {
+          previous?.focus({preventScroll:true});
+          previous?.scrollIntoView({block:'center',behavior:'instant'});
+          return;
+        }
       }
+      resize();
+      align(panel, closed ? null : doc.getElementById('puzzle-detail'));
     });
-    observer.observe(main);
-    selectPuzzle();
+    if (panel.dataset.pending) {
+      select(panel, panel.dataset.pending);
+      delete panel.dataset.pending;
+    }
+  }
+  for (const pin of pins) {
+    pin.addEventListener('click', () => {
+      plan.hidden = false;
+      select(plan, pin.getAttribute('aria-expanded') === 'true' ? 'map' : pin.dataset.planPuzzle);
+    });
   }
   document.querySelectorAll('a[data-tour-start]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       frame.loading = 'eager';
-      pendingPuzzle = link.dataset.tourStart;
-      selectPuzzle();
+      if (frame.hasAttribute('data-connected') && frame.contentDocument.body.dataset.view !== 'map') {
+        select(frame, link.dataset.tourStart);
+      }
     });
   });
-  frame.addEventListener('load', connect);
-  connect();
+  for (const panel of frames) {
+    panel.addEventListener('puzzleplay', () => pauseOthers(panel));
+    panel.addEventListener('load', () => connect(panel));
+    connect(panel);
+  }
 })();

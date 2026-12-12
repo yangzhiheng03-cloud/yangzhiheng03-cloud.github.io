@@ -27,65 +27,187 @@ const facilities = [
 
 export function mountAtlas(container, {lang, onSelect}) {
   const en = lang.toLowerCase().startsWith('en');
-  const title = en ? 'Factory puzzle map' : '工厂谜题总图';
+  const t = (zh, english) => en ? english : zh;
+  const zoomIn = t('放大地图', 'Zoom in');
+  const zoomOut = t('缩小地图', 'Zoom out');
+  const floors = [t('上层', 'Upper'), t('下层', 'Lower')];
+  const names = [t('蒸汽管道', 'Steam works'), t('生化池', 'Pools')];
   container.classList.add('factory-atlas');
   container.innerHTML = `
-    <figure class="atlas-figure" aria-label="${title}">
-      <figcaption>${en ? 'Select a number on the map to explore that puzzle.' : '点选图中编号，进入对应区域查看谜题。'}</figcaption>
-      <div class="atlas-map">
-        <img src="assets/factory-atlas.svg" width="2020" height="1320" alt="${en ? 'Cutaway of the steam works above the biochemical pools. Matching lift shafts line up vertically.' : '蒸汽管道在上，生化池在下，两层竖向展开，升降台上下对齐。'}">
-        <div class="atlas-markers"></div>
-        <div class="atlas-index atlas-upper"><h2>${en ? 'Upper · Steam works' : '上层 · 蒸汽管道'}</h2><ol></ol></div>
-        <div class="atlas-index atlas-lower"><h2>${en ? 'Lower · Biochemical pools' : '下层 · 生化池'}</h2><ol start="11"></ol></div>
+    <div class="atlas-toolbar">
+      <div class="atlas-floors" role="group" aria-label="${t('楼层', 'Floors')}">
+        ${floors.map((label, i) => `<button type="button" data-floor="${i}" aria-pressed="${i===0}">${label}<span> · ${names[i]}</span></button>`).join('')}
       </div>
-    </figure>
-    <details class="atlas-legend"><summary>${en ? 'Map key · Facilities and lifts' : '图例 · 场景设施与升降台'}</summary><dl></dl></details>`;
-  const markers = container.querySelector('.atlas-markers');
-  const lists = container.querySelectorAll('.atlas-index ol');
-  puzzles.forEach(([x,y,zhName,enName], index) => {
-    const id = String(index + 1);
-    const name = en ? enName : zhName;
+      <div class="atlas-tools">
+        <button type="button" class="atlas-out" aria-label="${zoomOut}" title="${zoomOut}" disabled>−</button>
+        <button type="button" class="atlas-in" aria-label="${zoomIn}" title="${zoomIn}">+</button>
+        <button type="button" class="atlas-fit">${t('全图', 'Fit')}</button>
+      </div>
+    </div>
+    <div class="atlas-layout">
+      <div class="atlas-stage">
+        <div class="atlas-window" role="group" aria-label="${t('双层地图', 'Floor map')}">
+          <div class="atlas-map">
+            <img src="assets/factory-atlas.svg" draggable="false" width="2020" height="1320" alt="${t('上下两层轴测图，蒸汽管道与生化池由升降台相连。','Cutaway of the steam works above the pools, connected by lifts.')}">
+          </div>
+        </div>
+      </div>
+      <ol class="atlas-index"></ol>
+    </div>
+    <div class="atlas-note">
+      <strong>${t('图例 · 设施与升降台','Key · Facilities and lifts')}</strong>
+      <span class="atlas-hint"></span>
+      <div class="atlas-legend"><dl></dl></div>
+    </div>`;
+
+  const windowBox = container.querySelector('.atlas-window');
+  const map = container.querySelector('.atlas-map');
+  const index = container.querySelector('.atlas-index');
+  const floorButtons = container.querySelectorAll('.atlas-floors button');
+  const zoomInButton = container.querySelector('.atlas-in');
+  const zoomOutButton = container.querySelector('.atlas-out');
+  const hint = container.querySelector('.atlas-hint');
+  const entries = [];
+  let zoom = 1;
+  let focusX = .5, focusY = .5;
+
+  function caption(text) {
+    hint.textContent = text || (zoom > 1 ? t('拖动地图查看细节', 'Drag to pan') : t('点选编号或题名，查看图解与实况', 'Select a puzzle for the diagram and gameplay'));
+  }
+  function center(x = focusX, y = focusY) {
+    focusX = x;
+    focusY = y;
+    windowBox.scrollLeft = x * map.offsetWidth - windowBox.clientWidth / 2;
+    windowBox.scrollTop = y * map.offsetHeight - windowBox.clientHeight / 2;
+  }
+  function reveal(left, top) {
+    const x = left * map.offsetWidth - windowBox.scrollLeft;
+    const y = top * map.offsetHeight - windowBox.scrollTop;
+    if (x < 24 || y < 24 || x > windowBox.clientWidth - 24 || y > windowBox.clientHeight - 24) center(left, top);
+  }
+  windowBox.onscroll = () => {
+    if (!map.offsetWidth || zoom === 1) return;
+    focusX = (windowBox.scrollLeft + windowBox.clientWidth / 2) / map.offsetWidth;
+    focusY = (windowBox.scrollTop + windowBox.clientHeight / 2) / map.offsetHeight;
+  };
+  new ResizeObserver(() => { if (zoom > 1) center(); }).observe(windowBox);
+  function resize(next, x, y) {
+    zoom = next;
+    if (zoom === 1) delete container.dataset.isolate;
+    map.style.width = zoom * 100 + '%';
+    windowBox.classList.toggle('is-zoomed', zoom > 1);
+    windowBox.tabIndex = zoom > 1 ? 0 : -1;
+    zoomInButton.disabled = zoom === 3;
+    zoomOutButton.disabled = zoom === 1;
+    if (zoom === 1) center(.5, .5);
+    else center(x, y);
+    caption();
+  }
+  zoomInButton.onclick = () => resize(zoom + .5);
+  zoomOutButton.onclick = () => resize(zoom - .5);
+  container.querySelector('.atlas-fit').onclick = () => resize(1);
+  let drag;
+  windowBox.onpointerdown = e => {
+    if (zoom > 1 && e.pointerType === 'mouse' && e.button === 0)
+      drag = {x:e.clientX, y:e.clientY, left:windowBox.scrollLeft, top:windowBox.scrollTop};
+  };
+  windowBox.onpointermove = e => {
+    if (!drag || e.buttons !== 1) return;
+    const dx = drag.x - e.clientX, dy = drag.y - e.clientY;
+    if (!windowBox.hasPointerCapture(e.pointerId)) {
+      if (Math.hypot(dx,dy) < 7) return;
+      windowBox.setPointerCapture(e.pointerId);
+    }
+    windowBox.scrollLeft = drag.left + dx;
+    windowBox.scrollTop = drag.top + dy;
+  };
+  windowBox.onpointerup = windowBox.onpointercancel = windowBox.onlostpointercapture = () => { drag = null; };
+
+  puzzles.forEach(([x, y, zh, english], i) => {
+    const id = String(i + 1);
+    const left = (x - 30) / 2020, top = (y - 98) / 1320;
+    const floor = Number(i >= 10);
+    const name = t(zh, english);
     const marker = document.createElement('button');
     marker.type = 'button';
+    marker.tabIndex = -1; // The floor index exposes the same puzzles to the keyboard.
     marker.className = 'atlas-marker';
     marker.dataset.atlasPuzzle = id;
-    marker.dataset.floor = index < 10 ? 'upper' : 'lower';
-    marker.style.left = ((x - 30) * 100 / 2020) + '%';
-    marker.style.top = ((y - 98) * 100 / 1320) + '%';
-    const description = en ? `Puzzle ${id} · ${name}` : `第 ${id} 题 · ${name}`;
-    marker.setAttribute('aria-label', description);
-    marker.title = description;
+    marker.dataset.floor = floor;
+    marker.style.left = left * 100 + '%';
+    marker.style.setProperty('--y', top * 100 + '%');
+    marker.setAttribute('aria-label', t(`第 ${id} 题 · ${name}`, `Puzzle ${id} · ${name}`));
     marker.textContent = id;
-    markers.append(marker);
+    map.append(marker);
     const li = document.createElement('li');
     const entry = document.createElement('button');
     entry.type = 'button';
-    entry.tabIndex = -1; // The matching map button is already in the keyboard sequence.
-    entry.innerHTML = `<span>${id}</span>${name}`;
+    entry.innerHTML = `<span>${id.padStart(2,'0')}</span>${name}`;
     li.append(entry);
-    lists[Number(index >= 10)].append(li);
+    index.append(li);
+    entries.push({marker, entry, li, floor, left, top});
     function highlight(active) {
       marker.classList.toggle('is-highlighted',active);
       entry.classList.toggle('is-highlighted',active);
+      caption(active && `${floors[floor]} · ${id.padStart(2,'0')}  ${name}`);
     }
     for (const trigger of [marker,entry]) {
-      trigger.addEventListener('pointerenter', () => highlight(true));
-      trigger.addEventListener('pointerleave', () => highlight(false));
-      trigger.addEventListener('focus', () => highlight(true));
-      trigger.addEventListener('blur', () => highlight(false));
-      trigger.addEventListener('click', () => onSelect(id));
+      trigger.setAttribute('aria-controls', 'puzzle-detail');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.onpointerenter = () => highlight(true);
+      trigger.onpointerleave = () => highlight(false);
+      trigger.onfocus = () => {
+        highlight(true);
+        if (zoom > 1 && trigger.matches(':focus-visible')) reveal(left, top);
+      };
+      trigger.onblur = () => highlight(false);
+      trigger.onclick = () => onSelect(id);
     }
   });
+  function setFloor(selected) {
+    container.dataset.level = selected;
+    floorButtons.forEach((button, i) => button.setAttribute('aria-pressed',String(selected === i)));
+    for (const {floor,li} of entries) li.hidden = floor !== selected;
+  }
+  floorButtons.forEach((button, i) => {
+    button.onclick = () => {
+      setFloor(i);
+      container.dataset.isolate = i;
+      resize(i ? 2 : 1.5, .576, i ? .66 : .25);
+    };
+  });
+  setFloor(0);
+  caption();
   const key = container.querySelector('.atlas-legend dl');
   for (const [code,zhLabel,enLabel] of facilities) {
     const pair = document.createElement('div');
-    pair.innerHTML = `<dt>${code}</dt><dd>${en ? enLabel : zhLabel}</dd>`;
+    pair.innerHTML = `<dt>${code}</dt><dd>${t(zhLabel,enLabel)}</dd>`;
     key.append(pair);
   }
   return {
+    select(id) {
+      for (const {marker,entry} of entries) {
+        const active = marker.dataset.atlasPuzzle === id;
+        marker.setAttribute('aria-expanded', String(active));
+        entry.setAttribute('aria-expanded', String(active));
+      }
+      if (id) {
+        const {floor} = entries[Number(id)-1];
+        if (container.hasAttribute('data-isolate') && Number(container.dataset.isolate) !== floor)
+          floorButtons[floor].click();
+        else setFloor(floor);
+      }
+    },
     focus(id) {
-      const button = Array.from(markers.children).find(b => b.dataset.atlasPuzzle === String(id));
-      button?.focus({preventScroll:true});
+      const target = entries[Number(id) - 1];
+      if (!target) return;
+      setFloor(target.floor);
+      if (zoom > 1) {
+        if (container.hasAttribute('data-isolate') && Number(container.dataset.isolate) !== target.floor)
+          floorButtons[target.floor].click();
+        else reveal(target.left, target.top);
+      }
+      target.marker.focus({preventScroll:true});
     }
   };
 }

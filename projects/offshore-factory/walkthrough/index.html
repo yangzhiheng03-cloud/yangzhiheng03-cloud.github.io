@@ -3,13 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="旋转极地海上工厂的三维白盒，逐步查看上层蒸汽管道与下层生化池的 17 道谜题。">
 <title>海上工厂 · 3D 谜题导览 | Klein Yang</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="preview.css">
-<link rel="stylesheet" href="assets/viewer.css">
+<link rel="stylesheet" href="preview.css?v=47aed923c3d0">
+<link rel="stylesheet" href="assets/viewer.css?v=47aed923c3d0">
 <script>if (new URLSearchParams(location.search).get('lang') === 'en') document.documentElement.lang = 'en';</script>
 <script>if (window.self !== window.top && new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('tour-embedded');</script>
-<link rel="stylesheet" href="article-embed.css?v=atlas1">
-<link rel="stylesheet" href="atlas.css">
-<link rel="stylesheet" href="puzzle-detail.css">
+<link rel="stylesheet" href="atlas.css?v=47aed923c3d0">
+<link rel="stylesheet" href="puzzle-detail.css?v=47aed923c3d0">
 </head>
 <body data-view="map" data-status="idle" data-puzzle-state="initial">
 <main>
@@ -17,23 +16,37 @@
  <div id="atlas-viewport"><div id="factory-atlas"></div></div>
  <section id="puzzle-detail" aria-labelledby="detail-heading" hidden>
  <header class="detail-bar">
-  <a id="back-to-map" class="map-return" href="#map">← 返回工厂总图</a>
-  <h2 id="detail-heading" tabindex="-1"></h2>
+  <button id="back-to-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg>总图</button>
+  <span id="floor"></span>
+  <nav aria-label="谜题切换">
+   <button id="prev-puzzle">← 上一题</button>
+   <button id="next-puzzle">下一题 →</button>
+  </nav>
  </header>
+ <div class="detail-heading">
+  <h2 id="detail-heading" tabindex="-1"></h2>
+ </div>
  <div class="layout">
   <section class="model-column" aria-label="工厂白盒，自由查看">
+   <div class="section-line">
+    <h3 id="analysis-heading">解法步骤</h3>
+  <span class="view-picker" role="group" aria-label="显示方式">
+   <button type="button" id="view-plan" aria-pressed="true">图解</button>
+   <button type="button" id="view-3d" aria-pressed="false">3D 模型</button>
+  </span>
+   </div>
    <div class="stage" id="stage">
     <img class="poster" id="poster" alt="">
     <div id="model" aria-label="可旋转的蒸汽工厂白盒模型"></div>
-    <div class="state-switch" role="group" aria-label="切换模型里的谜题状态">
-     <button type="button" id="state-initial" aria-pressed="true" aria-controls="model">初始状态</button>
-    </div>
-    <p id="status" role="status" aria-live="polite">正在载入工厂模型…</p>
-    <div class="tools" aria-label="镜头控制">
-     <button id="zoom-in" aria-label="放大模型" title="放大模型" disabled>＋</button>
-     <button id="zoom-out" aria-label="缩小模型" title="缩小模型" disabled>−</button>
-     <button id="reset-camera" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.1 7.4M4 4v6h6"/></svg>视角复位</button>
-    </div>
+   </div>
+   <p id="status" role="status" aria-live="polite" hidden></p>
+   <div class="tools" role="group" aria-label="镜头控制">
+    <button id="zoom-in" aria-label="放大模型" title="放大模型" disabled>＋</button>
+    <button id="zoom-out" aria-label="缩小模型" title="缩小模型" disabled>−</button>
+    <button id="reset-camera" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.1 7.4M4 4v6h6"/></svg>复位</button>
+    <span id="drag-hint">拖动旋转 · 右键平移</span>
+    <button id="label-switch" aria-pressed="true" disabled>标注</button>
+    <button id="touch-switch" aria-pressed="false" disabled>触控旋转</button>
    </div>
    <div class="caption">
     <span class="keys">
@@ -47,25 +60,21 @@
      <span class="kick-key" hidden><i></i>冰冻敌人的滑行方向</span>
      <span class="cut-key" hidden>遮挡池面的栈道和围墙已局部剖开</span>
     </span>
-    <span class="desktop-tip">拖动旋转 · 右键平移 · 滚轮缩放</span><span class="touch-tip">单指旋转 · 双指缩放或平移</span>
+
+   </div>
+   <div class="state-switch" role="group" aria-label="切换谜题步骤" id="states"></div>
+   <p id="observation" aria-live="polite"></p>
+  </section>
+  <section class="solution" aria-labelledby="footage-heading">
+   <div class="section-line"><h3 id="footage-heading">UE5 实况</h3><span id="place"></span></div>
+   <video id="gameplay" controls muted playsinline preload="none" aria-labelledby="footage-heading detail-heading"></video>
+   <div class="design-note">
+    <h3 id="intent-heading">设计意图</h3>
+    <p id="explanation"></p>
    </div>
   </section>
-  <aside aria-live="polite" aria-atomic="false">
-   <div class="place" id="place">第 1 题　/　入口门洞</div>
-   <h3 id="intent-heading">设计目标</h3>
-   <p id="explanation">我把冻结射线放在门边。门楣上的蒸汽封住入口，门后管束又从侧面截住通道，让玩家转过门洞后再找一次泄漏口。</p>
-   <div class="observation"><span class="chest-icon" aria-hidden="true" hidden>B</span><p id="observation">玩家来到门前，泄漏口喷出的蒸汽封住了门洞。</p></div>
-  </aside>
  </div>
- <section class="puzzle-analysis" aria-labelledby="analysis-heading">
-  <h3 id="analysis-heading">谜题图解</h3>
-  <div class="states" id="states"></div>
- </section>
- <nav class="detail-footer" aria-label="谜题导航">
-  <a class="map-return" id="back-after-steps" href="#map">← 返回工厂总图</a>
-  <a class="next" id="next-puzzle" href="#2"></a>
- </nav>
  </section>
 </main>
-<script type="module" src="preview.js?v=atlas1"></script>
+<script type="module" src="preview.js?v=47aed923c3d0"></script>
 </body></html>

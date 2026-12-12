@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" lang="en" role="img" aria-labelledby="title desc">
+<title id="title">Climb the ice pillar / Lift the gate</title>
+<desc id="desc">A pillar rising from the water makes a step to a higher ledge. Under a gate, the same upward force opens a passage.</desc>
+<defs>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="11" cy="11" r="1.15" fill="#d7ded5"/>
+  </pattern>
+  <pattern id="hatch" width="11" height="11" patternUnits="userSpaceOnUse">
+    <rect width="11" height="11" fill="#dce2d6"/>
+    <path d="M0 11L11 0" stroke="#a7b9aa" stroke-width="1.5"/>
+  </pattern>
+  <pattern id="flow" width="56" height="98" patternUnits="userSpaceOnUse">
+    <rect width="56" height="98" fill="#d8eeea"/>
+    <path d="M9 8v64m20-40v54m17-78v34m0 14v18" stroke="#b3dbd6" fill="none" stroke-width="3" stroke-linecap="round"/>
+  </pattern>
+  <marker id="tip" viewBox="0 0 14 14" refX="11" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M0 0L14 7L0 14L3 7Z" fill="#2d6052"/>
+  </marker>
+  <marker id="orange" viewBox="0 0 20 20" refX="17" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M0 0L20 10L0 20L4 10Z" fill="#d36320"/>
+  </marker>
+</defs>
+<rect width="900" height="430" fill="#faf9f2"/>
+<rect x="24" y="74" width="852" height="310" fill="url(#grid)"/>
+<path d="M450 29V394M30 71H420M480 71H870" fill="none" stroke="#c5d2c6" stroke-width="2"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#153d33">
+  <text x="30" y="50">Climb the ice pillar</text><text x="480" y="50">Lift the gate</text>
+</g>
+<g stroke-linejoin="round">
+  <g>
+  <path d="M28 310H422V365H28Z" fill="#c8e6e3"/>
+  <path d="M28 310H422" fill="none" stroke="#549d9c" stroke-width="3"/>
+  <path d="M39 324h41m-15 14h50m213-10h32m-78 16h39m56-25h31M202 352h45m-117-26h33" stroke="#8dbfbe" stroke-width="2.5"/>
+</g>
+  <path d="M28 284H129V366H28M422 146H325V366H422" fill="url(#hatch)" stroke="#24453b" stroke-width="4"/>
+  <path d="M28 285H129M325 147H422" stroke="#24453b" stroke-width="9"/>
+  <g transform="translate(175 216)">
+  <rect width="105" height="105" rx="3" fill="#83dbdc" stroke="#176463" stroke-width="3.5"/>
+  <path fill="#c3f4ee" d="M3 3H101L90 14H14V91L3 101Z"/>
+  <path fill="#55bdc1" d="M102 5V102H5L15 91H90V15Z"/>
+  <path fill="none" stroke="#ddfffa" stroke-width="3" d="M20 28L26 22M21 39L38 22"/>
+</g>
+  <path d="M228 300V237" stroke="#d36320" stroke-width="5" marker-end="url(#orange)"/>
+  <path d="M88 269Q135 150 214 200" fill="none" stroke="#2d6052" stroke-width="3.8" stroke-dasharray="8 5" marker-end="url(#tip)"/>
+  <path d="M246 198Q292 92 367 130" fill="none" stroke="#2d6052" stroke-width="3.8" stroke-dasharray="8 5" marker-end="url(#tip)"/>
+  <circle cx="88" cy="269" r="6" fill="#2d6052"/>
+  <path d="M28 367H422v24H28Z" fill="url(#hatch)"/><path d="M28 366H422" stroke="#24453b" stroke-width="4"/>
+  <g transform="translate(450)">
+    <g>
+  <path d="M28 310H422V365H28Z" fill="#c8e6e3"/>
+  <path d="M28 310H422" fill="none" stroke="#549d9c" stroke-width="3"/>
+  <path d="M39 324h41m-15 14h50m213-10h32m-78 16h39m56-25h31M202 352h45m-117-26h33" stroke="#8dbfbe" stroke-width="2.5"/>
+</g>
+    <path d="M58 366V99H392V366H354V132H96V366Z" fill="url(#hatch)" stroke="#24453b" stroke-width="4"/>
+    <path d="M108 193V304H342V193" fill="none" stroke="#6b8a7d" stroke-dasharray="8 6" stroke-width="3"/>
+    <path d="M102 133H348V193H102Z" fill="#b2c7b9" stroke="#24453b" stroke-width="4"/>
+    <path d="M124 136V188M157 136V188M190 136V188M224 136V188M258 136V188M291 136V188M324 136V188" fill="none" stroke="#557667" stroke-width="4"/>
+    <rect x="98" y="182" width="254" height="15" fill="#305648" stroke="#24453b" stroke-width="3"/>
+    <g transform="translate(132 199)">
+  <rect width="116" height="122" rx="3" fill="#83dbdc" stroke="#176463" stroke-width="3.5"/>
+  <path fill="#c3f4ee" d="M3 3H112L101 14H14V108L3 118Z"/>
+  <path fill="#55bdc1" d="M113 5V119H5L15 108H101V15Z"/>
+  <path fill="none" stroke="#ddfffa" stroke-width="3" d="M20 28L26 22M21 39L38 22"/>
+</g>
+    <path d="M190 298V221M298 293V211" fill="none" stroke="#d36320" stroke-width="5" marker-end="url(#orange)"/>
+    <path d="M28 367H422v24H28Z" fill="url(#hatch)"/><path d="M28 366H422" stroke="#24453b" stroke-width="4"/>
+  </g>
+</g>
+</svg>
