@@ -144,6 +144,7 @@
       // DOMParser treats noscript as live markup when the translated page is imported.
       page.querySelector('.basin-cover-stage noscript')?.remove();
       const position = readPosition();
+      const example = find('.bh-framework input:checked');
       const tocOpen = find('.contents').open;
       const playback = new Map();
       for (const video of document.querySelectorAll('main video')) {
@@ -154,6 +155,8 @@
         }
       }
       translateMain(document.importNode(page.querySelector('main#main'), true));
+      const translatedExample = example && document.getElementById(example.id);
+      if (translatedExample) translatedExample.checked = true;
       for (const selector of ['.skip', 'header.bar', 'footer.rv-foot']) {
         find(selector).replaceWith(document.importNode(page.querySelector(selector), true));
       }
