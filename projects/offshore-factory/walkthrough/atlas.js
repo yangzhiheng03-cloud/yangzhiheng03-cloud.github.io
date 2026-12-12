@@ -72,7 +72,7 @@ export function mountAtlas(container, {lang, onSelect}) {
   let focusX = .5, focusY = .5;
 
   function caption(text) {
-    hint.textContent = text || (zoom > 1 ? t('拖动地图查看细节', 'Drag to pan') : t('点选编号或题名，查看图解与实况', 'Select a puzzle for the diagram and gameplay'));
+    hint.textContent = text || (zoom > 1 ? t('拖动地图查看细节', 'Drag to pan') : t('点选编号或题名，查看3D 解法与实况', 'Select a puzzle for the 3D solution and gameplay'));
   }
   function center(x = focusX, y = focusY) {
     focusX = x;

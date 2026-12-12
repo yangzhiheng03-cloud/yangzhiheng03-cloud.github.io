@@ -1,4 +1,4 @@
-// Rows follow the control order. Each contains the state key, label, diagram caption,
+// Rows follow the control order. Each contains the state key, label, step caption,
 // ground-line legend and the model observation at that stop.
 function puzzle(number, location, title, explanation, poster, steps) {
   const observation = {}, legend = {};
@@ -157,13 +157,11 @@ export function localizeControls() {
     '#back-to-map': 'Map',
     '#prev-puzzle': '← Previous',
     '#next-puzzle': 'Next →',
-    '#view-3d': '3D model',
-    '#view-plan': 'Diagram',
     '#drag-hint': 'Drag to rotate · Right-drag to pan',
     '#label-switch': 'Labels',
     '#touch-switch': 'Rotate',
     '#intent-heading': 'Design intent',
-    '#analysis-heading': 'Solution steps',
+    '#analysis-heading': '3D solution',
     '#reset-camera': 'Reset',
     '.sight-key': 'Sightline to chest B',
     '.clear-key': 'Newly opened path',
@@ -188,8 +186,7 @@ export function localizeControls() {
     '.tools': 'Camera controls',
     '#zoom-in': 'Zoom in',
     '#zoom-out': 'Zoom out',
-    '.detail-bar nav': 'Puzzle navigation',
-    '.view-picker': 'View'
+    '.detail-bar nav': 'Puzzle navigation'
   };
   for (const [selector, label] of Object.entries(labels)) {
     const el = document.querySelector(selector);

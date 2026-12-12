@@ -3,12 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="旋转极地海上工厂的三维白盒，逐步查看上层蒸汽管道与下层生化池的 17 道谜题。">
 <title>海上工厂 · 3D 谜题导览 | Klein Yang</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="preview.css?v=47aed923c3d0">
-<link rel="stylesheet" href="assets/viewer.css?v=47aed923c3d0">
+<link rel="stylesheet" href="preview.css?v=dc5850af9319">
+<link rel="stylesheet" href="assets/viewer.css?v=dc5850af9319">
 <script>if (new URLSearchParams(location.search).get('lang') === 'en') document.documentElement.lang = 'en';</script>
 <script>if (window.self !== window.top && new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('tour-embedded');</script>
-<link rel="stylesheet" href="atlas.css?v=47aed923c3d0">
-<link rel="stylesheet" href="puzzle-detail.css?v=47aed923c3d0">
+<link rel="stylesheet" href="atlas.css?v=dc5850af9319">
+<link rel="stylesheet" href="puzzle-detail.css?v=dc5850af9319">
 </head>
 <body data-view="map" data-status="idle" data-puzzle-state="initial">
 <main>
@@ -29,14 +29,10 @@
  <div class="layout">
   <section class="model-column" aria-label="工厂白盒，自由查看">
    <div class="section-line">
-    <h3 id="analysis-heading">解法步骤</h3>
-  <span class="view-picker" role="group" aria-label="显示方式">
-   <button type="button" id="view-plan" aria-pressed="true">图解</button>
-   <button type="button" id="view-3d" aria-pressed="false">3D 模型</button>
-  </span>
+    <h3 id="analysis-heading">3D 解法</h3>
+    <button type="button" class="model-play" aria-controls="model"></button>
    </div>
    <div class="stage" id="stage">
-    <img class="poster" id="poster" alt="">
     <div id="model" aria-label="可旋转的蒸汽工厂白盒模型"></div>
    </div>
    <p id="status" role="status" aria-live="polite" hidden></p>
@@ -63,7 +59,7 @@
 
    </div>
    <div class="state-switch" role="group" aria-label="切换谜题步骤" id="states"></div>
-   <p id="observation" aria-live="polite"></p>
+   <p id="observation"></p>
   </section>
   <section class="solution" aria-labelledby="footage-heading">
    <div class="section-line"><h3 id="footage-heading">UE5 实况</h3><span id="place"></span></div>
@@ -76,5 +72,5 @@
  </div>
  </section>
 </main>
-<script type="module" src="preview.js?v=47aed923c3d0"></script>
+<script type="module" src="preview.js?v=dc5850af9319"></script>
 </body></html>

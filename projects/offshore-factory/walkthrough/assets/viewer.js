@@ -136,7 +136,7 @@ function markers(pane, navigate, puzzles) {
       tag.hidden = !valid;
       line.style.display = dot.style.display = valid ? '' : 'none';
       if (!valid) continue;
-      if (tag.tagName === 'BUTTON') tag.setAttribute('aria-pressed', String(item.id === current));
+      if (tag.tagName === 'BUTTON') tag.disabled = item.id === current;
       item.x = (projected.x * 0.5 + 0.5) * width;
       item.y = (0.5 - projected.y * 0.5) * height;
       visible.push(item);
@@ -296,6 +296,9 @@ export async function createFactoryViewer(container, { onStatus, onInteract, onN
   }
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
+  canvas.setAttribute('aria-keyshortcuts', 'Space Enter');
+  canvas.setAttribute('aria-description', document.documentElement.lang === 'en'
+    ? 'Click or press Space to pause or play. Drag to rotate.' : '单击或按空格键暂停或播放，拖动旋转。');
   canvas.setAttribute('aria-label',modelText('工厂三维模型。方向键旋转，Shift 加方向键平移，加减号缩放，数字 0 复位。'));
   stage.append(canvas);
   const overlay=document.createElement('div');overlay.className='fr-markers';stage.append(overlay);
@@ -367,7 +370,7 @@ export async function createFactoryViewer(container, { onStatus, onInteract, onN
       camera.updateProjectionMatrix();controls.update();
       if(t===1)transition=null;else requestDraw();
     }
-    if(motion){
+    if(motion && motion.pausedAt == null){
       const t=MathUtils.clamp((now-motion.at)/motion.duration,0,1);
       const eased=t*t*(3-2*t);
       puzzles[mode].paint(MathUtils.lerp(motion.from,motion.to,eased),true);
@@ -417,6 +420,15 @@ export async function createFactoryViewer(container, { onStatus, onInteract, onN
       motion={from:puzzle.progress,to,at:performance.now(),duration:Math.max(160,puzzle.duration*Math.abs(to-puzzle.progress))};
     }
     requestDraw();
+  }
+  function pauseMotion(paused) {
+    if (!motion) return;
+    if (paused) motion.pausedAt ??= performance.now();
+    else if (motion.pausedAt != null) {
+      motion.at += performance.now() - motion.pausedAt;
+      delete motion.pausedAt;
+      requestDraw();
+    }
   }
   function focus(id,{immediate=false}={}) {
     const next=String(id);
@@ -488,7 +500,7 @@ export async function createFactoryViewer(container, { onStatus, onInteract, onN
   }
   onStatus?.('ready',modelText('工厂模型已加载。'));
   return {
-    focus,setState,reset:()=>focus(mode),zoomBy,dispose,
+    focus,setState,pauseMotion,reset:()=>focus(mode),zoomBy,dispose,
     setTouchEnabled(enabled) { stage.classList.toggle('fr-touch',enabled); },
     setLabelsVisible(visible) { overlay.hidden=!visible; if(visible) requestDraw(); }
   };

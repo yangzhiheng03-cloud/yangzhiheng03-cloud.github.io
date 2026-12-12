@@ -138,6 +138,7 @@
   .cycle-mark span { right: 86%; bottom: max(88%, 50% + 48px); font-size: .75rem; }
 }
 .mechanic-notes {
+  container: framework / inline-size;
   --branch: #71a394;
   border-top: 1px solid var(--line); padding-top: 1.65rem; margin-top: 2rem;
 }
@@ -199,19 +200,6 @@
   .level-story .ice-studies h4 { margin-top:0; }
   .ice-roots > div { padding-inline:.35rem; }
   .ice-roots b { font-size:1rem; }
-}
-.ice-spaces {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem;
-  list-style:none; padding:1rem 0 0; margin:1.5rem 0 0; border-top:1px solid var(--line);
-  counter-reset:space 2; font-size:.95rem; line-height:1.6; text-wrap:pretty;
-}
-.ice-spaces b { display:block; margin-bottom:.2rem; }
-.ice-spaces li { counter-increment:space; }
-.ice-spaces b::before { content:"0" counter(space); color:var(--link-ink); font:600 .87rem var(--mono); margin-right:.55rem; }
-@container framework (max-width:620px) {
-  .ice-spaces { grid-template-columns:1fr; gap:.65rem; }
-  .ice-spaces li { display:grid; grid-template-columns:38% 1fr; gap:.6rem; }
-  .ice-spaces b { margin:0; }
 }
 .level-story .factory-tour__bar h3 { margin: 0; font-size: 1.1rem; }
 #factory-walkthrough.is-expanded {

@@ -1,6 +1,7 @@
-import { mountAtlas } from './atlas.js?v=47aed923c3d0';
-import { localizeControls } from './locale-en.js?v=47aed923c3d0';
-import { en, language, puzzles, clips, playClip, stepKey } from './puzzle-data.js?v=47aed923c3d0';
+import { mountAtlas } from './atlas.js?v=dc5850af9319';
+import { localizeControls } from './locale-en.js?v=dc5850af9319';
+import { en, language, puzzles, clips, playClip } from './puzzle-data.js?v=dc5850af9319';
+import { modelPlayer } from './model-player.js?v=dc5850af9319';
 
 const element = id => document.getElementById(id);
 const recording = element('gameplay');
@@ -10,16 +11,12 @@ recording.addEventListener('play', () => {
 function timestamp(time) {
   return new Date(Math.floor(time) * 1000).toISOString().slice(14,19);
 }
-const selected = Object.fromEntries(Object.keys(puzzles).map(id => [id, 'initial']));
 const embedded = document.documentElement.classList.contains('tour-embedded');
 const atlasBox = element('atlas-viewport');
 const detail = element('puzzle-detail');
 const t = (zh, eng) => en ? eng : zh;
 let lastPuzzle;
-let viewer;
-let loadingViewer;
 const planOnly = embedded && new URLSearchParams(location.search).get('embed') === 'plan';
-let diagram = true;
 const stateSwitch = element('states');
 const atlas = planOnly ? null : mountAtlas(element('factory-atlas'), {
   lang:language,
@@ -30,45 +27,26 @@ function readLocation() {
   const id = location.hash.slice(1);
   return id === 'pools' || Object.hasOwn(puzzles, id) ? id : 'map';
 }
-const stateImage = (id, index) => 'assets/step-' + id + '-' + index + '.svg';
 
 if (en) localizeControls();
 if (planOnly) detail.dataset.inline = '';
 element('footage-heading').textContent = t('UE5 实况','UE5 gameplay');
 element('back-to-map').lastChild.textContent = t('收起详情','Close');
-viewDiagram(true);
+const player = modelPlayer(element('model'), document.querySelector('.model-play'),
+  stateSwitch, element('observation'), applyState, model => {
+    document.body.dataset.status = model ? 'ready' : 'error';
+    const status = element('status');
+    status.hidden = !!model;
+    status.textContent = model ? '' : t('当前设备使用模型关键帧播放，无法旋转。','Showing model frames. Rotation is unavailable on this device.');
+    for (const button of document.querySelectorAll('.tools button')) {
+      button.disabled = !model;
+      if (button.id.endsWith('-switch')) button.setAttribute('aria-pressed',String(button.id === 'label-switch'));
+    }
+  });
 
-function buildSwitch(puzzle, id) {
-  stateSwitch.replaceChildren(...Object.keys(puzzle.observation).map((key, index) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.dataset.state = key;
-    button.setAttribute('aria-controls','stage observation');
-    const [label, caption] = puzzle.states[index];
-    const order = document.createElement('span');
-    order.textContent = String(index + 1).padStart(2,'0');
-    button.title = caption;
-    button.append(order, label);
-    return button;
-  }));
-}
-stateSwitch.addEventListener('click', event => {
-  const button = event.target.closest('button[data-state]');
-  if (button) applyState(button.dataset.state);
-});
-stateSwitch.addEventListener('keydown', stepKey);
-function applyState(state, immediate = false) {
-  const id = document.body.dataset.view;
+function applyState(id, state) {
   const puzzle = puzzles[id];
-  const keys = Object.keys(puzzle.observation);
-  const index = keys.indexOf(state);
-  const distance = Math.abs(keys.indexOf(selected[id]) - index);
-  selected[id] = state;
   document.body.dataset.puzzleState = state;
-  for (const button of stateSwitch.children) {
-    button.setAttribute('aria-pressed', String(button.dataset.state === state));
-  }
-  element('observation').textContent = puzzle.observation[state];
   element('legend').textContent = puzzle.legend[state];
   document.querySelector('.sight-key').hidden = id !== '2';
   document.querySelector('.origin-key').hidden = !(['2','4'].includes(id) && state !== 'initial');
@@ -78,10 +56,6 @@ function applyState(state, immediate = false) {
   document.querySelector('.drop-key').hidden = id !== '5' || state !== 'impact';
   document.querySelector('.kick-key').hidden = !(['8','9'].includes(id) && state === 'solved');
   document.querySelector('.cut-key').hidden = !['13','14','16'].includes(id);
-
-  element('poster').src = stateImage(id, index);
-  element('poster').alt = puzzle.states[index].join(en ? '. ' : '，');
-  viewer?.setState(state, {immediate:immediate || distance > 1 || diagram});
 }
 
 function show(id, userNavigation = false) {
@@ -105,11 +79,8 @@ function show(id, userNavigation = false) {
     element('explanation').textContent = puzzle.explanation;
     element('prev-puzzle').disabled = n === 1;
     element('next-puzzle').disabled = n === (planOnly ? 5 : clips.length);
-    buildSwitch(puzzle, id);
-    viewer?.focus(id, {immediate:diagram});
-    applyState(selected[id], true);
+    player.show(id);
     if (userNavigation) element('detail-heading').focus({preventScroll:true});
-    if (!diagram && !loadingViewer) loadingViewer = loadViewer();
     const [start, end] = clips[n-1];
     element('place').textContent = timestamp(start) + ' – ' + timestamp(end);
     playClip(recording, n);
@@ -130,57 +101,16 @@ element('back-to-map').onclick = () => navigate('map');
 element('prev-puzzle').onclick = () => navigate(Number(lastPuzzle)-1);
 element('next-puzzle').onclick = () => navigate(Number(lastPuzzle)+1);
 window.addEventListener('hashchange', () => show(readLocation(), true));
-element('reset-camera').onclick = () => viewer?.reset();
-element('zoom-in').onclick = () => viewer?.zoomBy(1.25);
-element('zoom-out').onclick = () => viewer?.zoomBy(0.8);
-function viewDiagram(active) {
-  diagram = active;
-  document.body.classList.toggle('show-plan', diagram);
-  element('view-3d').setAttribute('aria-pressed',String(!diagram));
-  element('view-plan').setAttribute('aria-pressed',String(diagram));
-  element('model').inert = diagram;
-}
-element('view-plan').onclick = () => viewDiagram(true);
-element('view-3d').onclick = () => {
-  viewDiagram(false);
-  if (!loadingViewer) loadingViewer = loadViewer();
-};
+element('reset-camera').onclick = () => player.viewer?.reset();
+element('zoom-in').onclick = () => player.viewer?.zoomBy(1.25);
+element('zoom-out').onclick = () => player.viewer?.zoomBy(0.8);
 for (const [id,method] of [['label-switch','setLabelsVisible'],['touch-switch','setTouchEnabled']]) {
   const toggle = element(id);
   toggle.onclick = () => {
     const active = toggle.getAttribute('aria-pressed') !== 'true';
     toggle.setAttribute('aria-pressed',String(active));
-    viewer[method](active);
+    player.viewer?.[method](active);
   };
-}
-function report(kind, message) {
-  document.body.dataset.status = kind;
-  element('status').textContent = message;
-  element('status').hidden = kind === 'ready';
-  if (kind === 'error') {
-    viewDiagram(true);
-    element('view-3d').disabled = true;
-  }
-  for (const id of ['reset-camera','zoom-in','zoom-out','label-switch','touch-switch']) element(id).disabled = kind !== 'ready';
-}
-async function loadViewer() {
-  report('loading', en ? 'Loading the factory model…' : '正在载入工厂模型…');
-  try {
-    const {createFactoryViewer} = await import('./assets/viewer.js?v=47aed923c3d0');
-    viewer = await createFactoryViewer(element('model'), {onNavigate:navigate, onStatus:report});
-    const id = document.body.dataset.view;
-    if (puzzles[id]) {
-      viewer.focus(id, {immediate:true});
-      applyState(selected[id], true);
-    }
-  } catch (error) {
-    console.error('Factory viewer:', error);
-    viewer?.dispose();
-    viewer = undefined;
-    report('error', en ? '3D is unavailable. You can still follow each step in the diagram.' : '暂时无法载入模型，可以用图解逐步查看。');
-    const id = document.body.dataset.view;
-    if (puzzles[id]) applyState(selected[id], true);
-  }
 }
 const initial = readLocation();
 show(initial, !embedded && Boolean(puzzles[initial]));
