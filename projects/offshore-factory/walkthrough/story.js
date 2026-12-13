@@ -1,5 +1,5 @@
-import { en, puzzles, playClip } from './puzzle-data.js?v=dc5850af9319';
-import { modelPlayer } from './model-player.js?v=dc5850af9319';
+import { en, puzzles, playClip } from './puzzle-data.js?v=7495c1403eea';
+import { modelPlayer } from './model-player.js?v=7495c1403eea';
 
 const video = document.createElement('video');
 video.controls = video.playsInline = true;

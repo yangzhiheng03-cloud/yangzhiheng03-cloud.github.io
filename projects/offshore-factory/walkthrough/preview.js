@@ -1,7 +1,7 @@
-import { mountAtlas } from './atlas.js?v=dc5850af9319';
-import { localizeControls } from './locale-en.js?v=dc5850af9319';
-import { en, language, puzzles, clips, playClip } from './puzzle-data.js?v=dc5850af9319';
-import { modelPlayer } from './model-player.js?v=dc5850af9319';
+import { mountAtlas } from './atlas.js?v=7495c1403eea';
+import { localizeControls } from './locale-en.js?v=7495c1403eea';
+import { en, language, puzzles, clips, playClip } from './puzzle-data.js?v=7495c1403eea';
+import { modelPlayer } from './model-player.js?v=7495c1403eea';
 
 const element = id => document.getElementById(id);
 const recording = element('gameplay');

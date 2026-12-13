@@ -102,51 +102,19 @@
 </div>
 </section>
 <section class="folio-chapter" id="process"><div class="rv-board-heading"><h2><span class="case-chapter-no">03</span>我的职责与制作过程</h2><button type="button" class="rv-original-link" data-original-page="4" aria-haspopup="dialog" aria-controls="basin-original">原稿第 4 页</button></div>
-<div class="folio-row review-reading-flow">
-<div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>工作概述</h3>
-<p>在为期 2 天的 2025 CiGA Game Jam 中，我与另外四名成员合作，主要负责机制、关卡与叙事设计。</p>
-<p>从 Alive 主题出发，我参考 GMTK 2023 的Roles Reversed 主题与《Baba Is You》玩法，确定了玩家预先规划物品移动方式与行为、再观察执行结果的核心玩法。</p>
-<p>我以“目标—锁—钥匙—解锁方式”构造谜题，通过标题、布局、规划路线与失败反馈呈现谜面，并完成七关的学习顺序与网格设计。</p>
-<p>开发中，我与程序明确固定结算顺序；项目完成后，结合组员与 Jam 玩家反馈，复盘最终关难度并提出迭代方向。</p>
-</div><figure><a href="/assets/folios/alive-zh-4-116.webp" aria-label="工作概述 · 查看大图"><img src="/assets/folios/alive-zh-4-116.webp" width="632" height="678" alt="工作概述" loading="lazy" decoding="async"></a>
+<div class="folio-row review-reading-flow"><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>01 规划七个关卡的学习顺序</h3><p>我按照玩家需要理解的物品关系安排七个关卡。从钥匙开门开始，逐步引入前置条件、多物品组合和需要同时协调的事件。</p></div><figure><a href="/assets/folios/alive-zh-4-123.webp" aria-label="01  规划关卡顺序 · 查看大图"><img src="/assets/folios/alive-zh-4-123.webp" width="867" height="380" alt="01  规划关卡顺序" loading="lazy" decoding="async"></a>
 
-</figure></div></div>
-<div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>01  规划关卡顺序</h3>
-<p>按玩家需要理解的新关系推进：先学习解锁，再增加前提、组合与相互影响的事件。</p>
+</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>02 将谜题落实到网格</h3><p>我用网格计算物品到达目标所需的回合数，将交互占用的回合也计入解法，再根据执行顺序调整物品的初始位置。</p></div><figure><a href="/assets/folios/alive-zh-4-133.webp" aria-label="02  将谜题落实到网格 · 查看大图"><img src="/assets/folios/alive-zh-4-133.webp" width="783" height="504" alt="02  将谜题落实到网格" loading="lazy" decoding="async"></a>
 
-<p>递进重点：前提 → 组合 → 并行关系</p></div><figure><a href="/assets/folios/alive-zh-4-123.webp" aria-label="01  规划关卡顺序 · 查看大图"><img src="/assets/folios/alive-zh-4-123.webp" width="867" height="380" alt="01  规划关卡顺序" loading="lazy" decoding="async"></a>
+</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3 id="action-order">03 与程序确定事件结算顺序</h3><p>同一个回合里，剪刀必须先解除束缚，钥匙才能移动。为了让这类相互依赖的行为有明确的执行顺序，我与程序确定了固定的结算规则。</p><p>程序提供了物品优先级的编辑功能，使我能够在关卡设计中调整事件顺序。</p></div><figure><a href="/assets/folios/alive-zh-4-135.webp" aria-label="03  与程序明确实现规则 · 查看大图"><img src="/assets/folios/alive-zh-4-135.webp" width="783" height="325" alt="03  与程序明确实现规则" loading="lazy" decoding="async"></a>
 
-</figure></div>
-</div>
-<div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>02  将谜题落实到网格</h3>
-<p>在网格中安排物品、障碍与汇合位置，按路径和交互回合检查解法，再对照实机确认行为前提。</p>
-</div><figure><a href="/assets/folios/alive-zh-4-133.webp" aria-label="02  将谜题落实到网格 · 查看大图"><img src="/assets/folios/alive-zh-4-133.webp" width="783" height="504" alt="02  将谜题落实到网格" loading="lazy" decoding="async"></a>
+</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3 id="final-level">04 最终关的难度跃升</h3><p>在组员和 Jam 玩家的反馈中，最终关普遍被认为难度过高。</p><p>我把增加并行事件当作普通的难度累加。</p></div><figure><a href="/assets/folios/alive-zh-4-127.webp" aria-label="玩家反馈 / 最终关难度跃升 · 查看大图"><img src="/assets/folios/alive-zh-4-127.webp" width="867" height="534" alt="玩家反馈 / 最终关难度跃升" loading="lazy" decoding="async"></a>
 
-</figure></div>
-<div class="review-comparison review-illustrated"><div><h3 id="action-order">03  与程序明确实现规则</h3>
+</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>并行事件带来的推理负担</h3><p>延长路径，玩家需要计算更多回合。增加前置条件，玩家需要推导更长的解锁顺序。</p><p>而当多个事件并行发生时，玩家还需要预判它们如何相互影响，并协调各自的执行时机。我低估了这种变化带来的推理负担。</p></div><figure><a href="/assets/folios/alive-zh-4-144.webp" aria-label="设计反思 / 并行事件不能简单相加 · 查看大图"><img src="/assets/folios/alive-zh-4-144.webp" width="824" height="205" alt="设计反思 / 并行事件不能简单相加" loading="lazy" decoding="async"></a>
 
-<p>我将机制拆成可实现的判断步骤，程序从代码角度提出调整，并提供策划可用的编辑功能。</p></div><figure><a href="/assets/folios/alive-zh-4-135.webp" aria-label="03  与程序明确实现规则 · 查看大图"><img src="/assets/folios/alive-zh-4-135.webp" width="783" height="325" alt="03  与程序明确实现规则" loading="lazy" decoding="async"></a>
+</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>后续迭代方向</h3><p>我计划分别调整物品布局、前提链和并行事件的组合，观察哪一种变化最容易造成理解障碍，再重新安排综合关卡的出现顺序。</p></div><figure><a href="/assets/folios/alive-zh-4-148.webp" aria-label="迭代展望 / 保留核心规则，调整关卡组合 · 查看大图"><img src="/assets/folios/alive-zh-4-148.webp" width="824" height="545" alt="迭代展望 / 保留核心规则，调整关卡组合" loading="lazy" decoding="async"></a>
 
-</figure></div></div>
-<div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3 id="final-level">玩家反馈 / 最终关难度跃升</h3>
-<p>我观察组员与 Jam 玩家游玩，听到的最终关评价大多是“难度太高”。单个机制到综合运用之间出现了明显跨度。</p>
-</div><figure><a href="/assets/folios/alive-zh-4-127.webp" aria-label="玩家反馈 / 最终关难度跃升 · 查看大图"><img src="/assets/folios/alive-zh-4-127.webp" width="867" height="534" alt="玩家反馈 / 最终关难度跃升" loading="lazy" decoding="async"></a>
-
-</figure></div></div>
-<div class="folio-panel"><h3>04  复盘与迭代 /区分难度参数，为后续调整保留空间</h3>
-<div class="review-comparison review-illustrated"><div><h3>设计反思 / 并行事件不能简单相加</h3>
-<p>我把增加并行事件当作普通的难度累加。实际上，玩家还要协调事件间的影响与执行时机，这与增加路径长度或前置步骤不同。</p>
-
-<p>分别考察参数，再结合玩家反馈调整组合。</p></div><figure><a href="/assets/folios/alive-zh-4-144.webp" aria-label="设计反思 / 并行事件不能简单相加 · 查看大图"><img src="/assets/folios/alive-zh-4-144.webp" width="824" height="205" alt="设计反思 / 并行事件不能简单相加" loading="lazy" decoding="async"></a>
-
-</figure></div>
-<div class="review-comparison review-illustrated"><div><h3>迭代展望 / 保留核心规则，调整关卡组合</h3>
-<p>Jam 已完成可玩的机制与七关结构。后续优先调整关卡组合与难度递进，分别改变以下内容，观察哪些变化造成理解障碍。</p>
-</div><figure><a href="/assets/folios/alive-zh-4-148.webp" aria-label="迭代展望 / 保留核心规则，调整关卡组合 · 查看大图"><img src="/assets/folios/alive-zh-4-148.webp" width="824" height="545" alt="迭代展望 / 保留核心规则，调整关卡组合" loading="lazy" decoding="async"></a>
-
-</figure></div></div>
-</div>
-</section>
+</figure></div></div></div></section>
 </div>
 <dialog id="basin-original" class="br-dialog" aria-labelledby="br-title">
       <div class="br-tools">
@@ -164,4 +132,4 @@
           <img alt="" decoding="async">
         </button>
       </div>
-    </dialog><nav class="rv-case-end" aria-label="更多项目"><a href="/archive/">作品总览</a><a href="/projects/anchor/"><small>下一个项目</small>Anchor Sailor →</a></nav></main><footer class="rv-foot"><div class="shell"><a href="/zh/">杨郅恒</a><span>游戏设计作品集</span><a href="#main">回到顶部 ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="图片预览"><button type="button" data-close aria-label="关闭">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="放大图片"><img alt=""></button></div></dialog></body></html>
+    </dialog><nav class="rv-case-end" aria-label="更多项目"><a href="/archive/">作品总览</a><a href="/projects/anchor/"><small>下一个项目</small>Anchor →</a></nav></main><footer class="rv-foot"><div class="shell"><a href="/zh/">杨郅恒</a><span>游戏设计作品集</span><a href="#main">回到顶部 ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="图片预览"><button type="button" data-close aria-label="关闭">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="放大图片"><img alt=""></button></div></dialog></body></html>

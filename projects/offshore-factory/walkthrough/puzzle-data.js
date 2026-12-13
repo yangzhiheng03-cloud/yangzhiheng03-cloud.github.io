@@ -1,7 +1,7 @@
-import { upperPuzzles } from './upper-puzzles.js?v=dc5850af9319';
-import { poolPuzzles } from './pool-puzzles.js?v=dc5850af9319';
+import { upperPuzzles } from './upper-puzzles.js?v=7495c1403eea';
+import { poolPuzzles } from './pool-puzzles.js?v=7495c1403eea';
 
-import { englishPuzzles } from './locale-en.js?v=dc5850af9319';
+import { englishPuzzles } from './locale-en.js?v=7495c1403eea';
 
 export const en = document.documentElement.lang === 'en';
 export const language = en ? 'en' : 'zh';
