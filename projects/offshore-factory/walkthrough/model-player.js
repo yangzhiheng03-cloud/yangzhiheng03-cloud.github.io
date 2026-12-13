@@ -1,4 +1,4 @@
-import { en, puzzles, stepKey } from './puzzle-data.js?v=7495c1403eea';
+import { en, puzzles, stepKey } from './puzzle-data.js?v=1b8797f0997a';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const idle = [];
@@ -13,7 +13,7 @@ const observer = new IntersectionObserver(entries => {
 function scene(inline) {
   const host = document.createElement('div');
   host.className = inline ? 'study-viewport' : 'tour-viewport';
-  const ready = import('./assets/viewer.js?v=7495c1403eea').then(m => m.createFactoryViewer(host));
+  const ready = import('./assets/viewer.js?v=1b8797f0997a').then(m => m.createFactoryViewer(host));
   return {host, ready};
 }
 

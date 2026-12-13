@@ -15,7 +15,8 @@ import { pool1417Cameras, makePool1417 } from './pools-14-17.js';
 import { englishModelLabel } from './model-labels-en.js';
 
 function modelText(text) {
-  return document.documentElement.lang === 'en' ? englishModelLabel(text) : text;
+  if (document.documentElement.lang === 'en') return englishModelLabel(text);
+  return text.replace(/^一组 (?=[ABC])/, '1').replace(/^二组 (?=[ABC])/, '2');
 }
 
 const Y = new Vector3(0, 1, 0);

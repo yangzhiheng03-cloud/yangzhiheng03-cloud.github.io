@@ -176,7 +176,7 @@ function maze(scene,model,guide) {
     pin('maze-west-stop','一组 C 截断回廊',crossing1,[1,1]),
     pin('maze-east-stop','二组 C 挡住折返路',crossing2,[-1,-1])
   ];
-  const pinsByStep=[[0,3],[0,1],[3,4],[2,5],[0,1,2],[2,5]];
+  const pinsByStep=[[0,3],[0,1,2],[3,4],[3,4,5],[0,1,2],[2,5]];
   const stages={initial:0,'first-sealed':1,'second-sealed':2,'release-second':3,'restore-first':4,solved:5};
   const p={state:'initial',progress:0,stops:stages,duration:740,pins:[...groups,observation,doorPin,...crossPins]};
   p.paint=(phase,active)=>{

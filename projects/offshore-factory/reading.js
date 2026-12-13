@@ -1,5 +1,5 @@
-import {modelPlayer} from '/projects/offshore-factory/walkthrough/model-player.js';
-import {clips, en, language} from '/projects/offshore-factory/walkthrough/puzzle-data.js';
+import {modelPlayer} from '/projects/offshore-factory/walkthrough/model-player.js?v=1b8797f0997a';
+import {clips, en, language} from '/projects/offshore-factory/walkthrough/puzzle-data.js?v=1b8797f0997a';
 import {mountMap} from './overview.js';
 
 const reader = document.querySelector('.reader');
@@ -31,7 +31,7 @@ const title = $('#page-title');
 const prev = $('.prev'), next = $('.next');
 const small = matchMedia('(max-width:1020px), (max-height:570px)');
 const brief = $('#factory-overview'), credits = $('#credits');
-const separateCredits = matchMedia('(max-width:700px) and (max-height:910px), (max-width:370px), (max-height:620px)');
+const separateCredits = matchMedia('(max-width:700px) and (max-height:910px), (max-width:370px), (max-height:650px)');
 let page;
 const markLocation = mountMap(reader, beats.filter(b => b.dataset.id), en, target => {
   reader.classList.remove('show-film');
