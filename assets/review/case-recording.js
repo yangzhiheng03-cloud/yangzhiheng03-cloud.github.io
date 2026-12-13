@@ -4,7 +4,34 @@
   const stage = figure.querySelector('.case-stage');
   const video = stage.querySelector('video');
   const poster = stage.querySelector('.case-play-poster');
+  const gameTools = figure.querySelector('.case-game-tools');
   let activeEmbed;
+  if (gameTools) {
+    // Anchor has a fixed 960 × 600 canvas plus Unity and itch.io controls.
+    if (document.body.classList.contains('rv-anchor')) {
+      new ResizeObserver(([entry]) => {
+        const frame = stage.querySelector('.anchor-player');
+        if (!frame) return;
+        const {width, height} = entry.contentRect;
+        frame.style.setProperty('--game-scale', Math.min(width / frame.offsetWidth, height / frame.offsetHeight));
+      }).observe(stage);
+    }
+    const expand = gameTools.querySelector('[data-game-fullscreen]');
+    expand.hidden = !document.fullscreenEnabled;
+    expand.onclick = async () => {
+      try {
+        await stage.requestFullscreen();
+        stage.querySelector('iframe')?.focus({preventScroll:true});
+      } catch { expand.hidden = true; }
+    };
+    gameTools.querySelector('[data-game-close]').onclick = () => {
+      stage.querySelector('iframe')?.remove();
+      gameTools.hidden = true;
+      poster.hidden = false;
+      activeEmbed?.focus({preventScroll:true});
+      activeEmbed = null;
+    };
+  }
   function showEmbed(control) {
     if (activeEmbed !== control) {
       const frame = document.createElement('iframe');
@@ -15,6 +42,10 @@
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
       stage.querySelector('iframe')?.remove();
       poster.hidden = true;
+      if (gameTools) {
+        gameTools.hidden = !control.hasAttribute('data-case-game');
+        if (!gameTools.hidden && document.body.classList.contains('rv-anchor')) frame.className = 'anchor-player';
+      }
       stage.append(frame);
       activeEmbed = control;
     }

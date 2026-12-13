@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALIVE! · Unity WebGL</title>
+<style>
+  body{margin:0;background:#0c1010;color:#f5f6f1;display:grid;place-items:center;height:100dvh;font:16px/1.5 system-ui,sans-serif}
+  canvas{width:min(100vw,177.7778dvh);height:min(56.25vw,100dvh);display:block;outline:none}
+  section{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#10241f;gap:12px}
+  h1{font-size:clamp(24px,5vw,56px);line-height:1.1;letter-spacing:-.04em;margin:0}
+  progress{accent-color:#a6efcd;width:min(54vw,340px);height:8px;margin:auto}
+  button{justify-self:center;background:#a6efcd;color:#10241f;border:0;padding:.5em 1em;font:inherit;cursor:pointer}
+</style>
+<canvas id="unity-canvas" width="1920" height="1080" tabindex="0" aria-label="ALIVE!"></canvas>
+<section>
+  <h1>ALIVE!</h1>
+  <progress max="1" value="0" aria-label="Loading"></progress>
+  <span role="status"></span>
+  <button hidden onclick="location.reload()"></button>
+</section>
+<script>
+  const zh = window.parent !== window && document.referrer.startsWith(location.origin + '/projects/');
+  const canvas = document.querySelector('canvas');
+  const bar = document.querySelector('progress');
+  const statusLine = document.querySelector('[role="status"]');
+  const retry = document.querySelector('button');
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  bar.setAttribute('aria-label', zh ? '载入进度' : 'Loading');
+  statusLine.textContent = zh ? '载入游戏中…' : 'Loading game…';
+  function failed(error) {
+    console.error(error);
+    bar.hidden = true;
+    statusLine.textContent = zh ? '游戏未能载入。请重试或观看实况演示。' : 'Could not load the game. Retry or watch the gameplay demo.';
+    retry.textContent = zh ? '重新载入' : 'Retry';
+    retry.hidden = false;
+  }
+</script>
+<script src="Build/alive-web.loader.js" onerror="failed(event)"></script>
+<script>
+  if (typeof createUnityInstance === 'function') {
+    createUnityInstance(canvas, {
+      dataUrl:'Build/alive-web.data.unityweb',
+      frameworkUrl:'Build/alive-web.framework.js.unityweb',
+      codeUrl:'Build/alive-web.wasm.unityweb',
+      companyName:'DefaultCompany', productName:'EverythingIsAlive', productVersion:'1.0',
+      // RecordManager uses a fixed 1920 × 1080 screen. CSS scales the same view and input area.
+      matchWebGLToCanvasSize:false
+    }, fraction => {bar.value = fraction}).then(() => {
+      document.querySelector('section').remove();
+      if (document.hasFocus()) canvas.focus({preventScroll:true});
+    }).catch(failed);
+  }
+</script>
+</html>

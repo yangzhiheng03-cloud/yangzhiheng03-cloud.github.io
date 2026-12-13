@@ -58,6 +58,26 @@
   margin: 7px 0 0; color: var(--muted); font-size: .84rem;
 }
 .case-recording time,.case-chapter-no,.case-toc-no { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.rv .case-game-tools[hidden],.rv .case-game-tools [hidden] {display:none}
+.rv-anchor .case-recording:has(.case-game-tools:not([hidden])) { --game-ratio: 962 / 663; }
+.rv-anchor .case-stage:has(.anchor-player) { aspect-ratio: var(--game-ratio); overflow:hidden; }
+.case-stage iframe.anchor-player {
+  position:absolute; left:50%; top:50%;
+  width:962px; height:663px; max-width:none;
+  transform: translate(-50%,-50%) scale(var(--game-scale,1));
+}
+@media (min-width: 900px) and (min-height: 600px) {
+  /* Keep the keyboard guide and exit control visible on laptops. */
+  .rv .case-recording:has(.case-game-tools:not([hidden])) {
+    max-width: calc((100svh - 216px) * var(--game-ratio, 16 / 9));
+    margin-inline: auto;
+  }
+}
+.rv .case-recording .case-game-tools {align-items:center;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.3rem}
+.case-game-tools span {margin-right:auto}
+.case-game-tools button {background:none;border:0;color:var(--link-ink);font:inherit;font-weight:650;cursor:pointer;padding:.55rem 0}
+.case-game-tools button:hover {text-decoration:underline}
+.case-stage:fullscreen {background:#090b0b}
 .rv .case-chapter-no {
   display: inline-block; color: var(--link-ink); margin-inline-end: .8rem;
   vertical-align: .25em; font-size: clamp(.82rem,1.1vw,1rem); line-height: 1; letter-spacing: .02em;

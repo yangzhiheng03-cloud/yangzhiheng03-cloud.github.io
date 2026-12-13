@@ -95,6 +95,9 @@ body.rv {background:var(--paper);color:var(--ink);font:16px/1.65 "DM Sans","Ping
 .rv-basin-links {grid-area:resources;display:flex;align-items:baseline;justify-content:space-between;gap:12px 20px;}
 .rv-basin-links>div {display:flex;align-items:baseline;flex-wrap:wrap;column-gap:20px;}
 .rv .rv-basin-links :is(a,button) {display:inline-block;margin:0;padding:8px 0;color:var(--link-ink);font-family:inherit;font-size:.86rem;font-weight:600;line-height:1.45;text-underline-offset:.24em;text-decoration:underline;white-space:nowrap;}
+.rv .rv-project-head .rv-basin-links [data-case-game] {display:inline-flex;align-items:center;gap:.7em;padding:10px 16px;background:var(--link-ink);color:var(--paper);text-decoration:none;border-radius:3px;}
+.rv .rv-basin-links [data-case-game]::before {content:"";border:.38em solid transparent;border-right:0;border-left:.62em solid currentColor;}
+.rv .rv-project-head .rv-basin-links [data-case-game]:hover {background:var(--ink);}
 .rv .rv-original-link,.rv .rv-sheet-back {display:inline-block;color:var(--link-ink);text-decoration:underline;text-underline-offset:.23em;font-size:.87rem;line-height:1.45;padding-block:7px;}
 .rv button.rv-original-link {font-family:inherit;background:none;border:0;padding-inline:0;cursor:pointer;}
 .rv-basin-links>.rv-original-link {flex:none;margin-left:auto;}
