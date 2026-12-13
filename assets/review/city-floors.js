@@ -10,7 +10,7 @@
     [22,'city',-216,153,null,21],[25,'city',-190,153,null,12],[28,'city',-175,153,null,12],
     [30,'city',-175,123,null,12],[32,'city',-175,108,null,7],[33,'city',-157,108,null,7],
     [36,'city',-145,108],[43,'city',-100,79,t('馆前广场','Museum plaza')],[49,'city',-93,72],[55,'city',-93,51],
-    [56,'1F',445,837,t('正门','Entrance')],[60,'1F',445,705],[62,'1F',445,655,t('前厅','Lobby')],
+    [56,'1F',445,837,t('正门','Main entrance')],[60,'1F',445,705],[62,'1F',445,655,t('前厅','Lobby')],
     [64,'1F',445,568],[66,'1F',290,568,t('一号展区','Gallery 1')],[73,'1F',223,568],
     [78,'1F',90,568],[80,'1F',90,373,t('门廊','Corridor')],[86,'1F',90,195],
     [89,'1F',107,110],[91,'1F',107,77],[93,'1F',42,77,t('洗手间','Restroom')],
@@ -32,7 +32,7 @@
     [237.55,'2F',82,541],[241,'2F',82,541],[243,'2F',82,244],[244,'2F',224,205],[246,'2F',294,30],[248,'2F',569,30,t('回廊岔路','Junction')],
     [253,'2F',609,51],[254,'2F',695,51],[255,'2F',760,116,t('修复室','Studio')],[259,'2F',797,275],
     [260,'2F',798,310],[262,'2F',838,374],[265,'2F',786,529,t('办公室','Office')],[273,'2F',786,529],
-    [277,'3F',860,46,t('后勤楼梯','Service stairs')],[280,'3F',812,252,t('库房','Storage')],
+    [277,'3F',860,46,t('后勤楼梯','Service stairs')],[280,'3F',812,252,t('库房','Storeroom')],
     [289,'3F',845,286],[304,'3F',683,283],[310,'3F',558,273,t('保险室','Vault')],
     [312,'3F',558,273],[314,'3F',558,168],[316,'3F',622,168,t('E1 井道','E1 shaft')],
     [317,'3F',622,168],[319,'B1',622,168,t('E1 平台','E1 landing')],[323,'B1',622,168],
@@ -40,7 +40,7 @@
     [344,'B1',660,-197,t('地下坡道','Ramp')],[348,'B1',660,-194],[352,'B1',660,22],
     [359,'B1',660,168],[361,'B1',622,168,t('E1 上行','E1 ascent')],[363,'B1',622,168],
     [369,'3F',622,168,t('保险室外','Vault landing')],[371,'3F',622,168],
-    [378,'3F',843,270,t('库房','Storage')],[383,'3F',860,46,t('后勤楼梯','Service stairs')],
+    [378,'3F',843,270,t('库房','Storeroom')],[383,'3F',860,46,t('后勤楼梯','Service stairs')],
     [385,'2F',797,275,t('修复室','Studio')],[387,'2F',797,275],[389,'2F',760,116],
     [390,'2F',802,76,t('E2 货梯','E2 freight lift')],[391.5,'2F',870,32],
     [392.5,'1F',870,32,t('卸货区','Loading bay')],[393,'1F',870,74],[395,'1F',790,74],
@@ -77,44 +77,35 @@
     factory:[144,17,121,t('工厂','Factory')]
   };
   const titleOf = id=>cityPins[id]?.[3] || cue(+id)[4];
-  // Passage, then either an existing route and its timecode, or a local excerpt and its offset.
+  // The pin and its passage share a data-guide key. Route times are absolute, clip offsets are local.
   const destinations = {
-    0: ['.cy-observation',0],
-    museum: ['#museum .level-lead',43],
-    school: ['.cy-observation','.cy-context .cy-clip',4],
-    bank: ['.cy-observation',0,5.5],
-    church: ['.cy-observation',40],
-    factory: ['.cy-observation',0,5.5],
-    202: ['#museum-public',198],
-    280: ['#museum-service',277],
-    421: ['#escape .level-lead',417],
-    432: ['#escape .level-lead',432],
-    62: ['.cy-comparison tbody tr:first-child','#cy-entry-front',60],
-    100: ['.cy-comparison tbody tr:first-child','#cy-entry-front',95],
-    392.5: ['.cy-comparison tbody tr:nth-child(2)','#cy-entry-service',385],
-    93: ['#process .cy-encounters + .level-subhead','#cy-shortcut-shortcut',175],
-    163: ['#process .cy-encounters + .level-subhead','#cy-shortcut-shortcut',163],
-    113: ['[data-guide="113"]',108],
-    119: ['[data-guide="119"]',119],
-    232: ['[data-guide="232"]',226],
-    310: ['#escape .level-subhead','#cy-exit-escape',310],
-    316: ['#escape .level-subhead','#cy-exit-escape',314],
-    325: ['#escape .level-subhead','#cy-exit-vault',344],
+    0: [0], museum: [43],
+    school: [0,7.9,t('高地远景 · 学校在博物馆正后方。','Overlook · The school is directly behind the museum.')],
+    bank: [0,5.8,t('高地远景 · 左侧的阶梯形建筑是银行。','Overlook · The stepped building on the left is the bank.')],
+    church: [40,0,t('馆前广场 · 右侧远处可见教堂尖顶。','Museum plaza · The church spire is visible in the distance on the right.')],
+    factory: [null], // Only the district plan identifies the factory in the available material.
+    62: [60], 93: [89], 100: [99,1], 113: [108,5.5], 202: [198,4],
+    392.5: ['#cy-entry-service',389],
+    119: [119], 163: ['#cy-shortcut-shortcut',163], 232: [226,3],
+    280: [277,3], 310: [309,2], 316: ['#cy-exit-escape',315],
+    325: ['#cy-entry-vault',344], 421: [417,4], 432: [432],
   };
   const forkViews = {20:135,22:144,24:255,26:152};
-  for (const [shot,id] of Object.entries(forkViews)) {
-    destinations[id]=['#junction-photo [data-shot="'+shot+'"] figcaption',
-      id===255 ? '#cy-junction-studio' : '#cy-junction-gallery',id===255 ? 248 : id];
-  }
+  for (const id of Object.values(forkViews))
+    destinations[id]=[id===255 ? '#cy-junction-studio' : '#cy-junction-gallery',id===135 ? 136 : id];
   const filmBox = document.querySelector('.cf-film');
   const copy = document.querySelector('.cy-copy');
   const walk = document.querySelector('.cf-walk');
   const field = walk.parentElement;
+  const districtTitle = copy.querySelector('#district h2');
   function sizeGuide() {
+    field.style.setProperty('--district-height',districtTitle.getBoundingClientRect().height+'px');
     if (!walk.classList.contains('cf-expanded'))
       field.style.setProperty('--guide-height',walk.offsetHeight+'px');
   }
-  new ResizeObserver(sizeGuide).observe(walk);
+  const guideObserver = new ResizeObserver(sizeGuide);
+  guideObserver.observe(walk);
+  guideObserver.observe(districtTitle);
   const video = filmBox.querySelector('video');
   const follow = walk.querySelector('[data-follow]');
   const pressed = (button,on) => button.setAttribute('aria-pressed',String(on));
@@ -127,8 +118,8 @@
   }
   const chapters = filmBox.querySelector('.cf-cues');
   const names = {
-    approach:t('高地进城','Approach'), front:t('正门潜入','Main entry'), gallery:t('公共展线','Galleries'),
-    shortcut:t('跨层捷径','Shortcut'), studio:t('修复室','Studio'), escape:t('E1 下行','E1 down'),
+    approach:t('南侧高地','Overlook'), front:t('正门','Entrance'), gallery:t('参观路线','Visitor route'),
+    shortcut:t('跨层通道','Shortcut'), studio:t('修复室','Studio'), escape:t('E1 下行','E1 down'),
     vault:t('E1 上行','E1 up'), 'service-return':t('E2 下行','E2 down'), parking:t('停车区','Parking')
   };
   for (const [key,title] of Object.entries(names)) {
@@ -241,22 +232,23 @@
       describe(id);
       placePins();
       tick();
-      const [selector,source,time=0]=destinations[id];
-      const local=typeof source==='number';
-      const anchor=copy.querySelector(selector);
-      const scene=local ? anchor : copy.querySelector(source);
+      const [source,time=0,caption]=destinations[id];
       const shot=Object.keys(forkViews).find(key=>forkViews[key]===id);
+      const anchor=copy.querySelector(shot ? '#junction-photo [data-shot="'+shot+'"] figcaption' : '[data-guide="'+id+'"]');
+      const scene=typeof source==='string' ? copy.querySelector(source) : anchor;
       const label=cityPins[id] || id===0 ? t('城区外景','District exterior') : cue(id)[1];
-      const detail={shot,scene,source,label:label+' · '+titleOf(id)};
+      const detail={shot,scene,source,label:caption || label+' · '+titleOf(id)};
       copy.dispatchEvent(new CustomEvent('city-locate',{detail}));
       const media=detail.media;
       landing={anchor,media};
       anchor.dataset.located=id;
-      media.pause();
-      media.muted=true;
-      media.preload='metadata';
-      media.currentTime=local ? time : time-Number(scene.dataset.from || scene.querySelector('[data-start]').dataset.start);
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play(media);
+      if (media) {
+        media.pause();
+        media.muted=true;
+        media.preload='metadata';
+        media.currentTime=time-Number(scene.dataset.from || 0);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play(media);
+      }
       const panel=walk.getBoundingClientRect();
       const stacked=copy.getBoundingClientRect().left<panel.right;
       const top=parseFloat(getComputedStyle(walk).top)+(stacked ? panel.height+8 : 0);
@@ -288,7 +280,7 @@
           item.onclick=()=>chooseMode(floor);
         } else {
           item.dataset.place=id;
-          item.setAttribute('aria-label',t('查看设计 · ','Design · ')+label);
+          item.setAttribute('aria-label',t('查看设计 · ','View design notes for ')+label);
           item.onclick=()=>inspect(id);
         }
         pins.push([item,p]);
@@ -535,9 +527,9 @@
       if (name==='full') {
         if (mode!=='city' && video.currentTime<56) show('city');
       } else {
-        const id = name==='junction' ? forkViews[target.dataset.current] : name==='school' ? name : +name;
+        const id = name==='junction' ? forkViews[target.dataset.current] : cityPins[name] ? name : +name;
         const key = board ? (target.hasAttribute('data-reverse') ? 'service-return' : target.dataset.choice)
-          : name==='school' ? 'city' : Number.isFinite(id) ? cue(id)[1] : name;
+          : cityPins[name] ? 'city' : Number.isFinite(id) ? cue(id)[1] : name;
         if (key!==mode) {
           if (key.startsWith('service') && mode.startsWith('service')) {
             mode=host.dataset.route=key;
@@ -552,7 +544,8 @@
       }
       tick();
     }
-    const stops=[...copy.querySelectorAll('.level-chapter,[data-guide]')];
+    // The entry comparison stays in the layered view until a reader selects a route.
+    const stops=[...copy.querySelectorAll('.level-chapter,[data-guide]:not(tr)')];
     let previous;
     function reading(force=false) {
       if (walk.classList.contains('cf-expanded')) return;
@@ -618,7 +611,7 @@
     function expanded(on) {
       panel.classList.toggle('cf-expanded',on);
       pressed(expand,on);
-      expand.textContent = on ? t('退出','Exit') : t('放大查看','Expand');
+      expand.textContent = on ? t('退出大图','Collapse') : t('放大查看','Expand');
       if (on) landing?.media?.pause();
       else if (pendingPlace!==undefined) {
         const id=pendingPlace;
@@ -692,7 +685,7 @@
     stage.removeAttribute('aria-label');
     const retry = document.createElement('button');
     retry.type = 'button';
-    retry.textContent = t('重新加载 3D','Retry 3D');
+    retry.textContent = t('重新加载模型','Reload model');
     status.replaceChildren(t('静态示意图','Static view'),retry);
     retry.onclick = async () => {
       retry.disabled = true;

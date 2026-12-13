@@ -8,143 +8,143 @@
     <header class="bar rv-bar"><div class="shell bar-inner"><a class="brand" href="/zh/"><span class="monogram" aria-hidden="true">KY</span><b>杨郅恒</b></a>
     <nav aria-label="主导航"><a href="/zh/#work">项目</a><a href="/zh/#studies">游戏拆解</a><a href="/archive/">总览</a><a href="/zh/#about">关于我</a></nav><div class="settings"><div class="langs"><a href="/en/projects/anchor/" hreflang="en" data-language >EN</a><a href="/projects/anchor/" hreflang="zh-CN" data-language aria-current="true">中文</a></div>
     <button type="button" class="theme" data-theme-toggle aria-label="切换深色模式">◐</button></div></div></header><main id="main" class="shell rv-main wrap folio"><a class="back" href="/zh/#team-projects">← 团队项目</a><header class="rv-project-head" id="project-brief">
-    <div class="rv-project-top"><div><div><p class="rv-kicker">团队项目 <span>/</span> 二维平台解谜</p><h1>Anchor</h1></div><div><p class="rv-overview">玩家扮演水手，在彼此相连的房间里探索。抛出的锚可以垫脚、砸墙；接上锁链后，锚还能把水手带到高处或拖入水底。</p></div></div>
-    <section class="rv-project-info"><dl class="rv-facts"><div><dt>比赛版本完成</dt><dd><time datetime="2026-07">2026.07</time></dd></div><div><dt>制作周期</dt><dd>16 天（集中开发 2 天，迭代 14 天）</dd></div><div><dt>使用软件</dt><dd>Unity · C#</dd></div><div><dt>制作形式</dt><dd>CiGA Game Jam · 四人团队</dd></div></dl><div class="rv-credit-grid"><div><h2>我的职责 <span>· 玩法与关卡设计</span></h2><p>我负责锚的机制设计、关卡设计与搭建，参与二维美术制作，并与程序一起迭代锁链。</p></div><div><h2>设计目标</h2><p>让玩家通过反复试用发现同一枚锚的不同用途，再回到熟悉的房间，打开先前走不通的路。</p></div></div></section>
+    <div class="rv-project-top"><div><div><p class="rv-kicker">团队项目 <span>/</span> 2D 平台解谜</p><h1>Anchor</h1></div><div><p class="rv-overview">玩家扮演一名水手，用一枚锚探索相连的房间。锚可以当踏板，也能砸开墙壁。接上锁链后，玩家还能借锚攀高或潜入水底。</p></div></div>
+    <section class="rv-project-info"><dl class="rv-facts"><div><dt>比赛版完成时间</dt><dd><time datetime="2026-07">2026.07</time></dd></div><div><dt>制作周期</dt><dd>16 天（集中开发 2 天，迭代 14 天）</dd></div><div><dt>使用软件</dt><dd>Unity · C#</dd></div><div><dt>制作形式</dt><dd>CiGA Game Jam · 四人团队</dd></div></dl><div class="rv-credit-grid"><div><h2>我的职责 <span>· 玩法与关卡设计</span></h2><p>我设计了锚的用法，设计并搭建了关卡，参与了 2D 美术制作，还和程序员一起调整了锁链的物理效果。</p></div><div><h2>设计目标</h2><p>我希望玩家每发现一种锚的新用法，就能想起之前走不通的一条路，愿意回去再试一次。</p></div></div></section>
     <nav class="rv-basin-links" aria-label="项目入口"><div><a href="https://clouduo.itch.io/anchor-sailor" data-case-game data-embed="https://itch.io/embed-upload/18554283" aria-label="Anchor · 在线试玩">在线试玩</a><a data-case-demo href="#play">实况演示</a></div><button type="button" class="rv-original-link" data-original-page="1" aria-haspopup="dialog" aria-controls="basin-original">作品集原排版</button></nav><figure class="case-recording" id="play"><div class="case-stage"><a class="case-play-poster" href="https://www.bilibili.com/video/BV1mh3F63Et3/" data-embed="https://player.bilibili.com/player.html?bvid=BV1mh3F63Et3&amp;autoplay=1&amp;danmaku=0" aria-label="Anchor · 实况演示"><img src="/assets/anchor-room.webp" alt=""><span aria-hidden="true"></span></a></div><figcaption class="case-game-tools" hidden><span>使用鼠标和键盘</span><button type="button" data-game-fullscreen>全屏</button><button type="button" data-game-close>结束试玩</button></figcaption></figure></div></header>
-<div class="doc-layout jam-reader"><aside class="side"><details class="contents" open><summary>章节目录</summary><nav aria-label="章节目录"><a href="#overview"><i class="case-toc-no">01</i>灵感与研究</a><a href="#mechanics"><i class="case-toc-no">02</i>玩法机制与关卡结构</a><a href="#layout"><i class="case-toc-no">03</i>关卡设计</a><a href="#process"><i class="case-toc-no">04</i>团队协作与制作过程</a></nav></details></aside>
+<div class="doc-layout jam-reader"><aside class="side"><details class="contents" open><summary>章节目录</summary><nav aria-label="章节目录"><a href="#overview"><i class="case-toc-no">01</i>灵感与研究</a><a href="#mechanics"><i class="case-toc-no">02</i>玩法机制与关卡结构</a><a href="#layout"><i class="case-toc-no">03</i>房间布局与回访</a><a href="#process"><i class="case-toc-no">04</i>团队协作与制作复盘</a></nav></details></aside>
 <div lang="zh-CN">
 <section class="folio-chapter" id="overview"><div class="rv-board-heading"><h2><span class="case-chapter-no">01</span>灵感与研究</h2><button type="button" class="rv-original-link" data-original-page="2" aria-haspopup="dialog" aria-controls="basin-original">原稿第 2 页</button></div>
 <div class="folio-row">
-<div class="folio-panel"><h3>灵感来源</h3><p>《动物井》的泡泡道具给了我启发。玩家可以站在泡泡上跳跃，也可以通过连续制造泡泡抵达原本无法到达的区域。</p></div>
-<div class="folio-panel"><h3>机制构思</h3><p>我从锚的重量、固定、投掷与连接四个特性出发，尝试让同一件道具承担不同的移动与解谜功能。</p>
-<figure><a href="/assets/folios/anchor-2-123.webp" aria-label="MIND MAP · 查看大图"><img src="/assets/folios/anchor-2-123.webp" width="1877" height="430" alt="机制构思" loading="lazy" decoding="async"></a>
+<div class="folio-panel"><h3>灵感来源</h3><p>在《动物井》里，我可以踩着泡泡起跳。跳到半空时再吹一个泡泡接住自己，就能不断往上爬。</p></div>
+<div class="folio-panel"><h3>锚的用法</h3><p>锚有重量，可以抛出去、挂在墙上，还能接上锁链。我从这些特点出发，设计了跳跃、破墙和下潜等用法。</p>
+<figure><a href="/assets/folios/anchor-2-123.webp" aria-label="锚的用法 · 查看大图"><img src="/assets/folios/anchor-2-123.webp" width="1877" height="430" alt="锚的用法" loading="lazy" decoding="async"></a>
 
 </figure>
-<p>探索：观察 → 尝试 → 组合 → 回访；收集：环境细节与进阶技巧提供额外发现。</p></div>
+<p>主线让玩家反复经过同一批房间。我把收集品放在支路上，留给愿意观察环境、尝试进阶操作的玩家。</p></div>
 </div>
 <div class="folio-row">
-<div class="folio-panel"><h3>案例研究：《动物井》</h3>
-<div class="folio-example"><a href="/assets/folios/anchor-research-1.webp"><img src="/assets/folios/anchor-research-1.webp" width="382" height="135" alt="01 画风" loading="lazy" decoding="async"></a><div><h4>01 画风</h4>
-<p>暗背景与亮色细节形成视觉层次。</p>
-<p>我参考像素画面与轮廓表达，用岩壁、水体和角色的色彩区分交互内容。</p>
+<div class="folio-panel"><h3>《动物井》机制研究</h3>
+<div class="folio-example"><a href="/assets/folios/anchor-research-1.webp"><img src="/assets/folios/anchor-research-1.webp" width="382" height="135" alt="01 画面与配色" loading="lazy" decoding="async"></a><div><h4>01 画面与配色</h4>
+<p>《动物井》用明亮的细节突出暗处的物体。</p>
+<p>我借鉴了它的像素画风，用不同的颜色和轮廓区分岩壁、水面和角色。</p>
 </div></div>
 <div class="folio-example"><a href="/assets/folios/anchor-research-2.webp"><img src="/assets/folios/anchor-research-2.webp" width="382" height="110" alt="02.1 临时落脚点" loading="lazy" decoding="async"></a><div><h4>02.1 临时落脚点</h4>
-<p>泡泡可以承载玩家，把空中位置变成临时平台。</p>
-<p>泡泡作为落脚点的用途直观易懂，玩家容易理解并学会使用。</p>
+<p>泡泡能在半空中托住玩家。</p>
+<p>我想让玩家看到挂在墙上的锚时，也能想到可以站上去。</p>
 </div></div>
-<div class="folio-example"><a href="/assets/folios/anchor-research-3.webp"><img src="/assets/folios/anchor-research-3.webp" width="382" height="110" alt="02.2 连续使用" loading="lazy" decoding="async"></a><div><h4>02.2 连续使用</h4>
-<p>从泡泡上起跳，再制造新泡泡接住自己，便能连续攀升。</p>
-<p>在直观的基础玩法上延伸，让玩家联想到进阶用法，并用它解决新问题。</p>
+<div class="folio-example"><a href="/assets/folios/anchor-research-3.webp"><img src="/assets/folios/anchor-research-3.webp" width="382" height="110" alt="02.2 连续跳跃" loading="lazy" decoding="async"></a><div><h4>02.2 连续跳跃</h4>
+<p>从一个泡泡上起跳，再吹出下一个泡泡，就能继续往上跳。</p>
+<p>我在相邻的平台之间安排了几段高差，让玩家练习连续挂锚。</p>
 </div></div>
-<div class="folio-example"><a href="/assets/folios/anchor-research-4.webp"><img src="/assets/folios/anchor-research-4.webp" width="382" height="132" alt="02.3 环境交互" loading="lazy" decoding="async"></a><div><h4>02.3 环境交互</h4>
-<p>鱼头管道会吸住泡泡，玩家接触后便能进入管道。</p>
-<p>在基础用途之外，进一步设计道具与环境的交互，拓展它的使用方式。</p>
+<div class="folio-example"><a href="/assets/folios/anchor-research-4.webp"><img src="/assets/folios/anchor-research-4.webp" width="382" height="132" alt="02.3 泡泡与管道" loading="lazy" decoding="async"></a><div><h4>02.3 泡泡与管道</h4>
+<p>鱼头形的管道会吸住泡泡，玩家碰到泡泡就能进入管道。</p>
+<p>这让我想到，锚在水中下沉时，也可以把水手一起带下去。</p>
 </div></div>
-<div class="folio-example"><a href="/assets/folios/anchor-research-5.webp"><img src="/assets/folios/anchor-research-5.webp" width="382" height="134" alt="03 关卡设计" loading="lazy" decoding="async"></a><div><h4>03 关卡设计</h4>
-<p>取得泡泡棒前，玩家先接触海马产生的泡泡；得到道具后，再自己制造落脚点。</p>
-<p>我借鉴这一学习顺序：先让玩家在场景中体验这种交互，再提供道具，让玩家主动创造同样的效果。</p>
+<div class="folio-example"><a href="/assets/folios/anchor-research-5.webp"><img src="/assets/folios/anchor-research-5.webp" width="382" height="134" alt="03 泡泡棒教学" loading="lazy" decoding="async"></a><div><h4>03 泡泡棒教学</h4>
+<p>玩家先踩上海马吹出的泡泡，拿到泡泡棒后就能自己造出落脚点。</p>
+<p>我也让玩家先在水池里感受浮力，拿到锁链后再回来尝试下潜。</p>
 </div></div>
-<p>Animal Well 实机截图：Bonus Action · Complete Walkthrough（局部裁切）</p></div>
+<p>《动物井》实况截图取自 Bonus Action 的《Complete Walkthrough》，画面经过裁切。</p></div>
 </div>
 <div class="folio-row">
-<div class="folio-panel"><h3>预期玩家</h3>
-<figure><a href="/assets/folios/anchor-2-312.webp" aria-label="PERSONA · 查看大图"><img src="/assets/folios/anchor-2-312.webp" width="816" height="296" alt="预期玩家" loading="lazy" decoding="async"></a>
+<div class="folio-panel"><h3>目标玩家</h3>
+<figure><a href="/assets/folios/anchor-2-312.webp" aria-label="目标玩家 · 查看大图"><img src="/assets/folios/anchor-2-312.webp" width="816" height="296" alt="目标玩家" loading="lazy" decoding="async"></a>
 
 </figure>
-<h3>设计意图</h3><p>我围绕回访设计了一段约十分钟的箱庭探索。每发现一种锚的新用法，玩家就有理由回到熟悉的房间，重新考虑先前走不通的路线。</p></div>
+<h3>回访设计</h3><p>我设计了一个游玩时间约十分钟的关卡。玩家第一次经过水池时只能从水面游过去，后来可以沿着池底进入其他房间。</p></div>
 </div>
 </section>
 <section class="folio-chapter" id="mechanics"><div class="rv-board-heading"><h2><span class="case-chapter-no">02</span>玩法机制与关卡结构</h2><button type="button" class="rv-original-link" data-original-page="3" aria-haspopup="dialog" aria-controls="basin-original">原稿第 3 页</button></div>
 <div class="folio-row">
 <div class="folio-panel"><h3>基础机制</h3>
-<figure><a href="/assets/folios/anchor-3-112.webp" aria-label="BASIC MECHANICS / 基础机制 · 查看大图"><img src="/assets/folios/anchor-3-112.webp" width="2729" height="304" alt="基础机制" loading="lazy" decoding="async"></a>
+<figure><a href="/assets/folios/anchor-3-112.webp" aria-label="基础机制 · 查看大图"><img src="/assets/folios/anchor-3-112.webp" width="2729" height="304" alt="基础机制" loading="lazy" decoding="async"></a>
 
 </figure></div>
 </div>
 <div class="folio-row">
 <div class="folio-panel"><h3>锚</h3>
-<p>左键发射 · 鼠标 360° 瞄准</p>
-<figure><a href="/assets/folios/anchor-3-213.webp" aria-label="ANCHOR · 查看大图"><img src="/assets/folios/anchor-3-213.webp" width="916" height="265" alt="锚" loading="lazy" decoding="async"></a>
+<p>鼠标瞄准，左键投锚</p>
+<figure><a href="/assets/folios/anchor-3-213.webp" aria-label="锚 · 查看大图"><img src="/assets/folios/anchor-3-213.webp" width="916" height="265" alt="锚" loading="lazy" decoding="async"></a>
 
 </figure>
-<p>锚落地或嵌入墙壁后可以站立；投锚会击碎可破坏墙壁。特殊厚墙需要从足够高处落锚。场景只保留一枚锚，重新发射会替换原来的锚与锁链。</p>
-<figure><a href="/assets/folios/anchor-3-215.webp" aria-label="ANCHOR · 查看大图"><img src="/assets/folios/anchor-3-215.webp" width="916" height="197" alt="锚" loading="lazy" decoding="async"></a>
+<p>锚落地或嵌入墙壁后，玩家可以站上去。投锚能砸开薄墙，厚墙则需要从高处落锚。场景中同时只能有一枚锚。</p>
+<figure><a href="/assets/folios/anchor-3-215.webp" aria-label="锚 · 查看大图"><img src="/assets/folios/anchor-3-215.webp" width="916" height="197" alt="锚" loading="lazy" decoding="async"></a>
 
 </figure></div>
 <div class="folio-panel"><h3>锁链</h3>
-<p>获得锁链后，发射锚会连接玩家。</p>
-<figure><a href="/assets/folios/anchor-3-223.webp" aria-label="CHAIN · 查看大图"><img src="/assets/folios/anchor-3-223.webp" width="906" height="265" alt="锁链" loading="lazy" decoding="async"></a>
+<p>拿到锁链后，玩家每次投锚都会连着锁链。</p>
+<figure><a href="/assets/folios/anchor-3-223.webp" aria-label="锁链 · 查看大图"><img src="/assets/folios/anchor-3-223.webp" width="906" height="265" alt="锁链" loading="lazy" decoding="async"></a>
 
 </figure>
-<p>锁链绷紧后，玩家随锚运动，可以借此飞向高处。锚停下后，滚动鼠标滚轮可缩短或延长锁链，挂锚后收链即可登台。移动时不能调整链长。</p>
-<h3>右键断开连接</h3>
-<p>锚和锁链仍留在场景中；再次发射时，前一组锚与锁链消失。</p></div>
-<div class="folio-panel"><h3>水域</h3>
-<p>水推动玩家上浮，锚在水中下沉。</p>
-<figure><a href="/assets/folios/anchor-3-233.webp" aria-label="WATER · 查看大图"><img src="/assets/folios/anchor-3-233.webp" width="888" height="265" alt="水域" loading="lazy" decoding="async"></a>
+<p>锁链绷紧时，锚能把玩家带到高处。锚停稳后，玩家可以用滚轮收放锁链，收链就能把自己拉上平台。移动时无法改变锁链长度。</p>
+<h3>断开锁链</h3>
+<p>右键松开锁链后，锚和锁链会留在原处，直到玩家再次投锚。</p></div>
+<div class="folio-panel"><h3>水中移动</h3>
+<p>水手会浮起来，锚会沉下去。</p>
+<figure><a href="/assets/folios/anchor-3-233.webp" aria-label="水中移动 · 查看大图"><img src="/assets/folios/anchor-3-233.webp" width="888" height="265" alt="水中移动" loading="lazy" decoding="async"></a>
 
 </figure>
-<p>玩家可以在水中左右移动，但会被推向水面。连接下沉的锚后，玩家能够进入水下，并沿水底移动。</p>
-<h3>回访中的新用途</h3>
-<p>初次只能游过的水池，在掌握锚与锁链的组合后，成为进入新区域的入口。</p></div>
+<p>水手在水里可以左右游动。连上正在下沉的锚后，水手就能潜下去，沿着水底移动。</p>
+<h3>水下入口</h3>
+<p>玩家再次经过水池时，可以顺着锁链下潜，找到水下通道。</p></div>
 </div>
 <div class="folio-row">
-<div class="folio-panel"><h3>关卡设计方法</h3>
-<h3>约十分钟的箱庭探索</h3>
-<p>用高度、水体和墙壁构成障碍，让玩家体验同一能力的多种用法，通过理解机制找到通路。元素：锚、锁链、水、可破坏墙壁。</p></div>
+<div class="folio-panel"><h3>关卡结构</h3>
+<h3>房间与障碍</h3>
+<p>我用高台、墙壁和水池把房间隔开。锚可以补出一级台阶、砸开墙壁，接上锁链后还能带玩家下潜。</p></div>
 <div class="folio-panel"><h3>游玩流程</h3>
-<figure><a href="/assets/folios/anchor-3-322.webp" aria-label="GAMEPLAY BEATS · 查看大图"><img src="/assets/folios/anchor-3-322.webp" width="2001" height="254" alt="游玩流程" loading="lazy" decoding="async"></a>
+<figure><a href="/assets/folios/anchor-3-322.webp" aria-label="游玩流程 · 查看大图"><img src="/assets/folios/anchor-3-322.webp" width="2001" height="254" alt="游玩流程" loading="lazy" decoding="async"></a>
 
 </figure></div>
 </div>
 </section>
-<section class="folio-chapter" id="layout"><div class="rv-board-heading"><h2><span class="case-chapter-no">03</span><span>关卡设计：<span class="jam-subtitle">让新理解打开旧空间</span></span></h2><button type="button" class="rv-original-link" data-original-page="4" aria-haspopup="dialog" aria-controls="basin-original">原稿第 4 页</button></div>
+<section class="folio-chapter" id="layout"><div class="rv-board-heading"><h2><span class="case-chapter-no">03</span>房间布局与回访</h2><button type="button" class="rv-original-link" data-original-page="4" aria-haspopup="dialog" aria-controls="basin-original">原稿第 4 页</button></div>
 <div class="folio-row">
-<div class="folio-panel"><figure><a href="/assets/folios/anchor-4-111.webp" aria-label="LEVEL DESIGN · 查看大图"><img src="/assets/folios/anchor-4-111.webp" width="2729" height="1036" alt="关卡设计" loading="lazy" decoding="async"></a>
-</figure><h4>设计目标 / 约 10 分钟箱庭</h4><p>用高度、墙体与水体，引导玩家发现锚的不同用途。获得能力后，还要理解用法，才能打开旧区域。编号按首次抵达排列；回访沿用原编号。</p><div class="jam-route-notes"><details open><summary><small>02–04</small>找到落脚点</summary><div class="jam-route-stops"><div><h4>02 / 第一个锚，也是台阶</h4><p>拿锚后紧接着设置跳不过的高度差。投锚落地或挂墙，再站上锚跳跃，让玩家发现自己能补出落脚点。</p></div><div><h4>03 / 重复创造落脚点</h4><p>用平台高差要求玩家重复挂锚成台，将首次发现变成主动使用的技巧。</p></div><div><h4>04 / 往返枢纽</h4><p>多条路径汇合；带着新用法回到这里。</p></div></div></details><details><summary><small>05–10</small>使用锁链</summary><div class="jam-route-stops"><div><h4>05 / 获得锁链，练习移动</h4><p>连续破墙后获得锁链。挂锚停稳，滚轮收链登上平台；再练习移动与主动断开。</p></div><div><h4>06 / 水体提示另一种用途</h4><p>浮力先阻碍下潜，暗示锚的新用途。理解破墙与下潜后，两侧都可通过。</p></div><div><h4>07 / 破墙规则的两次理解</h4><p>初访投锚破薄墙，学会制造通路；回访从高处落锚砸厚墙，返回 04。</p></div><div><h4>08 / 破墙教学的运用</h4><p>再次遇到脆弱墙体时，主动用锚打开通路。</p></div><div><h4>09 / 可选收集</h4><p>额外探索，不影响通关</p></div><div><h4>10 / 看见终点，留下目标</h4><p>初次隔墙可见，却不能进入。最终经 14、15 绕行抵达。</p></div></div></details><details><summary><small>01 / 11–15</small>重访水池</summary><div class="jam-route-stops"><div><h4>01 与 11–13 / 新理解打开旧水池</h4><p>初次从水面游过；获得锁链后，连接锚下潜。沿 11、12、13 绕行，再回到 01 的上层平台。旧障碍变成新入口，形成完整回访。</p></div><div><h4>14 / 回访后抵达高处</h4><p>从 01 上层进入新区域，把此前看见的高处变成新目标。</p></div><div><h4>15 / 固定阴影，制造通路</h4><p>投锚固定阴影，改变可行走的结构。选择落锚点，为自己搭出通路。</p></div></div></details></div></div>
+<div class="folio-panel"><figure><a href="/assets/folios/anchor-4-111.webp" aria-label="房间布局与回访 · 查看大图"><img src="/assets/folios/anchor-4-111.webp" width="2729" height="1036" alt="房间布局与回访" loading="lazy" decoding="async"></a>
+</figure><h4>房间编号</h4><p>房间按玩家第一次到达的顺序编号，返回同一房间时沿用原编号。</p><div class="jam-route-notes"><details open><summary><small>02–04</small>寻找落脚点</summary><div class="jam-route-stops"><div><h4>02 / 踩锚跳跃</h4><p>我把第一个平台放在拿到锚的地方，稍高于玩家能跳到的位置。玩家可以把锚放在地上或挂在墙上，踩着它再跳。</p></div><div><h4>03 / 连续挂锚</h4><p>我把平台排成几级，玩家每往上爬一级，都要重新找地方挂锚。</p></div><div><h4>04 / 路线交汇点</h4><p>几条路线在这里交汇。玩家回来时，可以换一条路继续探索。</p></div></div></details><details open><summary><small>05–10</small>锁链与破墙</summary><div class="jam-route-stops"><div><h4>05 / 收链移动</h4><p>玩家连续砸开几面墙后拿到锁链，挂好锚，用滚轮收链登上平台，再练习移动和断开锁链。</p></div><div><h4>06 / 水中浮力</h4><p>浮力让玩家难以潜到水底。学会下潜和破墙后，玩家可以从两侧通过这个房间。</p></div><div><h4>07 / 用锚破墙</h4><p>初访时，玩家投锚就能砸开薄墙。回访时，要从高处落锚才能砸开厚墙，打通返回 04 的路。</p></div><div><h4>08 / 破墙开路</h4><p>我在前进路线上又放了一面薄墙，让玩家自己认出能用锚砸开的墙。</p></div><div><h4>09 / 可选收集</h4><p>这条支路通往收集品，跳过这里也能通关。</p></div><div><h4>10 / 隔墙看终点</h4><p>玩家第一次经过时就能看到墙后的终点，之后要经过 14 和 15 号房间才能绕到那里。</p></div></div></details><details open><summary><small>01 / 11–15</small>重返水池</summary><div class="jam-route-stops"><div><h4>01、11–13 / 借锚下潜</h4><p>玩家第一次从水面游过，拿到锁链后再回到 01，借锚潜入水下通道。沿着 11、12、13 号房间绕一圈，就能回到 01 的上层平台。</p></div><div><h4>14 / 上层平台</h4><p>从 01 的上层进入 14，玩家就能前往之前在下方看见的高台。</p></div><div><h4>15 / 固定阴影</h4><p>锚能把阴影固定在原地。玩家可以踩着固定的阴影通过平台之间的空隙。</p></div></div></details></div></div>
 </div>
 <div class="folio-row">
-<div class="folio-panel"><h3>15 / 固定阴影</h3>
-<h3>从借用落脚点，到改变关卡结构</h3>
-<p>观察平台之间的断口，选择落锚位置，利用固定后的阴影跨越间隙。</p></div>
-<div class="folio-panel"><figure><a href="/assets/folios/anchor-4-221.webp" aria-label="LEVEL DESIGN · 查看大图"><img src="/assets/folios/anchor-4-221.webp" width="1766" height="326" alt="关卡设计" loading="lazy" decoding="async"></a>
+<div class="folio-panel"><h3>15 / 落锚位置</h3>
+
+<p>我在平台之间留了几处空隙。玩家得先看好下一步要踩在哪里，再把锚移过去固定阴影。</p></div>
+<div class="folio-panel"><figure><a href="/assets/folios/anchor-4-221.webp" aria-label="固定阴影 · 查看大图"><img src="/assets/folios/anchor-4-221.webp" width="1766" height="326" alt="固定阴影" loading="lazy" decoding="async"></a>
 
 </figure></div>
 </div>
 </section>
-<section class="folio-chapter" id="process"><div class="rv-board-heading"><h2><span class="case-chapter-no">04</span>团队协作与制作过程</h2><button type="button" class="rv-original-link" data-original-page="5" aria-haspopup="dialog" aria-controls="basin-original">原稿第 5 页</button></div>
+<section class="folio-chapter" id="process"><div class="rv-board-heading"><h2><span class="case-chapter-no">04</span>团队协作与制作复盘</h2><button type="button" class="rv-original-link" data-original-page="5" aria-haspopup="dialog" aria-controls="basin-original">原稿第 5 页</button></div>
 <div class="folio-row">
-<div class="folio-panel"><h3>2026 CIGA  /  4 人团队  /  2 天集中开发 + 14 天迭代</h3>
-<p>我负责游戏机制设计、关卡设计与关卡搭建，并与程序共同讨论实现中的调整。另两位成员主要参与审核与意见反馈。</p></div>
+<div class="folio-panel"><h3>2026 CiGA Game Jam · 四人团队 · 2 天开发，14 天迭代</h3>
+<p>我负责玩法设计和关卡搭建，和程序员一起调整锚与锁链的交互。另外两位队友负责检查版本并提出修改建议。</p></div>
 </div>
 <div class="folio-row">
-<div class="folio-panel"><h3>制作与迭代</h3>
-<p>我先用草图安排平台、水体和房间连接，再在引擎中搭建并检查实际通行。</p>
-<h3>01 / 平台与下方水路</h3>
-<figure><a href="/assets/folios/anchor-5-214.webp" aria-label="01 / 平台与下方水路 · 查看大图"><img src="/assets/folios/anchor-5-214.webp" width="1673" height="245" alt="01 / 平台与下方水路" loading="lazy" decoding="async"></a>
+<div class="folio-panel"><h3>关卡草图与搭建</h3>
+<p>我先在纸上画出平台、水池和房间之间的通道，再在 Unity 里搭建关卡，逐条走一遍。</p>
+<h3>01 / 平台与水路</h3>
+<figure><a href="/assets/folios/anchor-5-214.webp" aria-label="01 / 平台与水路 · 查看大图"><img src="/assets/folios/anchor-5-214.webp" width="1673" height="245" alt="01 / 平台与水路" loading="lazy" decoding="async"></a>
 
 </figure>
-<p>枢纽房间：草图中的平台分布与下方出口，落实到可游玩的空间。</p>
-<h3>02 / 平台组合与高差</h3>
-<figure><a href="/assets/folios/anchor-5-217.webp" aria-label="02 / 平台组合与高差 · 查看大图"><img src="/assets/folios/anchor-5-217.webp" width="1673" height="245" alt="02 / 平台组合与高差" loading="lazy" decoding="async"></a>
+<p>我在路线交汇的房间里安排了上下两条路，上面是平台，下面是水路。</p>
+<h3>02 / 平台高差</h3>
+<figure><a href="/assets/folios/anchor-5-217.webp" aria-label="02 / 平台高差 · 查看大图"><img src="/assets/folios/anchor-5-217.webp" width="1673" height="245" alt="02 / 平台高差" loading="lazy" decoding="async"></a>
 
 </figure>
-<p>纸面探索：不同高度的平台、落差，以及需要额外落脚点的位置。</p>
-<h3>03 / 房间连接与折返路径</h3>
-<figure><a href="/assets/folios/anchor-5-2110.webp" aria-label="03 / 房间连接与折返路径 · 查看大图"><img src="/assets/folios/anchor-5-2110.webp" width="1673" height="245" alt="03 / 房间连接与折返路径" loading="lazy" decoding="async"></a>
+<p>我用草图标出哪些平台能直接跳上去，哪些地方需要踩锚。</p>
+<h3>03 / 折返路线</h3>
+<figure><a href="/assets/folios/anchor-5-2110.webp" aria-label="03 / 折返路线 · 查看大图"><img src="/assets/folios/anchor-5-2110.webp" width="1673" height="245" alt="03 / 折返路线" loading="lazy" decoding="async"></a>
 
 </figure>
-<p>纸面探索：上下层连接、折返通道与连续障碍的空间关系。</p></div>
+<p>我先画出上下层之间的通道，再沿着返回路线安排障碍。</p></div>
 <div class="folio-panel"><h3>团队协作</h3>
 <h3 id="chain-iteration">01 / 分段锁链</h3>
 <figure><a href="/assets/folios/anchor-5-223.webp" aria-label="01 / 分段锁链 · 查看大图"><img src="/assets/folios/anchor-5-223.webp" width="1041" height="254" alt="01 / 分段锁链" loading="lazy" decoding="async"></a>
 
 </figure>
-<h3 id="wall-clipping">02 / 单向平台与穿墙行为</h3>
-<figure><a href="/assets/folios/anchor-5-225.webp" aria-label="02 / 单向平台与穿墙行为 · 查看大图"><img src="/assets/folios/anchor-5-225.webp" width="1041" height="273" alt="02 / 单向平台与穿墙行为" loading="lazy" decoding="async"></a>
+<h3 id="wall-clipping">02 / 单向平台与穿墙</h3>
+<figure><a href="/assets/folios/anchor-5-225.webp" aria-label="02 / 单向平台与穿墙 · 查看大图"><img src="/assets/folios/anchor-5-225.webp" width="1041" height="273" alt="02 / 单向平台与穿墙" loading="lazy" decoding="async"></a>
 
 </figure>
-<h3 id="reflection">哪些操作应该成为通关要求？</h3><p>我根据操作的稳定性与学习成本，决定一个机制应该出现在主线教学还是可选探索中。</p><p>收链能够稳定地改变玩家的位置，适合作为后续关卡的基础能力。穿墙则依赖更苛刻的操作条件，我和程序决定将它保留在可选收集路线中。</p><p>如果重新安排开发流程，我会更早搭建独立的机制测试房间，集中检查碰撞、牵引和收链，再展开完整关卡的搭建。</p></div>
+<h3 id="reflection">必学操作与可选技巧</h3><p>收链能稳定地把玩家拉向锚点，所以我把它安排在主线上。借锚穿墙对操作精度的要求更高，我和程序员把这个技巧留给了可选收集路线。</p><p>下次我会先搭一个小房间，集中测试碰撞、牵引和收链，再搭建完整关卡。</p></div>
 </div>
 </section>
 </div>
@@ -155,7 +155,7 @@
         <strong id="br-title">Anchor · 作品集原排版</strong>
         <div class="br-pages">
           <button type="button" data-br-prev aria-label="上一页">←</button>
-          <select aria-label="原稿页码"><option value="1" data-image="/assets/review/anchor-original-zh-01.webp">01 / 5 · Anchor</option><option value="2" data-image="/assets/review/anchor-original-zh-02.webp">02 / 5 · 灵感与研究</option><option value="3" data-image="/assets/review/anchor-original-zh-03.webp">03 / 5 · 玩法机制</option><option value="4" data-image="/assets/review/anchor-original-zh-04.webp">04 / 5 · 关卡设计</option><option value="5" data-image="/assets/review/anchor-original-zh-05.webp">05 / 5 · 团队协作与制作过程</option></select>
+          <select aria-label="原稿页码"><option value="1" data-image="/assets/review/anchor-original-zh-01.webp">01 / 5 · Anchor</option><option value="2" data-image="/assets/review/anchor-original-zh-02.webp">02 / 5 · 灵感与研究</option><option value="3" data-image="/assets/review/anchor-original-zh-03.webp">03 / 5 · 玩法机制与关卡结构</option><option value="4" data-image="/assets/review/anchor-original-zh-04.webp">04 / 5 · 房间布局与回访</option><option value="5" data-image="/assets/review/anchor-original-zh-05.webp">05 / 5 · 团队协作与制作复盘</option></select>
           <button type="button" data-br-next aria-label="下一页">→</button>
         </div>
         <button type="button" data-br-close autofocus aria-label="关闭原稿">×</button>

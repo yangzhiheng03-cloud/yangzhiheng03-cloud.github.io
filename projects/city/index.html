@@ -1,16 +1,16 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>城市暗面｜杨郅恒</title>
     <link rel="alternate" hreflang="en" href="/en/projects/city/"><link rel="alternate" hreflang="zh-CN" href="/projects/city/">
     <link rel="icon" href="/assets/review/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/assets/review/case-recording.js"></script><link rel="stylesheet" href="/assets/review/level-spreads.css"><link rel="stylesheet" href="/assets/review/city-routes.css?v=1f315c3c54"><script defer src="/assets/review/level-spreads.js"></script><link rel="stylesheet" href="/assets/review/city-floors.css?v=850fd3ee72"><script defer src="/assets/review/city-floors.js?v=cf24aaa933"></script><script defer src="/assets/review/city-routes.js?v=e77f695f63"></script>
+    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/assets/review/case-recording.js"></script><link rel="stylesheet" href="/assets/review/level-spreads.css"><link rel="stylesheet" href="/assets/review/city-routes.css?v=0ca0cd9cc4"><script defer src="/assets/review/level-spreads.js"></script><link rel="stylesheet" href="/assets/review/city-floors.css?v=850fd3ee72"><script defer src="/assets/review/city-floors.js?v=6bed15bbd1"></script><script defer src="/assets/review/city-routes.js?v=b64e97fe0b"></script>
     <link rel="stylesheet" href="/assets/review/review.css"><link rel="stylesheet" href="/assets/review/project-toc.css?v=abbc27675d"><script defer src="/assets/review/project-toc.js?v=1637b3a1f4"></script><script defer src="/assets/portfolio.js?v=8121285672"></script>
     <link rel="stylesheet" href="/assets/lightbox.css"><script defer src="/assets/lightbox.js"></script></head>
     <body class="rv rv-city"><a href="#main" class="skip">跳至正文</a>
     <header class="bar rv-bar"><div class="shell bar-inner"><a class="brand" href="/zh/"><span class="monogram" aria-hidden="true">KY</span><b>杨郅恒</b></a>
     <nav aria-label="主导航"><a href="/zh/#work">项目</a><a href="/zh/#studies">游戏拆解</a><a href="/archive/">总览</a><a href="/zh/#about">关于我</a></nav><div class="settings"><div class="langs"><a href="/en/projects/city/" hreflang="en" data-language >EN</a><a href="/projects/city/" hreflang="zh-CN" data-language aria-current="true">中文</a></div>
     <button type="button" class="theme" data-theme-toggle aria-label="切换深色模式">◐</button></div></div></header><main id="main" class="shell rv-main shell"><section class="rv-basin-intro" id="city-overview" aria-label="项目简介"><header class="rv-project-head" id="overview">
-    <div class="rv-project-top"><div><div><p class="rv-kicker">个人项目 <span>/</span> 开放世界关卡设计</p><h1>城市暗面</h1></div><div><p class="rv-overview">《城市暗面》是一个以博物馆为核心兴趣点（POI）的开放世界城区原型，玩家可以在四层博物馆中选择不同的潜入路线，自主安排目标顺序。</p></div></div>
-    <section class="rv-project-info"><dl class="rv-facts"><div><dt>完成时间</dt><dd><time datetime="2026-04">2026.04</time></dd></div><div><dt>制作周期</dt><dd>9 天</dd></div><div><dt>使用软件</dt><dd>Unreal Engine 5</dd></div><div><dt>制作形式</dt><dd>独立制作</dd></div></dl><div class="rv-credit-grid"><div><h2>我的职责 <span>· 关卡与任务设计</span></h2><p>我独立完成了 500 × 500 米的城区规划和博物馆任务设计，在 UE5 中搭建了城区与四层博物馆的白盒。</p></div><div><h2>设计目标</h2><p>让玩家自主选择入口和出口，一次任务只探索部分区域，也能为重访留下新的路线。</p></div></div></section>
-    <figure class="rv-project-art"><a class="zoom" href="/assets/prototypes/city-reader/hilltop-cover.webp"><img src="/assets/prototypes/city-reader/hilltop-cover.webp" width="1667" height="765" fetchpriority="high" alt="UE5 实机画面，从南侧高地望向博物馆街区"></a></figure></div></header></section><div class="doc-layout level-layout city-layout"><aside class="side"><details class="contents" open><summary>章节目录</summary><nav aria-label="章节目录"><a href="#study"><i class="case-toc-no">01</i>方法参考</a><a href="#design"><i class="case-toc-no">02</i>设计框架</a><a href="#draft"><i class="case-toc-no">03</i>博物馆草稿</a><a href="#district"><i class="case-toc-no">04</i>城区布局</a><a href="#museum"><i class="case-toc-no">05</i>博物馆动线</a><a href="#process"><i class="case-toc-no">06</i>入口与挑战</a><a href="#escape"><i class="case-toc-no">07</i>撤离与重访</a></nav></details></aside><article class="anchor-story level-story"><section class="article-section level-chapter" id="study"><h2><span class="case-chapter-no">01</span>方法参考 · Level Design in Text</h2>
+    <div class="rv-project-top"><div><div><p class="rv-kicker">个人项目 <span>/</span> 开放世界关卡设计</p><h1>城市暗面</h1></div><div><p class="rv-overview">《城市暗面》是一个以四层博物馆为核心的开放世界城区原型。玩家可以从三个入口潜入博物馆，自行决定收集顺序和撤离路线。</p></div></div>
+    <section class="rv-project-info"><dl class="rv-facts"><div><dt>完成时间</dt><dd><time datetime="2026-04">2026.04</time></dd></div><div><dt>制作周期</dt><dd>9 天</dd></div><div><dt>使用软件</dt><dd>Unreal Engine 5</dd></div><div><dt>制作形式</dt><dd>独立制作</dd></div></dl><div class="rv-credit-grid"><div><h2>我的职责 <span>· 关卡与任务设计</span></h2><p>我规划了 500 × 500 米的城区，设计了博物馆任务，并用 UE5 搭建了城区和博物馆的白盒。</p></div><div><h2>设计目标</h2><p>让玩家只探索部分区域就能完成任务，重访时还有新的路线可选。</p></div></div></section>
+    <figure class="rv-project-art"><a class="zoom" href="/assets/prototypes/city-reader/hilltop-cover.webp"><img src="/assets/prototypes/city-reader/hilltop-cover.webp" width="1667" height="765" fetchpriority="high" alt="UE5 实机画面，从南侧高地望向博物馆街区"></a></figure></div></header></section><div class="doc-layout level-layout city-layout"><aside class="side"><details class="contents" open><summary>章节目录</summary><nav aria-label="章节目录"><a href="#study"><i class="case-toc-no">01</i>Steve Lee 的设计笔记</a><a href="#design"><i class="case-toc-no">02</i>城区与博物馆设计笔记</a><a href="#district"><i class="case-toc-no">03</i>城区布局与地标</a><a href="#museum"><i class="case-toc-no">04</i>参观路线与后勤路线</a><a href="#process"><i class="case-toc-no">05</i>潜入路线</a><a href="#escape"><i class="case-toc-no">06</i>撤离与重访</a></nav></details></aside><article class="anchor-story level-story"><section class="article-section level-chapter" id="study"><h2><span class="case-chapter-no">01</span>Steve Lee 的关卡设计笔记</h2>
     <div class="cy-study">
       <figure>
         <div class="cy-stills">
@@ -24,13 +24,91 @@
           原片截帧 · 01:27 / 01:31 / 01:36 / 01:41 / 01:55</figcaption>
       </figure>
       <div>
-        <p class="level-lead">在 Steve Lee 的关卡设计示范中，他从文字开始构思玩家的体验，在确定空间布局之前，先探索关卡中可能发生的玩法。</p>
-        <p>构思过程中产生的问题会启发新的玩法，而新的玩法又可能改变已有的设计。</p>
+        <p class="level-lead">Steve Lee 在画平面图之前，先写下玩家在关卡里能做什么。</p>
+        <p>写到结尾要营救平民时，他回到前面的流程里补了一笔，让玩家提前见到这些人。</p>
       </div>
-    </div></section><section class="article-section level-chapter" id="design"><h2><span class="case-chapter-no">02</span>关卡设计框架 · 城区构思</h2><div class="cy-notepad"><h3>GOALS <span>目标</span></h3><p>我想做一座可以自由探索的开放世界城区。</p><p>先想玩家在这座城里能做什么。</p><h3>ELEMENTS <span>元素</span></h3><p>同一栋建筑有多个出入口，白天开放，夜间设防。</p><p>受到污染的市民会把某件物品看得比什么都重要。</p><p>博物馆里是珍宝，银行里是黄金，工厂里是工程文件。</p><h3>GAMEPLAY BEATS <span>玩法片段</span></h3><p>从市民的反常举动判断他们在保护哪件物品。</p><p>白天从教堂下方观察建筑结构，夜里从顶部潜入。</p><p>银行里有些区域戒备森严，试试从管道穿过去。</p><h3>QUESTIONS <span>问题</span></h3><p>一个开放世界怎么让玩家持续探索下去？</p><p class="cy-reply">只走其中一条路线也能完成任务，没去过的区域留给玩家下次探索。</p><p>玩家可以自由行动，怎么让他们有目标感？</p><p class="cy-reply">让玩家扮演一名学生，找出污染物，带回学校净化。</p><p>哪些建筑白天能正常进出，夜里又值得潜入？</p><h3>SEQUENCE <span>关卡流程</span></h3><p>白天进城调查，记下可疑物品的位置和建筑出入口。</p><p>夜里选一条路潜入，避开看守，收纳污染物。</p><p>从选好的出口撤离，回学校净化。</p></div></section><section class="article-section level-chapter" id="draft"><h2><span class="case-chapter-no">03</span>博物馆的玩法草稿</h2><p class="level-lead">我选了博物馆，游客有一条固定的参观路线，藏品进馆却要走另一条路。</p><div class="cy-notepad"><h3>GOALS <span>目标</span></h3><p>让玩家白天沿展线走一遍就能记住一条潜入路线，其他走法留给后续探索。</p><h3>ELEMENTS <span>元素</span></h3><p>游客从正门进馆，沿展线参观。</p><p>工作人员把藏品从卸货区送去修复或入库。</p><p>展柜可以藏身，守卫会巡逻，摄像头来回扫过走廊。</p><h3>GAMEPLAY BEATS <span>玩法片段</span></h3><p>白天刚走到修复室门口，就被工作人员拦下。</p><p>躲在展柜后扔出一件东西，趁摄像头转过去的几秒穿过长廊。</p><p>每收纳一份污染物，前厅就有一颗光球熄灭。</p><h3>QUESTIONS <span>问题</span></h3><p>除了展厅，博物馆还需要哪些空间？</p><p class="cy-reply">藏品要有地方卸货、修复和入库，珍贵的藏品还需要保险室。</p><p>哪些工作区也能用来设计潜行？</p><p class="cy-reply">试着沿运送藏品的路线，从卸货区绕过展厅进入修复室。</p><h3>SEQUENCE <span>关卡流程</span></h3><p>白天从正门参观，记下可疑藏品的位置和至少两处撤离点。</p><p>夜里自己选入口，安排收纳顺序。</p><p>收满四份就能撤离，也可以留下来找齐六份。</p><p>集齐六份会触发全馆警戒，得在追逐中设法脱身。</p></div></section><div class="cy-field"><aside class="cf-walk" aria-label="3D 关卡导览">
+    </div></section><section class="article-section level-chapter" id="design"><h2><span class="case-chapter-no">02</span>城区与博物馆设计笔记</h2>
+    <div class="cy-replay is-final" role="group" aria-label="关卡设计文稿">
+      <div class="cy-sheet-head">
+        <strong>设计终稿</strong>
+        <span>根据设计案还原</span>
+        <button type="button" data-final aria-controls="draft" hidden></button>
+      </div>
+      <div class="cy-threads" role="group" aria-label="回放主题">
+        <button type="button" data-at="0">昼夜路线</button>
+        <button type="button" data-at="8">游客与工作人员</button>
+        <button type="button" data-at="18">撤离条件</button>
+        <button type="button" data-at="28">修复室捷径</button>
+      </div>
+      <div class="cy-window">
+        <div class="cy-notepad" id="draft">
+          <h3>GOALS <span>目标</span></h3>
+          <p data-ink="0">做一座可以自由探索的开放世界城区。</p>
+          <p data-ink="0">让玩家在不同时间重访熟悉的地点，随目标的变化选择不同路线。</p>
+          <p data-ink="22">让玩家完成任务后还有新路线可以探索。</p>
+
+          <h3>ELEMENTS <span>元素</span></h3>
+          <p data-ink="2">博物馆白天对游客开放，闭馆后由守卫看守。</p>
+          <p data-ink="5">污染会让人不惜一切代价保护某件东西。</p>
+          <p data-ink="5" class="cy-aside">博物馆里是珍宝，银行里是黄金，教堂里是圣经。</p>
+          <p data-ink="9">同一个地点可以设计多个入口和出口。</p>
+          <p data-ink="9" data-start="8" data-before="同一座博物馆，游客和运送藏品的工作人员可以走不同的路线。" class="cy-aside">游客从正门进馆，工作人员从卸货区运送藏品。</p>
+          <p data-ink="13">展柜能挡住守卫的视线。</p>
+          <p data-ink="13">守卫和摄像头会转向玩家扔出的物品。</p>
+          <p data-ink="18">博物馆里有六份污染物，玩家只能在夜里收集。</p>
+
+          <h3>GAMEPLAY BEATS <span>玩法片段</span></h3>
+          <p data-ink="11">玩家看到工作人员不让游客靠近某个展柜，判断里面的展品有问题。</p>
+          <p data-ink="14">玩家白天隔着展柜看藏品，夜里蹲在同一个展柜后面躲守卫。</p>
+          <p data-ink="14">玩家扔出一件物品，趁摄像头转向时穿过走廊。</p>
+          <p data-ink="32">玩家夜里沿小道走到尽头，发现出口就在白天路过的洗手间。</p>
+          <p data-ink="32" class="cy-aside">玩家下次从洗手间进去，能绕到守卫身后。</p>
+          <p data-ink="25">玩家先选好从哪里撤离，再决定把哪一份留到最后。</p>
+          <p data-ink="33">玩家从上次撤离的地方潜入。</p>
+
+          <h3>QUESTIONS <span>问题</span></h3>
+          <p data-ink="3">玩家可以自由探索城区，还缺一个明确的目标。</p>
+          <p data-ink="4" class="cy-aside">玩家是学生，要把散落在城里的污染物带回学校净化。</p>
+          <p data-ink="15">玩家夜里从其他入口潜入，会跳过正门的教学。</p>
+          <p data-ink="16" class="cy-aside">白天参观都要从正门进，所有玩家都能走一遍黄金路线。</p>
+          <p data-ink="19"><del>玩家必须收齐六份污染物才能完成任务。</del></p>
+          <p data-ink="21">六份都要拿，换个入口也得一次走完大半个馆。</p>
+          <p data-ink="23" class="cy-revision">玩家只需要收集四份即可完成任务。</p>
+          <p data-ink="24" class="cy-aside">拿到四份就走，第一次潜入可能不会遇到追逐。</p>
+          <p data-ink="24" class="cy-aside">集齐六份才触发全馆警戒，熟悉地图的玩家可以选择接受这项挑战。</p>
+          <p data-ink="20">前厅放六颗光球，每收集一份污染物就熄灭一颗。</p>
+          <p data-ink="34" class="cy-aside">夜里从别处潜入，玩家可能一次都看不到光球熄灭。</p>
+
+          <h3>SEQUENCE <span>关卡流程</span></h3>
+          <p data-ink="7">玩家站在高处，能看到博物馆和它后面的学校。</p>
+          <p data-ink="17" data-start="1" data-before="白天可以直接进去。">白天从正门进馆，沿参观路线看展。</p>
+          <p data-ink="26">前厅里有六颗光球。</p>
+          <p data-ink="10">一名游客刚靠近展柜，就被工作人员强行拉开。</p>
+          <p data-ink="29">白天参观时，工作人员把玩家拦在修复室门外。</p>
+          <p data-ink="10">离馆后，同学告诉玩家这些展品受到了污染。</p>
+          <p data-ink="12" data-start="1" data-before="夜里再来，需要潜入。">夜里潜入博物馆，回到白天看过的展柜前。</p>
+          <p data-ink="27">拿到第一份，前厅的一颗光球熄灭。</p>
+          <p data-ink="27">还差一份就能撤离，守卫却一直盯着展厅入口。</p>
+          <p data-ink="28">玩家从另一侧绕到守卫身后，拿到第四份。</p>
+          <p data-ink="28" class="cy-aside">已经可以撤离了，玩家还想去修复室看看。</p>
+          <p data-ink="30">在修复室拿到第五份，发现运送藏品的货梯。</p>
+          <p data-ink="30">坐货梯下去就是卸货区，从这里可以直接离馆。</p>
+          <p data-ink="6" data-start="1" data-before="离开。">带着污染物回学校净化。</p>
+          <p data-ink="31" class="cy-aside">下次从卸货区进，就能先去修复室。</p>
+        </div>
+      </div>
+      <div class="cy-transport">
+        <button type="button" data-toggle></button>
+        <span class="cy-count"></span>
+        <span class="cy-section"></span>
+        <button type="button" data-back>上一步</button>
+        <button type="button" data-next>下一步</button>
+      </div>
+      <span class="cy-spoken" aria-live="polite"></span>
+    </div></section><div class="cy-field"><aside class="cf-walk" aria-label="3D 关卡导览">
       <div class="cf-switch" role="group" aria-label="3D 空间与楼层"><button type="button" data-mode="city" aria-pressed="true">城区</button><button type="button" data-mode="whole" aria-pressed="false">全馆</button><button type="button" data-mode="layers" aria-pressed="false">分层</button><button type="button" data-mode="B1" aria-pressed="false">B1</button><button type="button" data-mode="1F" aria-pressed="false">1F</button><button type="button" data-mode="2F" aria-pressed="false">2F</button><button type="button" data-mode="3F" aria-pressed="false">3F</button></div>
       <div data-city-floors data-route="full">
-      <div class="cf-stage" tabindex="0" role="group" aria-label="点击地点查看设计，拖动或用方向键旋转，空格播放或暂停当前实录">
+      <div class="cf-stage" tabindex="0" role="group" aria-label="点击模型标记查看设计，拖动或用方向键旋转，空格播放或暂停当前实况">
         <canvas aria-hidden="true"></canvas>
         <svg aria-hidden="true">
           <g class="cf-path">
@@ -40,7 +118,7 @@
           <circle class="cf-marker" r="6"/>
         </svg>
         <div class="cf-labels"></div>
-        <span class="cf-gesture" aria-hidden="true">点击地点定位原文 · 拖动旋转</span>
+        <span class="cf-gesture" aria-hidden="true">点击模型标记查看该处的设计 · 拖动旋转</span>
         <span class="cf-status" role="status">载入 3D 模型…</span>
       </div>
       <div class="cf-tools" role="group" aria-label="模型视角">
@@ -52,23 +130,23 @@
       </div>
     </div>
       <div class="cf-focus cf-now">
-        <select aria-label="定位正文与实录"></select>
+        <select aria-label="选择地点查看设计和实况"></select>
         <button type="button" data-follow aria-pressed="true">跟随正文</button>
       </div>
-    </aside><div class="cy-copy"><section class="article-section level-chapter" id="district"><h2><span class="case-chapter-no">04</span>城区布局与地标引导</h2><p class="level-lead">我用高地上的视野交代地标的相对位置，再用逐级收窄的道路把玩家引向建筑入口。</p>
+    </aside><div class="cy-copy"><section class="article-section level-chapter" id="district"><h2><span class="case-chapter-no">03</span>城区布局与地标</h2><p class="level-lead">玩家从南侧高地出发，能先看清各个地标的位置。下山后，主路通向街区，支路和步道通向建筑入口。</p>
     <div class="cf-film" data-guide="full">
       <div class="cf-now"><strong></strong></div>
-      <figure class="case-recording" id="gameplay-demo"><div class="case-stage"><video controls playsinline preload="none" aria-label="城市暗面 · 实况演示" poster="/assets/prototypes/city-reader/hilltop-zh.webp" src="/assets/review/city-full.mp4"></video></div><figcaption><span>UE5 白盒走查</span><span class="cf-key"><span>已走</span><span>前方</span><span>估计位置</span></span><time>7:51</time></figcaption></figure>
-      <div class="cf-cues" role="group" aria-label="定位实录与模型"></div>
+      <figure class="case-recording" id="gameplay-demo"><div class="case-stage"><video controls playsinline preload="none" aria-label="城市暗面 · 实况演示" poster="/assets/prototypes/city-reader/hilltop-zh.webp" src="/assets/review/city-full.mp4"></video></div><figcaption><span>UE5 白盒实况</span><span class="cf-key"><span>已走路线</span><span>后续路线</span><span>大致位置</span></span><time>7:51</time></figcaption></figure>
+      <div class="cf-cues" role="group" aria-label="选择实况和模型中的位置"></div>
     </div>
     <div class="cy-pair cy-middle cy-district" data-guide="city">
-      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/city-reader/district-zh.webp"><img src="/assets/prototypes/city-reader/district-zh.webp" alt="2D 城区总图 · 500 × 500 m" loading="lazy" decoding="async" width="1105" height="1101"></a><figcaption>2D 城区总图 · 500 × 500 m</figcaption></figure>
+      <figure class="level-plate"><a class="zoom" href="/assets/review/level-krakow.webp"><img src="/assets/review/level-krakow.webp" alt="克拉科夫老城主广场 · Google Maps" loading="lazy" decoding="async" width="809" height="504"></a><figcaption>克拉科夫老城主广场 · Google Maps</figcaption></figure>
       <div class="cy-notes">
-        <h3>道路层级与入口引导</h3>
-        <p>参考克拉科夫老城主广场与周边街巷的尺度变化，我给城区的道路设了三种宽度。</p>
+        <h3>道路宽度</h3>
+        <p>我参考克拉科夫老城从广场到街巷的宽度变化，设计了三种宽度的道路。</p>
         <dl class="scale-list">
-          <div><dt>20 m</dt><dd>南北主干道划分东西街区。</dd></div>
-          <div><dt>12 m</dt><dd>支路连接街区，提供绕行路径。</dd></div>
+          <div><dt>20 m</dt><dd>南北向主路把城区分为东西两部分。</dd></div>
+          <div><dt>12 m</dt><dd>支路连接各个街区，方便玩家绕行。</dd></div>
           <div><dt>4 m</dt><dd>步道连接街巷与建筑出入口。</dd></div>
         </dl>
       </div>
@@ -77,19 +155,17 @@
       <figure class="level-plate"><a class="zoom" href="/assets/review/city-ref-krakow-hall.jpg"><img src="/assets/review/city-ref-krakow-hall.jpg" alt="克拉科夫主广场 · 纺织会馆两侧的通路" loading="lazy" decoding="async" width="1280" height="841"></a><figcaption>克拉科夫主广场 · 纺织会馆两侧的通路<small><a href="https://commons.wikimedia.org/wiki/File:Krakow_-_Cloth_Hall_from_Basilica_-_1.jpg" target="_blank" rel="noopener">Ingo Mehling</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figcaption></figure>
       <figure class="level-plate"><a class="zoom" href="/assets/review/city-ref-krakow-square.jpg"><img src="/assets/review/city-ref-krakow-square.jpg" alt="圣母圣殿 · 从广场进入街巷" loading="lazy" decoding="async" width="1280" height="960"></a><figcaption>圣母圣殿 · 从广场进入街巷<small><a href="https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_archiprezbiterialny_Wniebowzi%C4%99cia_Naj%C5%9Bwi%C4%99tszej_Marii_Panny.jpg" target="_blank" rel="noopener">XEvansGambitx</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figcaption></figure>
     </div>
-    <div class="cy-pair cy-reference cy-context">
-      <figure class="level-plate"><a class="zoom" href="/assets/review/level-krakow.webp"><img src="/assets/review/level-krakow.webp" alt="街道参考 · 克拉科夫老城主广场，Google Maps" loading="lazy" decoding="async" width="809" height="504"></a><figcaption>街道参考 · 克拉科夫老城主广场，Google Maps</figcaption></figure>
-      <div class="cy-observation" data-guide="school">
-        <p>我把学校放在城区中心，让玩家从博物馆、银行、教堂或工厂撤离后都能回到这里净化污染物。</p>
-        <figure class="cy-clip">
-      <button type="button" data-start="4" data-end="15" aria-label="播放实录 · 南侧高地 · 博物馆与学校的相对位置。">
-        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/01.webp" alt="博物馆外的广场" width="830" height="324">
-        <span>播放实录</span>
-      </button>
-      <figcaption><time>00:04–00:15</time> 南侧高地 · 博物馆与学校的相对位置。</figcaption>
-    </figure>
-      </div>
-    </div></section><section class="article-section level-chapter" id="museum"><h2><span class="case-chapter-no">05</span>公共展线与后勤动线</h2><p class="level-lead">我把修复室设在公共展线和后勤动线的交界处。</p>
+    <div class="cy-context">
+      <h3>起点与地标</h3>
+      <p class="cy-site" data-guide="0"><strong>南侧高地</strong> 我把起点设在南侧高地的广场上，让玩家下山前先看清各个地标的远近。</p>
+      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/city-reader/hilltop-zh.webp"><img src="/assets/prototypes/city-reader/hilltop-zh.webp" alt="从高地望向博物馆、学校、银行和教堂。" loading="lazy" decoding="async" width="1261" height="644"></a><figcaption>从高地望向博物馆、学校、银行和教堂。</figcaption></figure>
+      <p class="cy-site" data-guide="museum"><strong>博物馆</strong> 博物馆离起点最近。玩家白天先熟悉参观路线，夜里再选择从哪里潜入。</p>
+      <p class="cy-site" data-guide="school"><strong>学校</strong> 我把学校设在城区中心，玩家每次撤离后都要回到这里净化污染物。</p>
+      <p class="cy-site" data-guide="bank"><strong>银行</strong> 学校后方的主路直通银行。玩家白天只能进入公共区，夜里可以沿管道绕进戒备森严的区域。</p>
+      <p class="cy-site" data-guide="church"><strong>教堂</strong> 教堂尖顶标出了城区的东北角。玩家白天从下方观察建筑，夜里从屋顶潜入。</p>
+      <p class="cy-site" data-guide="factory"><strong>工厂</strong> 我在东南侧的工厂设计了一段追逐。玩家白天工作时熟悉长通道，夜里拿到工程文件后沿通道撤离。</p>
+      <figure class="level-plate"><a class="zoom" href="/assets/prototypes/city-reader/district-zh.webp"><img src="/assets/prototypes/city-reader/district-zh.webp" alt="城区平面图 · 500 × 500 m" loading="lazy" decoding="async" width="1105" height="1101"></a><figcaption>城区平面图 · 500 × 500 m</figcaption></figure>
+    </div></section><section class="article-section level-chapter" id="museum"><h2><span class="case-chapter-no">04</span>参观路线与后勤路线</h2><p class="level-lead">我把修复室放在参观路线和后勤路线的交会处。</p>
     <div class="cy-photos">
       <figure class="level-plate"><a class="zoom" href="/assets/review/city-ref-slam-entrance.jpg"><img src="/assets/review/city-ref-slam-entrance.jpg" alt="圣路易斯艺术博物馆 · 主入口与门廊" loading="lazy" decoding="async" width="2500" height="1667"></a><figcaption>圣路易斯艺术博物馆 · 主入口与门廊<small><a href="https://commons.wikimedia.org/wiki/File:Stlouisartmuseum.JPG" target="_blank" rel="noopener">Archbob</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></small></figcaption></figure>
       <figure class="level-plate"><a class="zoom" href="/assets/review/city-ref-slam-hall-1904.jpg"><img src="/assets/review/city-ref-slam-hall-1904.jpg" alt="主馆雕塑大厅 · 1904 年世博会" loading="lazy" decoding="async" width="1280" height="1014"></a><figcaption>主馆雕塑大厅 · 1904 年世博会<small><a href="https://commons.wikimedia.org/wiki/File:Sculpture_Hall_in_the_Palace_of_Fine_Arts_at_the_1904_World%27s_Fair.jpg" target="_blank" rel="noopener">密苏里历史博物馆藏</a> · 美国公有领域</small></figcaption></figure>
@@ -98,18 +174,18 @@
       <figure class="level-plate"><a class="zoom" href="/assets/review/level-museum-reference.webp"><img src="/assets/review/level-museum-reference.webp" alt="平面参考 · 圣路易斯艺术博物馆" loading="lazy" decoding="async" width="1009" height="525"></a><figcaption>平面参考 · 圣路易斯艺术博物馆</figcaption></figure>
       <div class="cy-notes">
         <div id="museum-public">
-          <h3>公共展线 · 目标识别</h3>
-          <p>白天沿二层回廊参观的玩家能看见修复室入口，但无法进入工作区。</p>
+          <h3>参观路线</h3>
+          <p>玩家白天沿二层回廊参观时可以看见修复室的门，但不能进入工作区。</p>
         </div>
         <div id="museum-service">
-          <h3>后勤动线 · 跨层捷径</h3>
-          <p>夜间探索或重访时，玩家才有机会发现从一层卸货区直达二层修复室的 E2 货梯。</p>
+          <h3>后勤路线</h3>
+          <p>E2 货梯连接一层卸货区和二层修复室。玩家在夜里探索或重访时才能发现这条捷径。</p>
         </div>
       </div>
     </div>
     <div class="level-subhead">
-      <h3>二层岔路 · 视线引导与路线分流</h3>
-      <p>我在六号展区的墙上留了一个开口，让玩家在抵达岔路前就能看见下一个目标。</p>
+      <h3>岔路视线设计</h3>
+      <p>我在六号展区的墙上留了一个开口，让玩家在走到岔路前就能看见下一个目标。</p>
     </div>
     <div class="cy-junction" data-current="22" data-guide="junction">
       <div class="cy-pair">
@@ -125,81 +201,93 @@
               <path class="cy-line cy-branch" d="M569 30L609 51H695L760 116 797 275 M760 116L802 76 870 32"/>
               <text x="29" y="232">2F</text><text x="729" y="56">E2</text>
               <circle r="13" cx="870" cy="32"/>
-            </svg><button type="button" data-view="20" aria-pressed="false" aria-controls="junction-photo" aria-label="20 · 六号展区" style="left:64.38%;top:55.16%">20<span>六号展区</span></button><button type="button" data-view="22" aria-pressed="true" aria-controls="junction-photo" aria-label="22 · 二层岔路" style="left:62.40%;top:9.55%">22<span>二层岔路</span></button><button type="button" data-view="26" aria-pressed="false" aria-controls="junction-photo" aria-label="26 · 七号展区" style="left:26.46%;top:31.85%">26<span>七号展区</span></button><button type="button" data-view="24" aria-pressed="false" aria-controls="junction-photo" aria-label="24 · 修复室" style="left:86.15%;top:40.76%">24<span>修复室</span></button>
+            </svg><button type="button" data-view="20" aria-pressed="false" aria-controls="junction-photo" aria-label="20 · 六号展区" style="left:64.38%;top:55.16%">20<span>六号展区</span></button><button type="button" data-view="22" aria-pressed="true" aria-controls="junction-photo" aria-label="22 · 回廊岔路" style="left:62.40%;top:9.55%">22<span>回廊岔路</span></button><button type="button" data-view="26" aria-pressed="false" aria-controls="junction-photo" aria-label="26 · 七号展区" style="left:26.46%;top:31.85%">26<span>七号展区</span></button><button type="button" data-view="24" aria-pressed="false" aria-controls="junction-photo" aria-label="24 · 修复室" style="left:86.15%;top:40.76%">24<span>修复室</span></button>
           </div>
-          <figcaption class="cy-key"><span>公共展线</span><span>后勤动线 · 夜间探索</span></figcaption>
+          <figcaption class="cy-key"><span>参观路线</span><span>后勤路线</span></figcaption>
         </figure>
-        <div id="junction-photo" aria-live="polite"><figure class="level-plate" data-shot="20" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/20.webp"><img src="/assets/prototypes/museum-structure/captures/20.webp" alt="六号展区" loading="lazy" width="553" height="429"></a><figcaption>UE5 视角 20 · 六号展区 · 墙面开口预示下一处目标。</figcaption></figure><figure class="level-plate" data-shot="22"><a class="zoom" href="/assets/prototypes/museum-structure/captures/22.webp"><img src="/assets/prototypes/museum-structure/captures/22.webp" alt="二层岔路" loading="lazy" width="1577" height="985"></a><figcaption>UE5 视角 22 · 二层岔路 · 展线通往七号展区，夜间可转入修复室。</figcaption></figure><figure class="level-plate" data-shot="26" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/26.webp"><img src="/assets/prototypes/museum-structure/captures/26.webp" alt="七号展区" loading="lazy" width="2614" height="1633"></a><figcaption>UE5 视角 26 · 七号展区 · 公共展线连接大展区与环形楼梯。</figcaption></figure><figure class="level-plate" data-shot="24" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/24.webp"><img src="/assets/prototypes/museum-structure/captures/24.webp" alt="修复室" loading="lazy" width="707" height="502"></a><figcaption>UE5 视角 24 · 修复室 · 夜间探索或重访时可发现 E2 货梯。</figcaption></figure></div>
+        <div id="junction-photo" aria-live="polite"><figure class="level-plate" data-shot="20" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/20.webp"><img src="/assets/prototypes/museum-structure/captures/20.webp" alt="六号展区" loading="lazy" width="553" height="429"></a><figcaption>UE5 视角 20 · 六号展区 · 透过墙上的开口可以看见下一个目标。</figcaption></figure><figure class="level-plate" data-shot="22"><a class="zoom" href="/assets/prototypes/museum-structure/captures/22.webp"><img src="/assets/prototypes/museum-structure/captures/22.webp" alt="回廊岔路" loading="lazy" width="1577" height="985"></a><figcaption>UE5 视角 22 · 回廊岔路 · 沿参观路线可以到七号展区，夜里也可以转入修复室。</figcaption></figure><figure class="level-plate" data-shot="26" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/26.webp"><img src="/assets/prototypes/museum-structure/captures/26.webp" alt="七号展区" loading="lazy" width="2614" height="1633"></a><figcaption>UE5 视角 26 · 七号展区 · 玩家在这里容易避开守卫，再往前走就会进入八号展区守卫的视野。</figcaption></figure><figure class="level-plate" data-shot="24" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/24.webp"><img src="/assets/prototypes/museum-structure/captures/24.webp" alt="修复室" loading="lazy" width="707" height="502"></a><figcaption>UE5 视角 24 · 修复室 · 玩家可以转入办公室、上楼去库房，或乘 E2 下到卸货区。</figcaption></figure></div>
       </div>
-      <div class="cy-picks" role="group" aria-label="切换二层视角"><button type="button" data-view="20" aria-pressed="false" aria-controls="junction-photo"><span>20</span> 六号展区</button><button type="button" data-view="22" aria-pressed="true" aria-controls="junction-photo"><span>22</span> 二层岔路</button><button type="button" data-view="26" aria-pressed="false" aria-controls="junction-photo"><span>26</span> 七号展区</button><button type="button" data-view="24" aria-pressed="false" aria-controls="junction-photo"><span>24</span> 修复室</button></div>
+      <div class="cy-picks" role="group" aria-label="切换二层视角"><button type="button" data-view="20" aria-pressed="false" aria-controls="junction-photo"><span>20</span> 六号展区</button><button type="button" data-view="22" aria-pressed="true" aria-controls="junction-photo"><span>22</span> 回廊岔路</button><button type="button" data-view="26" aria-pressed="false" aria-controls="junction-photo"><span>26</span> 七号展区</button><button type="button" data-view="24" aria-pressed="false" aria-controls="junction-photo"><span>24</span> 修复室</button></div>
     </div>
     <div class="cy-evidence"><div class="cy-board" data-guide="route" data-choice="gallery">
-      <div class="cy-picks" role="group" aria-label="二层分流"><button type="button" data-path="gallery" aria-pressed="true" aria-controls="cy-junction-gallery">公共展线</button><button type="button" data-path="studio" aria-pressed="false" aria-controls="cy-junction-studio">后勤动线</button></div>
+      <div class="cy-picks" role="group" aria-label="二层分流"><button type="button" data-path="gallery" aria-pressed="true" aria-controls="cy-junction-gallery">参观路线</button><button type="button" data-path="studio" aria-pressed="false" aria-controls="cy-junction-studio">后勤路线</button></div>
       <div class="cy-scenes" aria-live="polite"><div id="cy-junction-gallery" data-scene="gallery" data-from="135" data-to="155"><h4>2F 六号展区 → 岔路 → 七号展区</h4><figure class="cy-clip">
-      <button type="button" data-start="135" data-end="155" aria-label="播放实录 · 沿回廊前往七号展区。">
-        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/26.webp" alt="公共展线" width="2614" height="1633">
-        <span>播放实录</span>
+      <button type="button" data-start="135" data-end="155" aria-label="播放实况 · 沿回廊前往七号展区。">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/26.webp" alt="参观路线" width="2614" height="1633">
+        <span>播放实况</span>
       </button>
       <figcaption><time>02:15–02:35</time> 沿回廊前往七号展区。</figcaption>
-    </figure></div><div id="cy-junction-studio" data-scene="studio" data-from="237.55" data-to="260" hidden><h4>2F 八号展区 → 岔路 → 修复室</h4><figure class="rv-evidence-film" id="city-footage"><video controls playsinline preload="none" poster="/assets/review/city-blockout-poster.webp" aria-label="后勤动线 · 从八号展区经走廊进入修复室。" src="/assets/review/city-blockout.mp4"></video><figcaption>后勤动线 · 从八号展区经走廊进入修复室。</figcaption></figure></div></div>
-    </div></div></section><section class="article-section level-chapter" id="process"><h2><span class="case-chapter-no">06</span>入口选择与挑战顺序</h2><p class="level-lead">我把白天必经的参观路线设计成首次潜入的黄金路线。</p>
+    </figure></div><div id="cy-junction-studio" data-scene="studio" data-from="237.55" data-to="260" hidden><h4>2F 八号展区 → 岔路 → 修复室</h4><figure class="rv-evidence-film" id="city-footage"><video controls playsinline preload="none" poster="/assets/review/city-blockout-poster.webp" aria-label="后勤路线 · 从八号展区经走廊进入修复室。" src="/assets/review/city-blockout.mp4"></video><figcaption>后勤路线 · 从八号展区经走廊进入修复室。</figcaption></figure></div></div>
+    </div></div></section><section class="article-section level-chapter" id="process"><h2><span class="case-chapter-no">05</span>潜入路线</h2><p class="level-lead">我把白天必经的参观路线设为首次潜入的黄金路线。玩家夜里从哪个入口进馆，决定了最先遇到的挑战。</p>
+    <h3 class="cy-spoken">三个入口</h3>
     <div class="cy-comparison">
       <table>
-        <thead><tr><th scope="col">入口</th><th scope="col">优先目标</th><th scope="col">路线取舍</th></tr></thead>
+        <thead><tr><th scope="col">入口</th><th scope="col">首个目标</th><th scope="col">路线特点</th></tr></thead>
         <tbody>
-          <tr><th scope="row">正门</th><td>1F 三号展区</td><td>沿熟悉的展线练习下蹲和掩体间移动，逐步接触更严密的防守。</td></tr>
-          <tr><th scope="row">卸货区</th><td>2F 修复室</td><td>E2 缩短了绕行距离，代价是更早进入守卫和摄像头密集的工作区。</td></tr>
-          <tr><th scope="row">地下通道</th><td>3F 保险室</td><td>E1 直达保险室旁，开局就要面对最严密的防守。</td></tr>
+          <tr><th scope="row">正门</th><td>1F 三号展区</td><td>玩家先在熟悉的展厅里练习下蹲和在掩体间移动，再进入守卫更多的区域。</td></tr>
+          <tr data-guide="392.5"><th scope="row">卸货区</th><td>2F 修复室</td><td>乘 E2 可以跳过前几个展区，但玩家会更早遇到工作区密集的守卫和摄像头。</td></tr>
+          <tr data-guide="325"><th scope="row">地下通道</th><td>3F 保险室</td><td>E1 把玩家送到三层保险室外。选这条路，最难的一段潜行就在开头。</td></tr>
         </tbody>
       </table>
     </div>
     <div id="routes"><div class="cy-board" data-guide="route" data-choice="service">
       <div class="cy-picks" role="group" aria-label="选择入馆路线"><button type="button" data-path="front" aria-pressed="false" aria-controls="cy-entry-front">正门</button><button type="button" data-path="service" aria-pressed="true" aria-controls="cy-entry-service">卸货区</button><button type="button" data-path="vault" aria-pressed="false" aria-controls="cy-entry-vault">地下通道</button></div>
       <div class="cy-scenes" aria-live="polite"><div id="cy-entry-front" data-scene="front" data-from="56" data-to="103" hidden><h4>1F 正门 → 三号展区</h4><figure class="cy-clip">
-      <button type="button" data-start="56" data-end="103" aria-label="播放实录 · 正门路线 · 前厅至三号展区的掩体布局。">
+      <button type="button" data-start="56" data-end="103" aria-label="播放实况 · 前厅到三号展区的掩体分布。">
         <img loading="lazy" src="/assets/prototypes/museum-structure/captures/08.webp" alt="正门" width="590" height="522">
-        <span>播放实录</span>
+        <span>播放实况</span>
       </button>
-      <figcaption><time>00:56–01:43</time> 正门路线 · 前厅至三号展区的掩体布局。</figcaption>
+      <figcaption><time>00:56–01:43</time> 前厅到三号展区的掩体分布。</figcaption>
     </figure></div><div id="cy-entry-service" data-scene="service" data-from="385" data-to="395"><h4><span class="cy-forward">1F 卸货区 → E2 → 2F 修复室</span><span class="cy-backward">2F 修复室 → E2 → 1F 卸货区</span></h4><figure class="cy-clip">
-      <button type="button" data-start="385" data-end="395" aria-label="播放实录 · 反向走查 · 从修复室下到卸货区。">
+      <button type="button" data-start="385" data-end="395" aria-label="播放实况 · 乘 E2 从修复室下到卸货区。">
         <img loading="lazy" src="/assets/prototypes/museum-structure/captures/15.webp" alt="卸货区" width="577" height="450">
-        <span>播放实录</span>
+        <span>播放实况</span>
       </button>
-      <figcaption><time>06:25–06:35</time> 反向走查 · 从修复室下到卸货区。</figcaption>
+      <figcaption><time>06:25–06:35</time> 乘 E2 从修复室下到卸货区。</figcaption>
     </figure></div><div id="cy-entry-vault" data-scene="vault" data-from="344" data-to="371" hidden><h4>B1 地下通道 → E1 → 3F 保险室外</h4><figure class="cy-clip">
-      <button type="button" data-start="344" data-end="371" aria-label="播放实录 · 上行走查 · 经地下通道乘 E1 抵达三层。">
+      <button type="button" data-start="344" data-end="371" aria-label="播放实况 · 从地下通道乘 E1 到三层保险室外。">
         <img loading="lazy" src="/assets/prototypes/museum-structure/captures/37.webp" alt="地下通道" width="281" height="158">
-        <span>播放实录</span>
+        <span>播放实况</span>
       </button>
-      <figcaption><time>05:44–06:11</time> 上行走查 · 经地下通道乘 E1 抵达三层。</figcaption>
+      <figcaption><time>05:44–06:11</time> 从地下通道乘 E1 到三层保险室外。</figcaption>
     </figure></div></div>
     </div></div>
     <div class="level-subhead">
-      <h3>展线上的守卫布局</h3>
-      <p>我用白盒里的人偶标出三处守卫的预定位置，比较玩家沿展线接近藏品时的视野。</p>
-    </div>
-    <div class="level-triptych cy-encounters">
-      <div data-guide="113"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/11.webp"><img src="/assets/prototypes/museum-structure/captures/11.webp" alt="架空层 · 只有一名守卫，供玩家练习从背后接近。" loading="lazy" decoding="async" width="575" height="446"></a><figcaption>架空层 · 只有一名守卫，供玩家练习从背后接近。</figcaption></figure></div>
-      <div data-guide="119"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/18.webp"><img src="/assets/prototypes/museum-structure/captures/18.webp" alt="五号展区 · 接近一名守卫时，还要留意其他人的视线。" loading="lazy" decoding="async" width="775" height="604"></a><figcaption>五号展区 · 接近一名守卫时，还要留意其他人的视线。</figcaption></figure></div>
-      <div data-guide="232"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/27.webp"><img src="/assets/prototypes/museum-structure/captures/27.webp" alt="八号展区 · 守卫正对七号展区的来路。" loading="lazy" decoding="async" width="2214" height="1383"></a><figcaption>八号展区 · 守卫正对七号展区的来路。</figcaption></figure></div>
+      <h3>污染物收集</h3>
+      <p class="cy-site" data-guide="62"><strong>前厅</strong> 我在前厅放了六颗光球，每收集一份污染物就熄灭一颗。亮着的光球表示馆里还剩多少份污染物。</p>
+      <p class="cy-site" data-guide="100"><strong>三号展区</strong> 我把正门路线上的第一份污染物放在守卫较少的三号展区，降低玩家第一次收集时的风险。</p>
     </div>
     <div class="level-subhead">
-      <h3>局部捷径与接近方向</h3>
-      <p>白天玩家只会注意到一层的洗手间，后来才发现这里能通往二层，绕到八号展区的展位背后。</p>
+      <h3>守卫位置与视野</h3>
+      <p>我用白盒中的人偶标出守卫的位置，比较玩家能从哪些方向接近藏品。</p>
+    </div>
+    <div class="level-triptych cy-encounters">
+      <div data-guide="113"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/11.webp"><img src="/assets/prototypes/museum-structure/captures/11.webp" alt="架空层 · 这里只有一名守卫，玩家可以练习从背后接近。" loading="lazy" decoding="async" width="575" height="446"></a><figcaption>架空层 · 这里只有一名守卫，玩家可以练习从背后接近。</figcaption></figure></div>
+      <div data-guide="119"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/18.webp"><img src="/assets/prototypes/museum-structure/captures/18.webp" alt="五号展区 · 我把藏品放在几名守卫之间，玩家绕到一名守卫身后时，仍可能被其他守卫看见。" loading="lazy" decoding="async" width="775" height="604"></a><figcaption>五号展区 · 我把藏品放在几名守卫之间，玩家绕到一名守卫身后时，仍可能被其他守卫看见。</figcaption></figure></div>
+      <div data-guide="232"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/27.webp"><img src="/assets/prototypes/museum-structure/captures/27.webp" alt="八号展区 · 守卫正对从七号展区过来的玩家。" loading="lazy" decoding="async" width="2214" height="1383"></a><figcaption>八号展区 · 守卫正对从七号展区过来的玩家。</figcaption></figure></div>
+    </div>
+    <div class="level-subhead">
+      <h3>八号展区的跨层捷径</h3>
+      <p class="cy-site" data-guide="93"><strong>一层洗手间</strong> 玩家白天参观时会经过洗手间，此时只知道它的位置。</p>
+      <p class="cy-site" data-guide="163"><strong>跨层通道</strong> 玩家探索二层时才会发现通往一层洗手间的小道。重访时从洗手间进去，就能绕到八号展区的展位背后。</p>
     </div>
     <div class="cy-board" data-guide="route" data-choice="shortcut">
       
       <div class="cy-scenes" aria-live="polite"><div id="cy-shortcut-shortcut" data-scene="shortcut" data-from="163" data-to="181"><h4>2F 八号展区 → 1F 洗手间</h4><figure class="cy-clip">
-      <button type="button" data-start="163" data-end="181" aria-label="播放实录 · 反向走查 · 从二层洞口落回一层。">
+      <button type="button" data-start="163" data-end="181" aria-label="播放实况 · 从二层洞口落到一层洗手间。">
         <img loading="lazy" src="/assets/prototypes/museum-structure/captures/30.webp" alt="2F 八号展区 → 1F 洗手间" width="771" height="602">
-        <span>播放实录</span>
+        <span>播放实况</span>
       </button>
-      <figcaption><time>02:43–03:01</time> 反向走查 · 从二层洞口落回一层。</figcaption>
+      <figcaption><time>02:43–03:01</time> 从二层洞口落到一层洗手间。</figcaption>
     </figure></div></div>
     </div>
+    <div class="level-subhead"><h3>大展区与库房</h3></div>
+    <div class="level-triptych cy-encounters">
+      <div data-guide="202"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/14.webp"><img src="/assets/prototypes/museum-structure/captures/14.webp" alt="大展区 · 守卫从多个方向都能看到中央展台。拿到污染物后，玩家可以从东侧离馆，也可以向北进入卸货区。" loading="lazy" decoding="async" width="645" height="505"></a><figcaption>大展区 · 守卫从多个方向都能看到中央展台。拿到污染物后，玩家可以从东侧离馆，也可以向北进入卸货区。</figcaption></figure></div>
+      <div data-guide="280"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/32.webp"><img src="/assets/prototypes/museum-structure/captures/32.webp" alt="库房 · 我在中央的长掩体两侧各放了一名守卫。玩家绕过第一名守卫后，还要避开保险室门前的守卫。" loading="lazy" decoding="async" width="553" height="423"></a><figcaption>库房 · 我在中央的长掩体两侧各放了一名守卫。玩家绕过第一名守卫后，还要避开保险室门前的守卫。</figcaption></figure></div>
+    </div>
     <div id="museum-model" class="cy-model-links">
-      <b>实机视角索引 · 40 个机位</b>
+      <b>UE5 实机画面 · 40 个视角</b>
       <div><button type="button" data-city-shot="2" aria-haspopup="dialog">前厅</button><button type="button" data-city-shot="15" aria-haspopup="dialog">卸货区</button><button type="button" data-city-shot="24" aria-haspopup="dialog">修复室</button><button type="button" data-city-shot="35" aria-haspopup="dialog">E1 井口</button>
         <button type="button" data-city-shot="gold" aria-haspopup="dialog">二层路线演示</button>
       </div>
@@ -208,31 +296,37 @@
       <div><strong id="cy-view-title">博物馆 · 3D 导览</strong>
       <button type="button" class="museum-close" autofocus>关闭 ×</button></div>
       <div class="museum-stage"></div>
-    </dialog></section><section class="article-section level-chapter" id="escape"><h2><span class="case-chapter-no">07</span>撤离决策与路线复用</h2><p class="level-lead">我把集齐六份留给熟悉地图的玩家作为自选挑战，让他们根据撤离点倒推最后拿哪一份。</p>
+    </dialog></section><section class="article-section level-chapter" id="escape"><h2><span class="case-chapter-no">06</span>撤离与重访</h2><p class="level-lead">收齐六份污染物是给熟悉地图的玩家准备的可选挑战。玩家可以先选好撤离点，再决定最后拿哪一份。</p>
     <div class="cy-pair cy-thresholds">
       <div><b>4 / 6</b><strong>可撤离</strong>
-        <p>收满四份就可以撤离并回校净化，多拿第五份仍不会触发全馆警戒。</p></div>
+        <p>收满四份即可撤离，回学校净化。拿第五份也不会触发全馆警戒。</p></div>
       <div><b>6 / 6</b><strong>全馆警戒</strong>
-        <p>收纳第六份才会触发全馆警戒，主出口增加守卫，增援从前厅与后勤区两侧包抄。</p></div>
+        <p>只有收齐六份，才会触发全馆警戒和追逐。主出口增加守卫，增援从前厅和后勤区两侧包抄。</p></div>
     </div>
     <div class="level-subhead">
-      <h3>E1 · 撤离通道的反向利用</h3>
-      <p>我把 E1 设在三层保险室旁，玩家撤离时可以沿井道下到 B1 绕开主出口，重访时可以从同一条坡道进入并乘平台直达三层。</p>
+      <h3>E1 · 地下通道与保险室外平台</h3>
+      <p class="cy-site" data-guide="310"><strong>保险室</strong> 我把守卫最多的藏品放在井道旁。玩家把它留到最后，就能在警戒触发后直接下井，绕开库房。</p>
+      <p class="cy-site" data-guide="316"><strong>E1 井道</strong> 撤离时，玩家可以沿井道下到 B1，绕开主出口。重访时可以从地下坡道进入，乘 E1 到三层保险室外。</p>
     </div>
     <div class="cy-exit" id="escape-route"><div class="cy-board" data-guide="route" data-choice="escape">
       <div class="cy-picks" role="group" aria-label="E1 通行方向"><button type="button" data-path="escape" aria-pressed="true" aria-controls="cy-exit-escape">撤离 · 下行</button><button type="button" data-path="vault" aria-pressed="false" aria-controls="cy-exit-vault">重访 · 上行</button></div>
       <div class="cy-scenes" aria-live="polite"><div id="cy-exit-escape" data-scene="escape" data-from="310" data-to="339"><h4>3F 保险室 → E1 → B1 地下通道</h4><figure class="cy-clip">
-      <button type="button" data-start="310" data-end="339" aria-label="播放实录 · 下行走查 · 经 E1 井道和地下坡道出馆。">
+      <button type="button" data-start="310" data-end="339" aria-label="播放实况 · 沿 E1 井道下到 B1，经地下坡道离馆。">
         <img loading="lazy" src="/assets/prototypes/museum-structure/captures/35.webp" alt="撤离 · 下行" width="484" height="272">
-        <span>播放实录</span>
+        <span>播放实况</span>
       </button>
-      <figcaption><time>05:10–05:39</time> 下行走查 · 经 E1 井道和地下坡道出馆。</figcaption>
+      <figcaption><time>05:10–05:39</time> 沿 E1 井道下到 B1，经地下坡道离馆。</figcaption>
     </figure></div><div id="cy-exit-vault" data-scene="vault" data-from="344" data-to="371" hidden><h4>B1 地下通道 → E1 → 3F 保险室外</h4><figure class="cy-clip">
-      <button type="button" data-start="344" data-end="371" aria-label="播放实录 · 上行走查 · 经地下通道乘 E1 抵达三层。">
+      <button type="button" data-start="344" data-end="371" aria-label="播放实况 · 从地下通道乘 E1 到三层保险室外。">
         <img loading="lazy" src="/assets/prototypes/museum-structure/captures/37.webp" alt="重访 · 上行" width="281" height="158">
-        <span>播放实录</span>
+        <span>播放实况</span>
       </button>
-      <figcaption><time>05:44–06:11</time> 上行走查 · 经地下通道乘 E1 抵达三层。</figcaption>
+      <figcaption><time>05:44–06:11</time> 从地下通道乘 E1 到三层保险室外。</figcaption>
     </figure></div></div>
     </div></div>
-    <p class="cy-credits">UE5 / Blockout Tools / Game Animation Sample · 昼夜、收纳、守卫感知、追逐与净化为玩法设计，AI 辅助早期构思、尺度参考与资料整理。</p></section></div></div></article></div></main><footer class="rv-foot"><div class="shell"><a href="/zh/">杨郅恒</a><span>游戏设计作品集</span><a href="#main">回到顶部 ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="图片预览"><button type="button" data-close aria-label="关闭">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="放大图片"><img alt=""></button></div></dialog></body></html>
+    <div class="level-subhead"><h3>地下停车区出口</h3></div>
+    <div class="level-triptych cy-encounters">
+      <div data-guide="421"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/38.webp"><img src="/assets/prototypes/museum-structure/captures/38.webp" alt="停车区 · 我用横向车道连接各个停车区。玩家从东北楼梯下到 B1 后，可以穿过车库前往南侧出口。" loading="lazy" decoding="async" width="323" height="182"></a><figcaption>停车区 · 我用横向车道连接各个停车区。玩家从东北楼梯下到 B1 后，可以穿过车库前往南侧出口。</figcaption></figure></div>
+      <div data-guide="432"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/40.webp"><img src="/assets/prototypes/museum-structure/captures/40.webp" alt="E3 接驳区 · 乘 E3 能到一层室外平台。沿车道继续向西，可以从西南楼梯回到馆前广场。" loading="lazy" decoding="async" width="323" height="182"></a><figcaption>E3 接驳区 · 乘 E3 能到一层室外平台。沿车道继续向西，可以从西南楼梯回到馆前广场。</figcaption></figure></div>
+    </div>
+    <p class="cy-credits">我使用了 UE5、Blockout Tools 和 Game Animation Sample。昼夜切换、污染物收集、守卫感知、追逐和净化仍处于设计阶段。我用 AI 辅助早期构思、查找尺寸参考和整理资料。</p></section></div></div></article></div></main><footer class="rv-foot"><div class="shell"><a href="/zh/">杨郅恒</a><span>游戏设计作品集</span><a href="#main">回到顶部 ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="图片预览"><button type="button" data-close aria-label="关闭">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="放大图片"><img alt=""></button></div></dialog></body></html>

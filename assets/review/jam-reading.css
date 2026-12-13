@@ -12,6 +12,14 @@
   flex:none;white-space:nowrap;font-size:.73em;letter-spacing:0;margin-right:.82em;
 }
 .jam-subtitle {display:inline-block}
+.rv .jam-frames {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:1rem 0}
+.rv .jam-frames figure {margin:0}
+.rv .jam-frames a,.rv .jam-frames img {display:block;width:100%}
+.rv .jam-frames img {aspect-ratio:1.74;height:auto;object-fit:contain;background:black}
+.rv .jam-frames figcaption {margin:.55rem 0 0;color:var(--muted);font-size:.94rem;line-height:1.55}
+@media (max-width:700px) {
+  .rv .jam-frames {grid-template-columns:minmax(0,1fr)}
+}
 .rv .jam-route-notes {margin-block:1.25rem 2rem;}
 .rv .jam-route-notes details {
   margin:0;
