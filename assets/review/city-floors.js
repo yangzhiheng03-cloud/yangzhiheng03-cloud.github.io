@@ -62,8 +62,60 @@
   routes.service = [[0,'1F',721,-23],[0,'1F',721,74],...routes['service-return'].slice(1).reverse()];
   const cue = s => track.find(row => row[0] === s);
   const stamp = s => [Math.floor(s/60),Math.floor(s%60)].map(n=>String(n).padStart(2,'0')).join(':');
+
+  const sites = {
+    city:[0,'museum','school','bank','church','factory'], whole:[62,144,310],
+    '1F':[62,93,100,113,202,392.5], '2F':[144,255,135,152,163,232,119],
+    '3F':[310,316,280], B1:[325,421,432],
+    front:[62,100,93],gallery:[135,144,152],studio:[232,144,255],
+    service:[392.5,255],'service-return':[255,392.5],shortcut:[163,93],
+    escape:[316,310,325],vault:[325,316,310],layers:[62,144,310,325]
+  };
+  const cityPins = {
+    museum:[-93,13,0,t('博物馆','Museum')],school:[-69,19,-102,t('学校','School')],
+    bank:[-165,24,-197,t('银行','Bank')],church:[173,43,-185,t('教堂','Church')],
+    factory:[144,17,121,t('工厂','Factory')]
+  };
+  const titleOf = id=>cityPins[id]?.[3] || cue(+id)[4];
+  // Passage, then either an existing route and its timecode, or a local excerpt and its offset.
+  const destinations = {
+    0: ['.cy-observation',0],
+    museum: ['#museum .level-lead',43],
+    school: ['.cy-observation','.cy-context .cy-clip',4],
+    bank: ['.cy-observation',0,5.5],
+    church: ['.cy-observation',40],
+    factory: ['.cy-observation',0,5.5],
+    202: ['#museum-public',198],
+    280: ['#museum-service',277],
+    421: ['#escape .level-lead',417],
+    432: ['#escape .level-lead',432],
+    62: ['.cy-comparison tbody tr:first-child','#cy-entry-front',60],
+    100: ['.cy-comparison tbody tr:first-child','#cy-entry-front',95],
+    392.5: ['.cy-comparison tbody tr:nth-child(2)','#cy-entry-service',385],
+    93: ['#process .cy-encounters + .level-subhead','#cy-shortcut-shortcut',175],
+    163: ['#process .cy-encounters + .level-subhead','#cy-shortcut-shortcut',163],
+    113: ['[data-guide="113"]',108],
+    119: ['[data-guide="119"]',119],
+    232: ['[data-guide="232"]',226],
+    310: ['#escape .level-subhead','#cy-exit-escape',310],
+    316: ['#escape .level-subhead','#cy-exit-escape',314],
+    325: ['#escape .level-subhead','#cy-exit-vault',344],
+  };
+  const forkViews = {20:135,22:144,24:255,26:152};
+  for (const [shot,id] of Object.entries(forkViews)) {
+    destinations[id]=['#junction-photo [data-shot="'+shot+'"] figcaption',
+      id===255 ? '#cy-junction-studio' : '#cy-junction-gallery',id===255 ? 248 : id];
+  }
+  const filmBox = document.querySelector('.cf-film');
+  const copy = document.querySelector('.cy-copy');
   const walk = document.querySelector('.cf-walk');
-  const video = walk.querySelector('video');
+  const field = walk.parentElement;
+  function sizeGuide() {
+    if (!walk.classList.contains('cf-expanded'))
+      field.style.setProperty('--guide-height',walk.offsetHeight+'px');
+  }
+  new ResizeObserver(sizeGuide).observe(walk);
+  const video = filmBox.querySelector('video');
   const follow = walk.querySelector('[data-follow]');
   const pressed = (button,on) => button.setAttribute('aria-pressed',String(on));
   const follows = () => follow.getAttribute('aria-pressed') === 'true';
@@ -73,7 +125,7 @@
     video.currentTime = s;
     play(video);
   }
-  const chapters = walk.querySelector('.cf-cues');
+  const chapters = filmBox.querySelector('.cf-cues');
   const names = {
     approach:t('高地进城','Approach'), front:t('正门潜入','Main entry'), gallery:t('公共展线','Galleries'),
     shortcut:t('跨层捷径','Shortcut'), studio:t('修复室','Studio'), escape:t('E1 下行','E1 down'),
@@ -98,7 +150,7 @@
     lastStop = stop;
     lastLeg = leg;
     const [,floor,,,title] = stop;
-    walk.querySelector('.cf-now strong').textContent = (floor==='city' ? t('城区','District') : floor) + ' · ' + title;
+    filmBox.querySelector('.cf-now strong').textContent = (floor==='city' ? t('城区','District') : floor) + ' · ' + title;
     for (const button of chapters.children) {
       if (button.dataset.leg === leg) button.setAttribute('aria-current','location');
       else button.removeAttribute('aria-current');
@@ -108,14 +160,13 @@
   updateTitle();
 
   function mount(host,T,model,district) {
-    const main = host.dataset.route === 'full';
-    const board = host.closest('.cy-board');
+    let area=filmBox;
     const stage = host.querySelector('.cf-stage');
     const canvas = stage.querySelector('canvas');
     const svg = stage.querySelector('svg');
     const marker = svg.querySelector('.cf-marker');
     const labels = host.querySelector('.cf-labels');
-    const museum = model.clone();
+    const museum = model;
     const scene = new T.Scene();
     const sun = new T.DirectionalLight(0xfff7ea,1.65);
     sun.position.set(-210,480,230);
@@ -125,7 +176,7 @@
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));
     renderer.shadowMap.enabled = sun.castShadow = true;
     renderer.shadowMap.autoUpdate = false;
-    const side = main ? 2048 : 1024;
+    const side = innerWidth < 740 ? 1024 : 2048;
     sun.shadow.mapSize.set(side,side);
     sun.shadow.normalBias = .1;
     sun.shadow.bias = -.00015;
@@ -150,7 +201,7 @@
       return floorNodes[floor].position.clone().add(new T.Vector3((x-450)/10,1.6+slope,(z-335)/10));
     }
     let mode, rise, floors, width, heightPx, path, inset, angle, center, spread;
-    let film = main ? video : null;
+    let film = video;
     let pins = [];
     let visible = false, frame, changing = false;
     const height = f => (levels.indexOf(f)-1)*rise;
@@ -159,50 +210,123 @@
       return [(v.x+1)*width*.5,(1-v.y)*heightPx*.5];
     };
 
-    function pin(p,text,second) {
-      const item = document.createElement(second===undefined ? 'span' : 'button');
-      item.textContent = text;
-      if (second!==undefined) {
-        item.type = 'button';
-        item.title = t('播放 ','Play ') + stamp(second);
-        item.dataset.seek = second;
-        item.onclick = () => jump(second);
+    const picker = walk.querySelector('select');
+    let selected,currentMark,landing,pendingPlace;
+    function describe(id) {
+      if (selected===id) return;
+      selected=id;
+      picker.value=String(id);
+      for (const [button] of pins) {
+        if (button.dataset.place) pressed(button,button.dataset.place===String(id));
       }
-      pins.push([item,p]);
-      labels.append(item);
     }
+    function releasePlace() {
+      if (!landing) return;
+      landing.anchor.removeAttribute('data-located');
+      landing.media?.pause();
+      landing=null;
+      previous=null;
+    }
+    function inspect(id) {
+      if (walk.classList.contains('cf-expanded')) {
+        pendingPlace=id;
+        expand.click();
+        return;
+      }
+      releasePlace();
+      film?.pause();
+      film=null;
+      currentMark=null;
+      pressed(follow,true);
+      describe(id);
+      placePins();
+      tick();
+      const [selector,source,time=0]=destinations[id];
+      const local=typeof source==='number';
+      const anchor=copy.querySelector(selector);
+      const scene=local ? anchor : copy.querySelector(source);
+      const shot=Object.keys(forkViews).find(key=>forkViews[key]===id);
+      const label=cityPins[id] || id===0 ? t('城区外景','District exterior') : cue(id)[1];
+      const detail={shot,scene,source,label:label+' · '+titleOf(id)};
+      copy.dispatchEvent(new CustomEvent('city-locate',{detail}));
+      const media=detail.media;
+      landing={anchor,media};
+      anchor.dataset.located=id;
+      media.pause();
+      media.muted=true;
+      media.preload='metadata';
+      media.currentTime=local ? time : time-Number(scene.dataset.from || scene.querySelector('[data-start]').dataset.start);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play(media);
+      const panel=walk.getBoundingClientRect();
+      const stacked=copy.getBoundingClientRect().left<panel.right;
+      const top=parseFloat(getComputedStyle(walk).top)+(stacked ? panel.height+8 : 0);
+      window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
+      landing.y=scrollY;
+    }
+    picker.onchange=()=>inspect(sites[mode].find(id=>String(id)===picker.value));
+    chapters.addEventListener('click',releasePlace,true);
+    document.querySelector('.city-layout .contents').addEventListener('click',event=>{
+      if (event.target.closest('a')) {
+        releasePlace();
+        pressed(follow,true);
+        previous=null;
+        scheduleReading();
+      }
+    });
     function landmarks() {
       pins = [];
       labels.replaceChildren();
-      if (path || mode==='layers' || spread) {
-        for (const f of floors) {
-          const pos = f==='3F' ? [5,-21] : f==='B1' ? [-47,37] : [-34,26];
-          const s = path ? path.find(row=>row[1]===f)[0] : {B1:325,'1F':62,'2F':144,'3F':310}[f];
-          pin(floorNodes[f].position.clone().add(new T.Vector3(pos[0],2,pos[1])),f,main?s:undefined);
-          pins.at(-1)[0].dataset.floor = f;
+      const ids=sites[mode];
+      picker.replaceChildren(...ids.map(id=>new Option(titleOf(id),String(id))));
+      function pin(p,label,id,floor) {
+        const item=document.createElement('button');
+        item.type='button';
+        item.textContent=label;
+        if (floor) {
+          item.dataset.floor=floor;
+          item.setAttribute('aria-label',t('单独查看 ','Isolate ')+floor);
+          item.onclick=()=>chooseMode(floor);
+        } else {
+          item.dataset.place=id;
+          item.setAttribute('aria-label',t('查看设计 · ','Design · ')+label);
+          item.onclick=()=>inspect(id);
         }
-      } else if (mode==='city') {
-        pin(new T.Vector3(-69,19,-102),t('学校','School'));
-        pin(new T.Vector3(-93,13,0),t('博物馆','Museum'),62);
-        pin(point(cue(0)),t('南侧高地','Overlook'),0);
-      } else {
-        const stops = {
-          whole:[62,144,310], '1F':[62,100,202], '2F':[144,232,255],
-          '3F':[280,310], B1:[325,421,432]
-        };
-        for (const s of stops[mode]) pin(point(cue(s)),cue(s)[4],s);
+        pins.push([item,p]);
+        labels.append(item);
       }
+      if (mode==='layers' || spread || path && floors.length>1) {
+        for (const f of floors) {
+          const pos = f==='3F' ? [43,-22] : f==='B1' ? [-47,37] : [-34,26];
+          pin(floorNodes[f].position.clone().add(new T.Vector3(pos[0],2,pos[1])),f,null,f);
+        }
+      }
+      for (const id of ids) {
+        const p=cityPins[id] ? new T.Vector3(...cityPins[id]) : point(cue(id));
+        pin(p,titleOf(id),id);
+      }
+      const first=ids.includes(selected) ? selected : ids[0];
+      selected=null;
+      describe(first);
     }
     function placePins() {
       const used = [];
-      for (const [item,p] of pins) {
-        let [x,y] = project(p);
+      const active = pins.find(([item])=>item.dataset.place===String(selected));
+      for (const pin of active ? [active,...pins.filter(p=>p!==active)] : pins) {
+        const [item,p]=pin;
+        const [px,py] = project(p);
         const w = item.offsetWidth/2, h = item.offsetHeight;
-        const off = x<0 || x>width || y<0 || y>heightPx;
-        x = Math.max(w+4,Math.min(width-w-4,x));
-        y = Math.max(5,Math.min(heightPx-h-5,y-h-9));
-        item.style.visibility = off || used.some(([a,b,r])=>Math.abs(a-x)<r+w+3 && Math.abs(b-y)<h+3) ? 'hidden' : 'visible';
-        if (item.style.visibility==='visible') used.push([x,y,w]);
+        item.style.visibility='hidden';
+        if (px<0 || px>width || py<0 || py>heightPx) continue;
+        const slots = [py-h-9,py+9].flatMap(y=>[0,w-9,9-w].map(dx=>
+          [Math.max(w+4,Math.min(width-w-4,px+dx)),y]));
+        const slot = slots.find(([x,y])=>y>=3 && y+h<=heightPx-3 &&
+          !used.some(([a,b,r])=>Math.abs(a-x)<r+w+3 && Math.abs(b-y)<h+3));
+        if (!slot) continue;
+        const [x,y]=slot;
+        used.push([x,y,w]);
+        item.style.visibility='visible';
+        item.classList.toggle('cf-below',y>py);
+        item.style.setProperty('--tip',Math.max(6,Math.min(w*2-6,px-x+w))+'px');
         item.style.left = x+'px';
         item.style.top = y+'px';
       }
@@ -230,25 +354,36 @@
       svg.querySelector('.cf-start').setAttribute('cy',pts[0][1]);
     }
     function locate(reproject=false) {
-      const time = film ? film.currentTime + (main ? 0 : path[0][0]) : 0;
-      const leg = main ? recordingAt(time) : mode;
+      if (!width || !heightPx) return;
+      const full = film===video;
+      const time = film ? film.currentTime + (full ? 0 : path[0][0]) : 0;
+      const leg = full ? recordingAt(time) : path ? mode : null;
       const rows = routes[leg] || track;
       const i = Math.max(0,rows.findLastIndex(row=>row[0]<=time));
       const a = rows[i], b = rows[i+1] || a;
       const cross = leg && rows[0][1]!==rows.at(-1)[1];
       const multi = mode==='layers' || spread || !!path;
       const desired = cross ? leg : a[1];
-      if (main && follows() && mode!==desired) {
+      if (full && follows() && mode!==desired) {
         show(desired);
         return;
       }
-      const onScreen = mode===a[1] || (multi && a[1]!=='city' && floors.includes(a[1]));
+      const onScreen = !!path || mode===a[1] || (multi && a[1]!=='city' && floors.includes(a[1]));
       const trace = onScreen && (!cross || multi) ? routes[leg] : null;
       if (trace!==traced || reproject) drawTrace(trace);
-      const active = film && onScreen;
+      const active = film && onScreen && follows();
       marker.style.display = active ? '' : 'none';
       linework.classList.toggle('cf-live',!!active);
       if (!active) return;
+      const last = track.findLast(row=>row[0]<=time && row[4]);
+      if (last!==currentMark) {
+        currentMark=last;
+        const matching=sites[mode].find(id=>titleOf(id)===last[4]);
+        if (matching!==undefined && selected!==matching) {
+          describe(matching);
+          placePins();
+        }
+      }
       // Hold at documented viewpoints outside the measured clips.
       const fraction = leg && b!==a && (!cross || multi || b[1]===a[1]) ? (time-a[0])/(b[0]-a[0]) : 0;
       const pos = point(a);
@@ -290,9 +425,10 @@
     function show(key,top=false) {
       mode = key;
       path = routes[mode];
-      host.dataset.mode = main && path ? 'layers' : mode;
+      host.dataset.route = path ? mode : 'full';
+      host.dataset.mode = path ? (path[0][1]===path.at(-1)[1] ? path[0][1] : 'layers') : mode;
       const city = mode==='city';
-      if (main && !district) {
+      if (!district) {
         host.classList.toggle('cf-map-only',city);
         host.querySelector('.cf-status').hidden = !city;
         host.querySelector('.cf-status').textContent = t('城区平面图 · 馆内可查看 3D','District plan · Museum available in 3D');
@@ -341,9 +477,7 @@
       } else {
         center.set(0,mode==='whole'?4:height(mode),4);
       }
-      if (main) {
-        for (const button of walk.querySelectorAll('.cf-switch button')) pressed(button,button.dataset.mode===host.dataset.mode);
-      }
+      for (const button of walk.querySelectorAll('.cf-switch button')) pressed(button,button.dataset.mode===host.dataset.mode);
       const r = city ? 345 : spread ? 178 : stack ? 130 : 95;
       sun.shadow.intensity = stack || pair || e1 ? .32 : .85;
       Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:1,far:1050});
@@ -366,54 +500,131 @@
       if (visible && film && !film.paused && !film.ended && !film.seeking) frame = requestAnimationFrame(tick);
     }
     function toggle() {
-      if (!film) board.querySelector('[data-scene]:not([hidden]) [data-start]').click();
-      else if (film.paused) play(film);
-      else film.pause();
-    }
-    if (main) {
-      for (const button of walk.querySelectorAll('.cf-switch button')) {
-        button.onclick = () => {
-          pressed(follow,false);
-          show(button.dataset.mode);
-        };
+      if (landing) {
+        const current=landing.media;
+        if (current) current.paused ? play(current) : current.pause();
+        return;
       }
-      follow.onclick = () => {
-        pressed(follow,!follows());
-        tick();
-      };
-      for (const event of ['play','playing','pause','seeking','seeked','timeupdate']) video.addEventListener(event,tick);
-    } else {
-      const builtin = board.querySelector('#city-footage video');
-      const sync = () => {
-        film = board.querySelector('[data-scene]:not([hidden]) video');
-        const next = host.dataset.route;
-        // Reversing E2 for the actual descent must leave a manual inspection intact.
-        if (next.startsWith('service') && mode.startsWith('service')) {
-          mode = host.dataset.mode = next;
-          path = routes[mode];
-          render();
-        } else show(next);
-        tick();
-      };
-      if (builtin) {
-        for (const event of ['play','playing','pause','seeking','seeked']) builtin.addEventListener(event,tick);
+      if (film) {
+        if (film.paused) play(film);
+        else film.pause();
+      } else if (area?.matches('.cy-board')) {
+        const scene=area.querySelector('[data-scene]:not([hidden])');
+        const clip=scene.querySelector('video');
+        if (clip) play(clip);
+        else scene.querySelector('[data-start]')?.click();
       }
-      new MutationObserver(sync).observe(host,{attributes:true,attributeFilter:['data-route']});
-      host.addEventListener('city-film',e=>{
-        film = e.detail;
-        tick();
-      });
     }
+    function chooseMode(key) {
+      releasePlace();
+      film?.pause();
+      film=null;
+      currentMark=null;
+      pressed(follow,false);
+      show(key);
+    }
+    const views = {district:'full',museum:'255',process:'layers',escape:'310'};
+    function focusArea(target) {
+      if (!target) return;
+      area=target;
+      const name=target.dataset.guide || views[target.id];
+      const board = name==='route';
+      const next = board ? target.querySelector('[data-scene]:not([hidden]) video') : name==='full' ? video : null;
+      if (film && film!==next) film.pause();
+      film=next;
+      if (name==='full') {
+        if (mode!=='city' && video.currentTime<56) show('city');
+      } else {
+        const id = name==='junction' ? forkViews[target.dataset.current] : name==='school' ? name : +name;
+        const key = board ? (target.hasAttribute('data-reverse') ? 'service-return' : target.dataset.choice)
+          : name==='school' ? 'city' : Number.isFinite(id) ? cue(id)[1] : name;
+        if (key!==mode) {
+          if (key.startsWith('service') && mode.startsWith('service')) {
+            mode=host.dataset.route=key;
+            path=routes[mode];
+            landmarks();
+            render();
+          } else show(key);
+        }
+        if (destinations[id]) describe(id);
+        else if (board || name==='city') describe(sites[key][0]);
+        placePins();
+      }
+      tick();
+    }
+    const stops=[...copy.querySelectorAll('.level-chapter,[data-guide]')];
+    let previous;
+    function reading(force=false) {
+      if (walk.classList.contains('cf-expanded')) return;
+      const model=walk.getBoundingClientRect();
+      const top=copy.getBoundingClientRect().left>model.left+10 ? model.top : model.bottom;
+      const line=top+(innerHeight-top)*.36;
+      if (landing) {
+        const {anchor,media,y}=landing;
+        if (!force && (Math.abs(scrollY-y)<3 || (anchor.getBoundingClientRect().top<=line &&
+          (media || anchor).getBoundingClientRect().bottom>top+12))) return;
+        releasePlace();
+      }
+      const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-1;
+      let target=atEnd ? stops.at(-1) : stops.findLast(el=>el.getBoundingClientRect().top<=line) || filmBox;
+      if (target.id==='district') target=filmBox;
+      if (!force && film && !film.paused && film.getBoundingClientRect().bottom>top && film.getBoundingClientRect().top<innerHeight) return;
+      if (!force && target===previous) return;
+      previous=target;
+      if (follows()) focusArea(target);
+    }
+    function followTarget(target) {
+      releasePlace();
+      previous=target;
+      pressed(follow,true);
+      focusArea(target);
+    }
+    for (const button of walk.querySelectorAll('.cf-switch button')) {
+      button.onclick=()=>chooseMode(button.dataset.mode);
+    }
+    follow.onclick=()=>{
+      releasePlace();
+      pressed(follow,!follows());
+      if (follows()) reading(true);
+      else film?.pause();
+    };
+    copy.addEventListener('city-focus',e=>followTarget(e.target));
+    copy.addEventListener('play',e=>{
+      if (e.target===landing?.media) return;
+      const target=e.target.closest('[data-guide]');
+      if (target) followTarget(target);
+    },true);
+    for (const event of ['playing','pause','seeking','seeked','timeupdate']) {
+      copy.addEventListener(event,e=>{
+        if (e.target===video && e.type==='seeking' && follows() && area===filmBox) film=video;
+        if (e.target===film) tick();
+      },true);
+    }
+    let pending=false;
+    function scheduleReading() {
+      if (pending) return;
+      pending=true;
+      requestAnimationFrame(()=>{pending=false;reading();});
+    }
+    document.addEventListener('scroll',scheduleReading,{passive:true});
+    window.addEventListener('resize',scheduleReading);
+    new ResizeObserver(scheduleReading).observe(copy);
     function zoom(factor) {
       camera.zoom = T.MathUtils.clamp(camera.zoom*factor,controls.minZoom,controls.maxZoom);
       fit();
     }
-    const panel = main ? walk : board;
+    const panel = walk;
     const expand = host.querySelector('[data-action=expand]');
     function expanded(on) {
       panel.classList.toggle('cf-expanded',on);
       pressed(expand,on);
       expand.textContent = on ? t('退出','Exit') : t('放大查看','Expand');
+      if (on) landing?.media?.pause();
+      else if (pendingPlace!==undefined) {
+        const id=pendingPlace;
+        pendingPlace=undefined;
+        requestAnimationFrame(()=>inspect(id));
+      }
     }
     document.addEventListener('fullscreenchange',()=>expanded(document.fullscreenElement===panel));
     document.addEventListener('keydown',e=>{
@@ -454,9 +665,9 @@
       visible = entry.isIntersecting;
       tick();
     }).observe(host);
-    if (!main) film = board.querySelector('[data-scene]:not([hidden]) video');
-    show(main ? track.findLast(row=>row[0]<=video.currentTime)[1] : host.dataset.route);
+    show('city');
     resize();
+    reading(true);
     new ResizeObserver(resize).observe(stage);
     host.querySelector('.cf-status').hidden = !host.classList.contains('cf-map-only');
     host.dataset.ready = 'true';
@@ -464,18 +675,18 @@
 
   function unavailable(host,error) {
     console.warn('3D',error);
-    const main = host.dataset.route==='full';
     const status = host.querySelector('.cf-status');
     const stage = host.querySelector('.cf-stage');
+    const firstInterior = copy.querySelector('#museum');
     const refresh = () => {
-      const city = main && (video.currentTime<56 || video.currentTime>=458);
+      const city = firstInterior.getBoundingClientRect().top>innerHeight/2 &&
+        (filmBox.getBoundingClientRect().bottom<0 || video.currentTime<56 || video.currentTime>=458);
       host.classList.toggle('cf-map-only',city);
       host.classList.toggle('cf-overview',!city);
     };
-    if (main) {
-      walk.querySelector('.cf-switch').hidden = follow.hidden = true;
-      video.addEventListener('timeupdate',refresh);
-    }
+    walk.querySelector('.cf-switch').hidden = walk.querySelector('.cf-focus').hidden = true;
+    video.addEventListener('timeupdate',refresh);
+    document.addEventListener('scroll',refresh,{passive:true});
     refresh();
     stage.removeAttribute('tabindex');
     stage.removeAttribute('aria-label');
@@ -486,10 +697,11 @@
     retry.onclick = async () => {
       retry.disabled = true;
       video.removeEventListener('timeupdate',refresh);
+      document.removeEventListener('scroll',refresh);
       host.classList.remove('cf-overview','cf-map-only');
       try {
         await loadView(host);
-        if (main) walk.querySelector('.cf-switch').hidden = follow.hidden = false;
+        walk.querySelector('.cf-switch').hidden = walk.querySelector('.cf-focus').hidden = false;
         stage.tabIndex = 0;
         stage.setAttribute('aria-label',stage.dataset.controls);
         stage.focus({preventScroll:true});
@@ -497,7 +709,6 @@
     };
   }
   // Avoid reserving WebGL contexts while the reader is still in the text chapters.
-  let museum;
   const nearby = new IntersectionObserver(entries=>{
     for (const {target,isIntersecting} of entries) {
       if (!isIntersecting) continue;
@@ -510,8 +721,8 @@
     stage.dataset.controls ||= stage.getAttribute('aria-label');
     const T = await import('/projects/offshore-factory/walkthrough/assets/three-vendor.js');
     const load = name => new T.GLTFLoader().loadAsync('/assets/review/city-'+name+'.glb').then(gltf=>gltf.scene);
-    museum ||= load('museum').catch(error=>{ museum=null; throw error; });
-    const city = host.dataset.route==='full' ? load('district').catch(()=>null) : null;
+    const museum = load('museum');
+    const city = load('district').catch(()=>null);
     const [model,district] = await Promise.all([museum,city]);
     mount(host,T,model,district);
   }

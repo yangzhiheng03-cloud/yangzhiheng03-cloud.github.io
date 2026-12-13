@@ -1,5 +1,4 @@
 /* Inline models and synchronized footage share the existing case-study grid. */
-.cf-walk {margin-bottom:2rem}
 .cf-film {min-width:0}
 .rv-city .city-layout .cf-film .case-recording {margin:0 0 .7rem}
 .rv-city .cf-film .case-recording figcaption {flex-wrap:wrap;align-items:center;gap:.3rem .6rem}
@@ -7,7 +6,7 @@
 .cf-key span::before {content:"";display:inline-block;vertical-align:middle;width:1.4em;border-top:3px solid var(--link-ink);margin-right:.35em}
 .cf-key span:nth-child(2)::before {border-top-style:dashed}
 .cf-key span:last-child::before {width:.7em;height:.7em;border-radius:50%;background:#ed6a23;border:0}
-.cf-walk:has(.cf-map-only,.cf-overview) .cf-key {display:none}
+.cy-field:has(.cf-map-only,.cf-overview) .cf-key {display:none}
 .rv-city .city-layout .cf-film .case-stage:has(.case-play-poster) video {background:#0e201d;object-fit:contain}
 .cf-switch,.cf-tools,.cf-cues,.cf-now {display:flex;align-items:stretch}
 .cf-switch {margin:0 0 1rem;border-bottom:1px solid var(--line)}
@@ -22,7 +21,7 @@
 .cf-now {align-items:center;justify-content:space-between;gap:.3rem;margin-bottom:.5rem}
 .cf-now strong {color:var(--ink);font-size:1.05rem;line-height:1.3}
 .cf-now button {flex:0 0 auto;min-height:36px;color:var(--link-ink);padding:.3rem .55rem;border:1px solid var(--line)}
-.cf-now button::before {content:"";display:inline-block;vertical-align:.04em;margin-right:.45em;width:.5em;height:.5em;border-radius:50%;border:1px solid currentColor}
+.cf-now [data-follow]::before {content:"";display:inline-block;vertical-align:.04em;margin-right:.45em;width:.5em;height:.5em;border-radius:50%;border:1px solid currentColor}
 .cf-now button[aria-pressed=true] {background:var(--tint);border-color:transparent}
 .cf-now button[aria-pressed=true]::before {background:currentColor}
 .cf-cues {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .5rem}
@@ -34,7 +33,6 @@
   position:relative;isolation:isolate;overflow:hidden;background:var(--cy-paper);
   border:1px solid var(--line);width:100%;height:clamp(260px,76cqi,48svh);min-height:240px;
 }
-.cf-walk .cf-stage {height:clamp(305px,91cqi,56svh)}
 .cf-stage canvas,.cf-stage svg,.cf-labels {position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none}
 .cf-stage canvas {cursor:grab;touch-action:none}
 .cf-stage canvas:active {cursor:grabbing}
@@ -54,7 +52,8 @@
   background:#fdfcf3f5;color:#143a33;padding:.26em .55em;border:1px solid #31564c55;
 }
 .cf-labels button {pointer-events:auto;color:white;border-color:#ffffffb5;background:#104f44f5}
-.cf-labels button::after {content:"";position:absolute;top:100%;left:calc(50% - 5px);border:5px solid transparent;border-top:6px solid #104f44}
+.cf-labels button::after {content:"";position:absolute;top:100%;left:calc(var(--tip) - 6px);border:5px solid transparent;border-top:6px solid #104f44}
+.cf-labels button.cf-below::after {top:auto;bottom:100%;transform:rotate(180deg)}
 .cf-labels button:is(:hover,:focus-visible) {background:#924118}
 .cf-labels button:is(:hover,:focus-visible)::after {border-top-color:#924118}
 .cf-labels [data-floor] {font-family:var(--mono)}
@@ -75,43 +74,126 @@ html[lang^=zh] .cf-map-only .cf-stage {background-image:url('/assets/prototypes/
 .cf-tools button:nth-child(-n+2) {font:500 1.35rem/1 var(--mono);color:var(--link-ink)}
 .cf-tools button+button {border-left:1px solid var(--line)}
 :is(.cf-walk,.cy-board) :is(button,.cf-stage):focus-visible {outline:2px solid var(--link-ink);outline-offset:-2px}
-:is(.cf-walk,.cy-board).cf-expanded {
-  position:fixed;inset:0;z-index:1100;margin:0;padding:2.5svh 2.5vw;background:var(--paper);
-  width:100%;height:100dvh;overflow:auto;overscroll-behavior:contain;
+/* One shared model stays beside the four spatial chapters. */
+.rv-city .city-layout {grid-template-columns:clamp(144px,14vw,195px) minmax(0,1fr);gap:clamp(20px,2.35vw,42px)}
+.cy-field {
+  --pin-top:88px;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);
+  gap:clamp(18px,3cqi,40px);align-items:start;margin-top:clamp(3rem,5vw,5rem);
+}
+.cy-copy {container:city / inline-size}
+.cf-walk {
+  position:sticky;top:var(--pin-top);z-index:2;min-width:0;background:var(--paper);
+  container:guide / inline-size;
+}
+.cf-film {margin-bottom:2.3rem}
+.cf-walk .cf-stage {height:clamp(195px,min(90cqi,calc(100svh - var(--pin-top) - 220px)),650px);min-height:0}
+@media(min-width:701px) {
+  /* Use the space above the footer to keep the floor tabs visible on the last route. */
+  .cf-walk:not(.cf-expanded) {margin-bottom:-44px}
+}
+.cf-switch {margin-bottom:.55rem}
+.cf-switch button {padding:.3rem .24rem;font-size:clamp(.8rem,3.5cqi,.96rem);min-height:39px}
+.cf-tools button {padding:.28rem .2rem;font-size:.86rem}
+.cf-walk .cf-now {margin:.58rem 0}
+.cf-now select {
+  border:0;border-radius:0;background:var(--paper);color:var(--link-ink);
+  padding:0 .35rem 0 0;font:650 1.02rem/1.38 var(--sans,system-ui);max-width:65%;min-width:0;min-height:32px;
+  cursor:pointer;text-overflow:ellipsis;
+}
+.cf-now select option {color:var(--ink);background:var(--paper)}
+
+.cf-walk [data-follow] {font-size:.83rem;margin-left:auto}
+.cy-copy [data-located] {
+  box-shadow:inset 3px 0 var(--link-ink);
+  background:var(--tint);padding-inline:.7rem;
+}
+.city-layout #junction-photo figcaption[data-located] {padding-block:.38rem;font-size:.98rem;color:var(--ink)}
+@container city (max-width:570px) {
+  /* Keep the selected comparison row next to its video on a narrow screen. */
+  .cy-comparison tbody:has([data-located]) {display:flex;flex-direction:column}
+  .cy-comparison tbody tr[data-located] {order:1}
+  .cy-comparison:has([data-located]) {margin-bottom:.6rem}
+}
+.city-layout .cy-copy .cy-encounters .level-plate:has(video) {grid-template-columns:1fr;gap:.5rem}
+.city-layout .cy-copy .cy-encounters video {width:100%;aspect-ratio:8/5;background:#0e201d}
+.city-layout .cy-copy .cy-encounters .level-plate:has(video) figcaption {grid-row:1}
+
+.cf-labels button[aria-pressed=true] {background:#944618;z-index:1}
+.cf-labels button[aria-pressed=true]::after {border-top-color:#944618}
+.cf-labels button[data-floor] {color:#153932;background:#f6f5ed;border-color:#45655f}
+.cf-labels button[data-floor]::after {display:none}
+.cf-gesture {position:absolute;bottom:.55rem;right:.7rem;color:var(--muted);font-size:.78rem;pointer-events:none}
+.cf-stage:is(:focus-within,:active) .cf-gesture,.cf-stage:has(.cf-labels button:hover) .cf-gesture,
+[data-city-floors]:not([data-mode="city"]) .cf-gesture {display:none}
+.cf-switch button:focus-visible,.cf-walk select:focus-visible {outline:2px solid var(--link-ink)}
+.cf-walk.cf-expanded {
+  position:fixed;inset:0;z-index:1100;margin:0;padding:1.6svh max(2vw,calc((100vw - 1250px)/2));
+  background:var(--paper);width:100%;height:100dvh;overflow:auto;overscroll-behavior:contain;
 }
 html:has(.cf-expanded) {overflow:hidden}
-.cf-expanded .cf-stage {height:calc(100svh - 14rem)}
-.cf-expanded .cy-pair {align-items:center}
-@container cf (max-width:350px) {
-  .cf-tools button {font-size:.79rem;padding:.32rem .25rem;min-height:38px}
+.cf-expanded .cf-stage {height:max(230px,calc(100svh - 178px))}
+
+.cf-expanded .cf-labels>* {font-size:.94rem}
+@container guide (max-width:390px) {
+  .cf-gesture {display:none}
+  .cf-walk .cf-now button {font-size:.75rem;padding:.3rem .28rem;min-height:32px}
+  .cf-now select {font-size:.88rem}
+  .cf-tools button {min-height:32px;font-size:.79rem}
+  .cf-switch button {min-height:33px;font-size:.77rem;padding:.25rem .1rem}
+
 }
-@container city (max-width:835px) {
+@container city (max-width:445px) {
   .cf-key {order:1;flex-basis:100%}
-  .cf-cues {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cf-cues button {font-size:.84rem}
-  .cf-now strong {font-size:.96rem}
-  .cf-now button {font-size:.8rem}
+  .cf-cues {grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .25rem}
+  .cf-cues button {font-size:.83rem}
+  .cf-cues time {display:block;font-size:.74rem}
+  .cf-now strong {font-size:1rem}
 }
-@container city (max-width:660px) {
-  .cf-switch {margin-bottom:.65rem}
-  .cf-switch button {font-size:.85rem;padding:.35rem .2rem}
-  .city-layout .level-chapter :is(.cf-walk,.cy-board)>.cy-pair {grid-template-columns:minmax(0,1fr);gap:.65rem}
-  .cf-walk .cf-stage,.cy-board .cf-stage {height:clamp(215px,35svh,90cqi);min-height:195px}
-  .cf-expanded .cf-stage {height:55svh}
-  .cf-tools button {min-height:38px}
-  .cf-now {margin-bottom:.35rem}
+@media(max-width:970px) and (min-width:701px) {
+  .rv-city .city-layout {grid-template-columns:132px minmax(0,1fr);gap:1rem}
+  .cy-field {--pin-top:73px;gap:.9rem}
+
   .cf-switch {flex-wrap:wrap}
+  .cf-switch button:nth-child(-n+3) {flex-basis:33%}
+  .cf-switch button:nth-child(4) {border-left:0}
 }
-@container city (max-width:390px) {
-  .cf-switch button {font-size:.79rem;padding-inline:.15rem}
-  .cf-cues {gap:0 .3rem}
-  .cf-cues time {font-size:.75rem}
+@media(max-width:700px) {
+  .cy-field {display:block;--pin-top:120px;--map-height:clamp(140px,23svh,260px)}
+  .cf-walk:not(.cf-expanded) {padding:0 0 .5rem;border-bottom:1px solid var(--line);margin-bottom:1.1rem}
+  .cf-walk:not(.cf-expanded) .cf-stage {height:var(--map-height)}
+  .cf-switch {margin:0 0 .3rem}
+  .cf-switch button {min-height:32px;font-size:.78rem;padding:.15rem}
+  .cf-walk .cf-now {margin:.22rem 0 .3rem}
+  .cf-walk .cf-tools button {min-height:30px;padding:.13rem}
+
+  .cf-walk:not(.cf-expanded) .cf-labels>* {font-size:.72rem;padding:.2em .34em}
+  .cy-field .cy-copy :is(.level-chapter[id],#gameplay-demo,#routes,#escape-route) {scroll-margin-top:calc(var(--guide-height, var(--map-height) + 112px) + 18px)}
+  .rv-city .side {z-index:5}
 }
-@container city (max-width:355px) {
-  html[lang^=en] .cf-switch button:nth-child(-n+3) {flex-basis:33.333%}
-  html[lang^=en] .cf-switch button:nth-child(4) {border-left:0}
+@media(max-height:660px) {
+  .cf-gesture {display:none}
+
+  .cf-walk:not(.cf-expanded) .cf-stage {height:clamp(106px,calc(100svh - 365px),300px)}
+
 }
-@media (max-height:520px) and (orientation:landscape) {
-  .city-layout .level-chapter .cf-expanded .cy-pair {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-  .cf-expanded .cf-stage {height:63svh;min-height:140px}
+@media(max-width:700px) and (max-height:660px) {
+  .cf-walk:not(.cf-expanded) .cf-stage {height:clamp(96px,20svh,132px)}
+
+}
+@media(max-height:510px) {
+  .rv.rv-city .rv-bar {position:relative}
+  .rv-city .city-layout .side {top:0}
+  .rv-city .cy-field {--pin-top:6px}
+  .cf-walk:not(.cf-expanded) .cf-stage {height:clamp(102px,calc(100svh - 204px),240px)}
+}
+@media(min-width:555px) and (max-width:700px) and (max-height:510px) {
+  .rv-city .cy-field {display:grid;--pin-top:45px;gap:1rem}
+  .cf-walk:not(.cf-expanded) .cf-stage {height:clamp(88px,calc(100svh - 226px),190px)}
+  .cy-field .cy-copy :is(.level-chapter[id],#gameplay-demo,#routes,#escape-route) {scroll-margin-top:0}
+}
+@media(max-width:554px) and (max-height:510px) {
+  .rv-city .cy-field {--pin-top:45px}
+  .cf-walk:not(.cf-expanded) .cf-stage {height:90px}
+  .cf-walk:not(.cf-expanded) .cf-tools {display:none}
+  .cy-field .cy-copy :is(.level-chapter[id],#gameplay-demo,#routes,#escape-route) {scroll-margin-top:calc(var(--guide-height,220px) - 58px)}
 }

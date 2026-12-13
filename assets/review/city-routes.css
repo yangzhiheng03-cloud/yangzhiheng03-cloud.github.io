@@ -1,5 +1,13 @@
 /* City case study. Keep the plan, selected view and the evidence at the same scale. */
-.rv.rv-city .rv-project-head .rv-project-top {grid-template-areas:"intro" "facts";row-gap:1rem}
+.rv.rv-city .rv-project-head .rv-project-top {
+  grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);
+  grid-template-areas:"intro demo" "facts facts";gap:1.7rem 4%;
+}
+.rv-city .rv-basin-intro .rv-project-top>div {display:block}
+.rv-city .rv-project-head .rv-project-art a {aspect-ratio:1667/765}
+@media(max-width:860px) {
+  .rv.rv-city .rv-project-head .rv-project-top {grid-template-columns:1fr;grid-template-areas:"intro" "demo" "facts";gap:1rem}
+}
 .rv-city .rv-project-info {grid-area:facts;min-width:0;padding:0;border:0;margin:0}
 .rv-city .city-layout .case-stage {aspect-ratio:8/5}
 .rv-city .city-layout .case-play-poster span {inset:5% auto auto 2.5%;background:#10251fee;transform:none}
@@ -52,12 +60,30 @@
 .city-layout .cy-encounters figcaption {color:var(--ink);font-size:.95rem}
 .cy-middle {align-items:center}
 .city-layout .level-chapter .cy-notes h3 {font-size:1.1rem;color:var(--link-ink);margin:0 0 .35rem}
-.city-layout .level-chapter .cy-notes p+h3 {color:var(--cy-warm);margin-top:1.25rem}
-.city-layout .cy-notes p,.city-layout p.cy-observation {font-size:.99rem;line-height:1.65}
-.city-layout p.cy-credits {color:var(--muted);font-size:.9rem}
+.city-layout .level-chapter #museum-service h3 {color:var(--cy-warm);margin-top:1.25rem}
+.city-layout .cy-notes p,.city-layout .cy-observation p {font-size:.99rem;line-height:1.65}
+.city-layout p.cy-credits {color:var(--muted);font-size:.86rem;margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.cy-photos,.cy-context {margin:1.35rem 0;display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.cy-photos .zoom img {aspect-ratio:1.45;object-fit:cover}
+.cy-photos figcaption small {display:block;font-size:.76rem}
+.cy-photos figcaption small a {font:inherit;color:inherit}
+.cy-field .cy-copy .cy-context {grid-template-columns:1fr 1fr;gap:.9rem}
+.city-layout .cy-copy .level-chapter .cy-encounters {grid-template-columns:1fr;gap:1.25rem}
+.city-layout .cy-copy .cy-encounters .level-plate {display:grid;grid-template-columns:47% 1fr;gap:.9rem;align-items:center}
+.city-layout .cy-copy .cy-encounters figcaption {margin:0}
+.cy-field .cy-copy .level-chapter h2 {font-size:clamp(1.4rem,5cqi,1.85rem);text-wrap:balance}
+.cy-field .cy-copy .level-lead {font-size:1.08rem;margin-bottom:1.05rem}
+.city-layout .cy-copy .cy-model-links b {font-size:.95rem}
+.city-layout .cy-copy .cy-reference .cy-notes {margin:.5rem 0}
+.city-layout .cy-copy .cy-district .cy-notes {grid-row:1}
+.city-layout .cy-copy .cy-district .level-plate {max-width:400px;justify-self:center}
+@container city (max-width:365px) {
+  .cy-field .cy-copy .cy-context {grid-template-columns:1fr}
+  .cy-photos {gap:.55rem}
+}
 .city-layout .cy-reference img {width:100%;object-fit:contain;background:#f3f2ed;aspect-ratio:8/5}
 .city-layout .cy-reference .cy-clip img {object-fit:cover}
-.city-layout .cy-observation,.city-layout .cy-evidence,.city-layout .cy-district+.cy-pair,.cy-model-links,.city-layout p.cy-scope {margin-top:1.6rem}
+.city-layout .cy-district+.cy-pair,.cy-model-links {margin-top:1.6rem}
 .cy-comparison {margin-bottom:1.7rem}
 .cy-comparison table {width:100%;border-collapse:collapse;text-align:left;line-height:1.55;font-size:.97rem}
 .cy-comparison :is(th,td) {padding:.74rem 1.2rem .74rem 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:start}
@@ -67,9 +93,7 @@
 .cy-comparison thead th:nth-child(2) {width:24%}
 .cy-comparison tbody th {color:var(--link-ink)}
 .cy-comparison td:first-of-type {font-weight:600}
-.city-layout .level-chapter p.cy-observation,.city-layout p.cy-scope {padding-left:1rem;border-left:3px solid var(--link-ink)}
-.city-layout p.cy-scope {font-size:.96rem}
-.city-layout .cy-evidence .zoom img {aspect-ratio:8/5;background:#202020;object-fit:contain}
+.city-layout .level-chapter .cy-observation p {margin:0 0 .8rem}
 .cy-junction {margin-top:1.15rem}
 .cy-plan {position:relative;background:var(--cy-paper);isolation:isolate}
 .cy-plan svg {display:block;width:100%;height:auto}
@@ -120,6 +144,8 @@
 .cy-clip>[data-start] span::before {content:"";border: .34rem solid transparent;border-right:0;border-left:.55rem solid currentColor}
 .cy-clip>[data-start]:hover span {background:#11675c}
 .cy-clip time {margin-right:.4rem}
+.city-layout .level-chapter .cy-regional {margin:.8rem 0 1.4rem}
+.city-layout .cy-regional figcaption {color:var(--link-ink);font-weight:600}
 .city-layout .cy-return,.cy-model-links button,.cy-viewer button {color:var(--link-ink);font-weight:600;font-size:.92rem;min-height:42px;padding:0 .22rem;text-decoration:underline;text-underline-offset:.24em}
 .cy-model-links {border-block:1px solid var(--line);padding:.75rem 0;display:flex;align-items:center;justify-content:space-between;gap:.25em 1em;flex-wrap:wrap}
 .cy-model-links>div {display:flex;flex-wrap:wrap;gap:.15em 1em}

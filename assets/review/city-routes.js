@@ -19,12 +19,14 @@
   }
 
   const junction = document.querySelector('.cy-junction');
-  function inspect(id) {
+  const focus = block => block?.dispatchEvent(new CustomEvent('city-focus',{bubbles:true}));
+  function inspect(id,notify=true) {
     junction.dataset.current = id;
     for (const button of junction.querySelectorAll('[data-view]')) {
       button.setAttribute('aria-pressed',String(button.dataset.view === id));
     }
     for (const shot of junction.querySelectorAll('[data-shot]')) shot.hidden = shot.dataset.shot !== id;
+    if (notify) focus(junction);
   }
   switches(junction.querySelector('.cy-plan'),'view',inspect);
   switches(junction.querySelector('.cy-picks'),'view',inspect);
@@ -32,28 +34,26 @@
   // Reuse one native video for all the excerpts. Keep the full walkthrough independent.
   const player = document.createElement('video');
   player.controls = player.playsInline = true;
+  const regional = document.createElement('figure');
+  regional.className = 'cy-clip cy-regional';
+  const caption = document.createElement('figcaption');
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'cy-return';
   close.textContent = t('收起实录','Close clip');
-  let source, board;
+  let source, board, originalCaption;
 
-  function follow() {
-    const floors = board?.querySelector('[data-city-floors]');
-    if (floors) floors.dispatchEvent(new CustomEvent('city-film',{detail:player}));
-  }
-  function stop() {
-    if (!source) return;
+  function stop(notify=true) {
+    if (!player.isConnected) return;
     player.pause();
-    if (board) {
-      const floors = board.querySelector('[data-city-floors]');
-      floors.dispatchEvent(new CustomEvent('city-film'));
-      if (floors.dataset.route !== board.dataset.choice) floors.dataset.route = board.dataset.choice;
-      board.removeAttribute('data-reverse');
-    }
-    source.hidden = false;
+    board?.removeAttribute('data-reverse');
+    if (source) source.hidden = false;
+    if (originalCaption) caption.replaceWith(originalCaption);
+    originalCaption = null;
+    regional.remove();
     player.remove();
     close.remove();
+    if (notify) focus(board);
     source = board = null;
   }
   close.onclick = () => {
@@ -61,40 +61,73 @@
     stop();
     origin.focus({preventScroll:true});
   };
-  player.onplay = player.onplaying = player.onpause = player.onseeking = player.onseeked = follow;
+  function mountClip(button,start=button.dataset.start) {
+    source = button;
+    board = button.closest('.cy-board');
+    if (board?.dataset.choice === 'service') board.dataset.reverse = '';
+    button.hidden = true;
+    button.after(player);
+    player.setAttribute('aria-label',button.getAttribute('aria-label') || button.querySelector('img').alt);
+    player.src = '/assets/review/city-shot-' + start + '.mp4';
+  }
   for (const button of document.querySelectorAll('.cy-clip [data-start]')) {
     button.onclick = () => {
       stop();
-      source = button;
-      board = button.closest('.cy-board');
-      if (board?.dataset.choice === 'service') {
-        board.dataset.reverse = '';
-        board.querySelector('[data-city-floors]').dataset.route = 'service-return';
-      }
-      button.hidden = true;
-      button.after(player);
+      mountClip(button);
       button.parentElement.append(close);
-      player.setAttribute('aria-label',button.getAttribute('aria-label'));
-      player.src = '/assets/review/city-shot-' + button.dataset.start + '.mp4';
-      player.play().catch(follow);
+      focus(board);
+      player.muted=false;
+      player.play().catch(()=>{});
       player.focus({preventScroll:true});
     };
   }
 
+  function choose(block,key) {
+    if (key === block.dataset.choice) return;
+    block.querySelector('video')?.pause();
+    if (block === board) stop(false);
+    block.dataset.choice = key;
+    for (const button of block.querySelectorAll('[data-path]')) {
+      button.setAttribute('aria-pressed',String(button.dataset.path === key));
+    }
+    for (const item of block.querySelectorAll('[data-scene]')) item.hidden = item.dataset.scene !== key;
+  }
   for (const picks of document.querySelectorAll('.cy-board .cy-picks')) {
     const block = picks.closest('.cy-board');
     switches(picks,'path',key => {
-      if (key === block.dataset.choice) return;
-      block.querySelector('video')?.pause();
-      if (block === board) stop();
-      block.dataset.choice = key;
-      block.querySelector('[data-city-floors]').dataset.route = key;
-      for (const button of block.querySelectorAll('[data-path]')) {
-        button.setAttribute('aria-pressed',String(button.dataset.path === key));
-      }
-      for (const item of block.querySelectorAll('[data-scene]')) item.hidden = item.dataset.scene !== key;
+      choose(block,key);
+      focus(block);
     });
   }
+
+  // A model selection uses the article's own controls, without sending another selection back.
+  document.querySelector('.cy-copy').addEventListener('city-locate',({detail})=>{
+    stop(false);
+    const {shot,scene,source:start,label} = detail;
+    if (shot) inspect(shot,false);
+    if (scene.dataset.scene) choose(scene.closest('.cy-board'),scene.dataset.scene);
+    const button = scene.querySelector('[data-start]');
+    if (typeof start !== 'number') {
+      if (button) mountClip(button);
+      detail.media=scene.querySelector('video');
+      return;
+    }
+    if (button || scene.matches('.cy-encounters > div')) {
+      mountClip(button || scene.querySelector('a.zoom'),start);
+    } else {
+      regional.replaceChildren(player);
+      scene.after(regional);
+      player.src='/assets/review/city-shot-'+start+'.mp4';
+    }
+    player.setAttribute('aria-label',label);
+    if (!scene.matches('.cy-encounters > div')) {
+      caption.textContent=label;
+      originalCaption = scene.querySelector('figcaption');
+      if (originalCaption) originalCaption.replaceWith(caption);
+      else player.after(caption);
+    }
+    detail.media=player;
+  });
 
   // The detailed viewer owns camera gestures only while its dialog is open.
   const viewer = document.querySelector('.cy-viewer');
