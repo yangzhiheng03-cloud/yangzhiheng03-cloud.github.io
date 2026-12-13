@@ -34,6 +34,7 @@
       if (active && link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
+    window.syncProjectToc?.();
   }
 
   function readChapters(tocOpen = !small.matches) {
@@ -59,6 +60,8 @@
     const section = currentChapter();
     if (!section) return {id:'', offset:scrollY};
     const rect = section.getBoundingClientRect();
+    // A visible heading keeps its screen position even if the translated chapter is much taller.
+    if (rect.top >= 0) return {id:section.id, offset:rect.top};
     return {id:section.id, fraction:(find('.bar').offsetHeight - rect.top) / rect.height};
   }
 

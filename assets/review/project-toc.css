@@ -1,0 +1,105 @@
+/* All case studies keep the opening full width and start the rail at the first chapter. */
+.rv .doc-layout > .side {
+  align-self: start;
+  position: sticky;
+  top: 92px;
+  overflow: visible;
+  max-height: none;
+  min-width: 0;
+}
+.rv .side .contents {
+  background: var(--paper);
+  padding: 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.rv .side .contents summary {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 48px;
+  padding: .55rem .55rem .55rem .2rem;
+  color: var(--ink);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.side .contents summary::-webkit-details-marker { display: none; }
+.side .contents summary::after {
+  content: "";
+  flex: none;
+  margin-left: auto;
+  width: .46em;
+  height: .46em;
+  border: solid var(--link-ink);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.1em) rotate(45deg);
+}
+.side .contents[open] summary::after { transform: translateY(.1em) rotate(225deg); }
+.rv .side .contents nav {
+  margin: 0;
+  overflow-y: auto;
+  max-height: calc(100dvh - 160px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.rv .side .contents nav a {
+  display: grid;
+  grid-template-columns: 1.65em minmax(0,1fr);
+  align-items: baseline;
+  gap: .28em;
+  padding: .74em .5em .74em .7em;
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+  line-height: 1.48;
+  text-decoration: none;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.rv .side .contents nav i {
+  margin: 0;
+  min-width: 0;
+  font: 600 .84em/1.5 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.rv .side .contents nav a:is(:hover,:focus-visible,[aria-current]) {
+  color: var(--link-ink);
+}
+.rv .side .contents nav a:hover:not([aria-current]) { text-decoration: underline; text-underline-offset: .22em; }
+.rv .side .contents nav a[aria-current] {
+  font-weight: 650;
+  background: var(--tint);
+  box-shadow: inset 3px 0 var(--link-ink);
+}
+.side .contents :is(a,summary):focus-visible { outline: 2px solid var(--link-ink); outline-offset: -3px; }
+@media (min-width:701px) and (max-width:970px) {
+  .rv .side .contents nav a { font-size: .82rem; padding-inline: .5em .2em; }
+}
+@media (max-width:700px) {
+  .rv .doc-layout > .side {
+    top: 75px;
+    z-index: 5;
+    padding-top: 0;
+    background: var(--paper);
+    box-shadow: 0 -2px var(--paper);
+  }
+  .rv .side .contents summary { min-height: 42px; font-size: .88rem; white-space: nowrap; }
+  .side .contents:not([open]) summary[data-current]::before {
+    content: attr(data-current);
+    order: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: .94em;
+    color: var(--link-ink);
+    font-weight: 500;
+  }
+  .side .contents summary::after { order: 2; }
+  .rv .side .contents nav { max-height: min(54dvh, calc(100dvh - 138px)); }
+}
+@media (max-height:510px) {
+  .rv.rv-city .doc-layout > .side { top: 0; }
+}
