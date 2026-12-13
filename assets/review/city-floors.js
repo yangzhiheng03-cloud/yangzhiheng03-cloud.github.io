@@ -54,7 +54,7 @@
   // The chapter clips define the recorded legs. Unfilmed approaches stay separate.
   const routes = {};
   for (const {dataset:{scene,from,to}} of document.querySelectorAll('.cy-board [data-scene]')) {
-    routes[scene==='service' ? 'service-return' : scene] = segment(+from,+to);
+    routes[scene] = segment(+from,+to);
   }
   routes.approach = segment(0,55);
   const recorded = Object.keys(routes);
@@ -85,14 +85,14 @@
     church: [40,0,t('馆前广场 · 右侧远处可见教堂尖顶。','Museum plaza · The church spire is visible in the distance on the right.')],
     factory: [null], // Only the district plan identifies the factory in the available material.
     62: [60], 93: [89], 100: [99,1], 113: [108,5.5], 202: [198,4],
-    392.5: ['#cy-entry-service',389],
+    392.5: ['#cy-entry-service',392.5], 255: ['#cy-junction-studio',255],
     119: [119], 163: ['#cy-shortcut-shortcut',163], 232: [226,3],
     280: [277,3], 310: [309,2], 316: ['#cy-exit-escape',315],
-    325: ['#cy-entry-vault',344], 421: [417,4], 432: [432],
+    325: ['#cy-exit-vault',344], 421: [417,4], 432: [432],
   };
-  const forkViews = {20:135,22:144,24:255,26:152};
+  const forkViews = {20:135,22:144,26:152};
   for (const id of Object.values(forkViews))
-    destinations[id]=[id===255 ? '#cy-junction-studio' : '#cy-junction-gallery',id===135 ? 136 : id];
+    destinations[id]=['#cy-junction-gallery',id===135 ? 136 : id];
   const filmBox = document.querySelector('.cf-film');
   const copy = document.querySelector('.cy-copy');
   const walk = document.querySelector('.cf-walk');
@@ -515,7 +515,7 @@
       pressed(follow,false);
       show(key);
     }
-    const views = {district:'full',museum:'255',process:'layers',escape:'310'};
+    const views = {district:'full',museum:'62',process:'100',escape:'255'};
     function focusArea(target) {
       if (!target) return;
       area=target;
@@ -528,24 +528,16 @@
         if (mode!=='city' && video.currentTime<56) show('city');
       } else {
         const id = name==='junction' ? forkViews[target.dataset.current] : cityPins[name] ? name : +name;
-        const key = board ? (target.hasAttribute('data-reverse') ? 'service-return' : target.dataset.choice)
+        const key = board ? target.dataset.choice
           : cityPins[name] ? 'city' : Number.isFinite(id) ? cue(id)[1] : name;
-        if (key!==mode) {
-          if (key.startsWith('service') && mode.startsWith('service')) {
-            mode=host.dataset.route=key;
-            path=routes[mode];
-            landmarks();
-            render();
-          } else show(key);
-        }
+        if (key!==mode) show(key);
         if (destinations[id]) describe(id);
-        else if (board || name==='city') describe(sites[key][0]);
+        else if (board || name==='city' || path) describe(sites[key][0]);
         placePins();
       }
       tick();
     }
-    // The entry comparison stays in the layered view until a reader selects a route.
-    const stops=[...copy.querySelectorAll('.level-chapter,[data-guide]:not(tr)')];
+    const stops=[...copy.querySelectorAll('.level-chapter,[data-guide]')];
     let previous;
     function reading(force=false) {
       if (walk.classList.contains('cf-expanded')) return;
@@ -582,6 +574,15 @@
       else film?.pause();
     };
     copy.addEventListener('city-focus',e=>followTarget(e.target));
+    const comparison=copy.querySelector('.cy-comparison');
+    const entries=comparison.querySelectorAll('[data-entry]');
+    for (const button of entries) {
+      button.onclick=()=>{
+        comparison.dataset.guide=button.dataset.entry;
+        for (const other of entries) pressed(other,other===button);
+        followTarget(comparison);
+      };
+    }
     copy.addEventListener('play',e=>{
       if (e.target===landing?.media) return;
       const target=e.target.closest('[data-guide]');

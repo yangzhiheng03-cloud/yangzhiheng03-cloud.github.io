@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The City’s Hidden Side | Klein Yang</title>
     <link rel="alternate" hreflang="en" href="/en/projects/city/"><link rel="alternate" hreflang="zh-CN" href="/projects/city/">
     <link rel="icon" href="/assets/review/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/assets/review/case-recording.js"></script><link rel="stylesheet" href="/assets/review/level-spreads.css"><link rel="stylesheet" href="/assets/review/city-routes.css?v=0ca0cd9cc4"><script defer src="/assets/review/level-spreads.js"></script><link rel="stylesheet" href="/assets/review/city-floors.css?v=850fd3ee72"><script defer src="/assets/review/city-floors.js?v=6bed15bbd1"></script><script defer src="/assets/review/city-routes.js?v=b64e97fe0b"></script>
+    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/assets/review/case-recording.js"></script><link rel="stylesheet" href="/assets/review/level-spreads.css"><link rel="stylesheet" href="/assets/review/city-routes.css?v=c9dcecfd20"><script defer src="/assets/review/level-spreads.js"></script><link rel="stylesheet" href="/assets/review/city-floors.css?v=fe557ae7d6"><script defer src="/assets/review/city-floors.js?v=5451419e7c"></script><script defer src="/assets/review/city-routes.js?v=a472733b1f"></script>
     <link rel="stylesheet" href="/assets/review/review.css"><link rel="stylesheet" href="/assets/review/project-toc.css?v=abbc27675d"><script defer src="/assets/review/project-toc.js?v=1637b3a1f4"></script><script defer src="/assets/portfolio.js?v=8121285672"></script>
     <link rel="stylesheet" href="/assets/lightbox.css"><script defer src="/assets/lightbox.js"></script></head>
     <body class="rv rv-city"><a href="#main" class="skip">Skip to content</a>
@@ -10,7 +10,7 @@
     <button type="button" class="theme" data-theme-toggle aria-label="Toggle dark mode">◐</button></div></div></header><main id="main" class="shell rv-main shell"><section class="rv-basin-intro" id="city-overview" aria-label="Project overview"><header class="rv-project-head" id="overview">
     <div class="rv-project-top"><div><div><p class="rv-kicker">Personal project <span>/</span> Open-world level design</p><h1>The City’s Hidden Side</h1></div><div><p class="rv-overview">The City’s Hidden Side is an open-world district prototype built around a four-level museum. Players choose one of three entrances, decide which objects to collect first and plan their escape.</p></div></div>
     <section class="rv-project-info"><dl class="rv-facts"><div><dt>Completed</dt><dd><time datetime="2026-04">2026.04</time></dd></div><div><dt>Duration</dt><dd>9 days</dd></div><div><dt>Software</dt><dd>Unreal Engine 5</dd></div><div><dt>Production</dt><dd>Solo</dd></div></dl><div class="rv-credit-grid"><div><h2>My role <span>· Level and mission design</span></h2><p>I planned the 500 × 500 m district, designed the museum mission and built a UE5 blockout of the district and all four museum floors.</p></div><div><h2>Design goal</h2><p>Let players complete the mission after exploring just part of the museum, leaving new routes to discover on a return visit.</p></div></div></section>
-    <figure class="rv-project-art"><a class="zoom" href="/assets/prototypes/city-reader/hilltop-cover.webp"><img src="/assets/prototypes/city-reader/hilltop-cover.webp" width="1667" height="765" fetchpriority="high" alt="The museum district viewed from the southern overlook in UE5"></a></figure></div></header></section><div class="doc-layout level-layout city-layout"><aside class="side"><details class="contents" open><summary>Chapters</summary><nav aria-label="Chapters"><a href="#study"><i class="case-toc-no">01</i>Steve Lee’s notes</a><a href="#design"><i class="case-toc-no">02</i>District and museum notes</a><a href="#district"><i class="case-toc-no">03</i>District layout and landmarks</a><a href="#museum"><i class="case-toc-no">04</i>Visitor and service routes</a><a href="#process"><i class="case-toc-no">05</i>Infiltration routes</a><a href="#escape"><i class="case-toc-no">06</i>Extraction and re-entry</a></nav></details></aside><article class="anchor-story level-story"><section class="article-section level-chapter" id="study"><h2><span class="case-chapter-no">01</span>Steve Lee’s level design notes</h2>
+    <figure class="rv-project-art"><a class="zoom" href="/assets/prototypes/city-reader/hilltop-cover.webp"><img src="/assets/prototypes/city-reader/hilltop-cover.webp" width="1667" height="765" fetchpriority="high" alt="The museum district viewed from the southern overlook in UE5"></a></figure></div></header></section><div class="doc-layout level-layout city-layout"><aside class="side"><details class="contents" open><summary>Chapters</summary><nav aria-label="Chapters"><a href="#study"><i class="case-toc-no">01</i>Steve Lee’s notes</a><a href="#design"><i class="case-toc-no">02</i>District and museum notes</a><a href="#district"><i class="case-toc-no">03</i>District layout and landmarks</a><a href="#museum"><i class="case-toc-no">04</i>The daytime tour</a><a href="#process"><i class="case-toc-no">05</i>Stealth and collection</a><a href="#escape"><i class="case-toc-no">06</i>Escape and re-entry</a></nav></details></aside><article class="anchor-story level-story"><section class="article-section level-chapter" id="study"><h2><span class="case-chapter-no">01</span>Steve Lee’s level design notes</h2>
     <div class="cy-study">
       <figure>
         <div class="cy-stills">
@@ -132,6 +132,7 @@
       <div class="cf-focus cf-now">
         <select aria-label="Choose a location to see its design notes and footage"></select>
         <button type="button" data-follow aria-pressed="true">Follow text</button>
+        <button type="button" data-city-shot aria-haspopup="dialog">View 3D tour</button>
       </div>
     </aside><div class="cy-copy"><section class="article-section level-chapter" id="district"><h2><span class="case-chapter-no">03</span>District layout and landmarks</h2><p class="level-lead">Players can see the main landmarks from the southern overlook. The main road leads into the district, and side streets and paths lead to individual entrances.</p>
     <div class="cf-film" data-guide="full">
@@ -165,7 +166,11 @@
       <p class="cy-site" data-guide="church"><strong>Church</strong> The spire marks the northeast corner of the district. Players study the building from below by day and enter through the roof at night.</p>
       <p class="cy-site" data-guide="factory"><strong>Factory</strong> I designed a chase through the factory in the southeast. Players learn the corridors during a daytime shift and use them to escape with the engineering plans at night.</p>
       <figure class="level-plate"><a class="zoom" href="/assets/prototypes/city-reader/district-en.webp"><img src="/assets/prototypes/city-reader/district-en.webp" alt="District plan · 500 × 500 m" loading="lazy" decoding="async" width="1105" height="1101"></a><figcaption>District plan · 500 × 500 m</figcaption></figure>
-    </div></section><section class="article-section level-chapter" id="museum"><h2><span class="case-chapter-no">04</span>Visitor and service routes</h2><p class="level-lead">I placed the conservation studio where the visitor and service routes meet.</p>
+    </div></section><section class="article-section level-chapter" id="museum"><h2><span class="case-chapter-no">04</span>The daytime tour</h2><p class="level-lead">At night, players can choose any of three entrances and skip the front galleries entirely. I gave everyone the same daytime tour so they would have familiar landmarks to navigate by, wherever they came in.</p>
+    <div class="level-subhead" id="museum-public">
+      <h3>Museum layout</h3>
+      <p>I chose a museum for the first mission because visitors and staff use the same building for different purposes. Visitors need a clear path through the galleries. Staff need direct access to the rooms where they handle the collection.</p>
+    </div>
     <div class="cy-photos">
       <figure class="level-plate"><a class="zoom" href="/assets/review/city-ref-slam-entrance.jpg"><img src="/assets/review/city-ref-slam-entrance.jpg" alt="Saint Louis Art Museum · Main entrance" loading="lazy" decoding="async" width="2500" height="1667"></a><figcaption>Saint Louis Art Museum · Main entrance<small><a href="https://commons.wikimedia.org/wiki/File:Stlouisartmuseum.JPG" target="_blank" rel="noopener">Archbob</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></small></figcaption></figure>
       <figure class="level-plate"><a class="zoom" href="/assets/review/city-ref-slam-hall-1904.jpg"><img src="/assets/review/city-ref-slam-hall-1904.jpg" alt="Sculpture Hall · 1904 World’s Fair" loading="lazy" decoding="async" width="1280" height="1014"></a><figcaption>Sculpture Hall · 1904 World’s Fair<small><a href="https://commons.wikimedia.org/wiki/File:Sculpture_Hall_in_the_Palace_of_Fine_Arts_at_the_1904_World%27s_Fair.jpg" target="_blank" rel="noopener">Missouri History Museum</a> · US public domain</small></figcaption></figure>
@@ -173,19 +178,19 @@
     <div class="cy-pair cy-middle cy-reference">
       <figure class="level-plate"><a class="zoom" href="/assets/review/level-museum-reference.webp"><img src="/assets/review/level-museum-reference.webp" alt="Floor plan reference · Saint Louis Art Museum" loading="lazy" decoding="async" width="1009" height="525"></a><figcaption>Floor plan reference · Saint Louis Art Museum</figcaption></figure>
       <div class="cy-notes">
-        <div id="museum-public">
-          <h3>Visitor route</h3>
-          <p>Players can see the studio door from the second-floor balcony during the tour, but they can’t enter the staff area.</p>
-        </div>
-        <div id="museum-service">
-          <h3>Service route</h3>
-          <p>The E2 freight lift connects the loading bay on 1F to the studio on 2F. Players can discover this shortcut at night or on a return visit.</p>
-        </div>
+        <h3>Visitor route</h3>
+        <p>Using the Saint Louis Art Museum floor plan as a reference, I linked the public galleries and took the tour past a staff door. Players can register its location without losing sight of the next gallery.</p>
       </div>
     </div>
     <div class="level-subhead">
-      <h3>Sightlines at the junction</h3>
-      <p>I left an opening in the wall of Gallery 6 so players can see their next objective before reaching the junction.</p>
+      <h3>First-floor landmarks</h3>
+      <p class="cy-site" data-guide="62"><strong>Lobby</strong> I put six lights in the lobby and wrote a scene in which staff stop a visitor from getting too close to a display. I wanted players to notice that certain objects receive special attention before they know what to look for.</p>
+      <p class="cy-site" data-guide="93"><strong>Restroom</strong> I routed the tour past a restroom. I wanted players to remember an ordinary landmark well enough to recognize it later from an unfamiliar direction.</p>
+    </div>
+    <div class="level-subhead">
+      <h3>Second-floor junction</h3>
+      <p>An opening in the wall of Gallery 6 frames the next destination before players reach the junction. The tour continues to Gallery 7, while a member of staff keeps visitors out of the conservation studio.</p>
+      <p>I put the studio door on a stretch every visitor passes. By the time a classmate explains the contamination outside the museum, I want players to have a room in mind that they’d like to investigate.</p>
     </div>
     <div class="cy-junction" data-current="22" data-guide="junction">
       <div class="cy-pair">
@@ -198,97 +203,157 @@
               <path class="cy-walls" d="M0,0H900V600H519M375,600H0V0M375,600V703H519V600M62,0V63M124,0V63M0,63H53M62,63H117M124,63H182M192,0V101H90M0,101H68M322,57H497V535H553M322,57V473H276V600M83,282H497M564,282H647M129,282V545M647,0V34M647,69V568M647,374H815M861,374H900 M0 0H900V600H519V703H375V600H0Z"/>
               <path class="cy-line" d="M448 566H588V322L531 309V244L569 189V30"/>
               <path class="cy-line cy-gallery" d="M569 30H294L273 98 224 205"/>
-              <path class="cy-line cy-branch" d="M569 30L609 51H695L760 116 797 275 M760 116L802 76 870 32"/>
-              <text x="29" y="232">2F</text><text x="729" y="56">E2</text>
-              <circle r="13" cx="870" cy="32"/>
-            </svg><button type="button" data-view="20" aria-pressed="false" aria-controls="junction-photo" aria-label="20 · Gallery 6" style="left:64.38%;top:55.16%">20<span>Gallery 6</span></button><button type="button" data-view="22" aria-pressed="true" aria-controls="junction-photo" aria-label="22 · Junction" style="left:62.40%;top:9.55%">22<span>Junction</span></button><button type="button" data-view="26" aria-pressed="false" aria-controls="junction-photo" aria-label="26 · Gallery 7" style="left:26.46%;top:31.85%">26<span>Gallery 7</span></button><button type="button" data-view="24" aria-pressed="false" aria-controls="junction-photo" aria-label="24 · Studio" style="left:86.15%;top:40.76%">24<span>Studio</span></button>
+              <path class="cy-line cy-branch" d="M569 30L609 51H647"/>
+              <text x="29" y="232">2F</text>
+              <circle r="13" cx="647" cy="51"/>
+            </svg><button type="button" data-view="20" aria-pressed="false" aria-controls="junction-photo" aria-label="20 · Gallery 6" style="left:64.38%;top:55.16%">20<span>Gallery 6</span></button><button type="button" data-view="22" aria-pressed="true" aria-controls="junction-photo" aria-label="22 · Junction" style="left:62.40%;top:9.55%">22<span>Junction</span></button><button type="button" data-view="26" aria-pressed="false" aria-controls="junction-photo" aria-label="26 · Gallery 7" style="left:26.46%;top:31.85%">26<span>Gallery 7</span></button>
           </div>
-          <figcaption class="cy-key"><span>Visitor route</span><span>Service route</span></figcaption>
+          <figcaption class="cy-key"><span>Visitor route</span><span>Studio door</span></figcaption>
         </figure>
-        <div id="junction-photo" aria-live="polite"><figure class="level-plate" data-shot="20" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/20.webp"><img src="/assets/prototypes/museum-structure/captures/20.webp" alt="Gallery 6" loading="lazy" width="553" height="429"></a><figcaption>UE5 view 20 · Gallery 6 · Players can see the next objective through the opening in the wall.</figcaption></figure><figure class="level-plate" data-shot="22"><a class="zoom" href="/assets/prototypes/museum-structure/captures/22.webp"><img src="/assets/prototypes/museum-structure/captures/22.webp" alt="Junction" loading="lazy" width="1577" height="985"></a><figcaption>UE5 view 22 · Junction · The visitor route continues to Gallery 7. At night, players can also turn toward the studio.</figcaption></figure><figure class="level-plate" data-shot="26" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/26.webp"><img src="/assets/prototypes/museum-structure/captures/26.webp" alt="Gallery 7" loading="lazy" width="2614" height="1633"></a><figcaption>UE5 view 26 · Gallery 7 · Guards are easy to avoid here, but the route ahead leads directly into the line of sight of the guard in Gallery 8.</figcaption></figure><figure class="level-plate" data-shot="24" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/24.webp"><img src="/assets/prototypes/museum-structure/captures/24.webp" alt="Studio" loading="lazy" width="707" height="502"></a><figcaption>UE5 view 24 · Studio · Players can enter the offices, go upstairs to the storeroom or take E2 down to the loading bay.</figcaption></figure></div>
+        <div id="junction-photo" aria-live="polite"><figure class="level-plate" data-shot="20" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/20.webp"><img src="/assets/prototypes/museum-structure/captures/20.webp" alt="Gallery 6" loading="lazy" width="553" height="429"></a><figcaption>UE5 view 20 · Gallery 6 · I aligned the opening with the next destination so players could orient themselves before the turn.</figcaption></figure><figure class="level-plate" data-shot="22"><a class="zoom" href="/assets/prototypes/museum-structure/captures/22.webp"><img src="/assets/prototypes/museum-structure/captures/22.webp" alt="Junction" loading="lazy" width="1577" height="985"></a><figcaption>UE5 view 22 · Junction · I placed the studio door on the tour so every visitor can notice it without taking a detour.</figcaption></figure><figure class="level-plate" data-shot="26" hidden><a class="zoom" href="/assets/prototypes/museum-structure/captures/26.webp"><img src="/assets/prototypes/museum-structure/captures/26.webp" alt="Gallery 7" loading="lazy" width="2614" height="1633"></a><figcaption>UE5 view 26 · Gallery 7 · Keeping the next gallery in view lets players pick up the tour after noticing the studio.</figcaption></figure></div>
       </div>
-      <div class="cy-picks" role="group" aria-label="Second-floor viewpoints"><button type="button" data-view="20" aria-pressed="false" aria-controls="junction-photo"><span>20</span> Gallery 6</button><button type="button" data-view="22" aria-pressed="true" aria-controls="junction-photo"><span>22</span> Junction</button><button type="button" data-view="26" aria-pressed="false" aria-controls="junction-photo"><span>26</span> Gallery 7</button><button type="button" data-view="24" aria-pressed="false" aria-controls="junction-photo"><span>24</span> Studio</button></div>
+      <div class="cy-picks" role="group" aria-label="Second-floor viewpoints"><button type="button" data-view="20" aria-pressed="false" aria-controls="junction-photo"><span>20</span> Gallery 6</button><button type="button" data-view="22" aria-pressed="true" aria-controls="junction-photo"><span>22</span> Junction</button><button type="button" data-view="26" aria-pressed="false" aria-controls="junction-photo"><span>26</span> Gallery 7</button></div>
     </div>
-    <div class="cy-evidence"><div class="cy-board" data-guide="route" data-choice="gallery">
-      <div class="cy-picks" role="group" aria-label="Second-floor routes"><button type="button" data-path="gallery" aria-pressed="true" aria-controls="cy-junction-gallery">Visitor route</button><button type="button" data-path="studio" aria-pressed="false" aria-controls="cy-junction-studio">Service route</button></div>
-      <div class="cy-scenes" aria-live="polite"><div id="cy-junction-gallery" data-scene="gallery" data-from="135" data-to="155"><h4>2F Gallery 6 → Junction → Gallery 7</h4><figure class="cy-clip">
-      <button type="button" data-start="135" data-end="155" aria-label="Play footage · Following the balcony to Gallery 7.">
-        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/26.webp" alt="Visitor route" width="2614" height="1633">
+    <div class="cy-board" data-guide="route" data-choice="gallery">
+      <div class="cy-scenes" aria-live="polite"><div id="cy-junction-gallery" data-scene="gallery" data-from="135" data-to="155"><h4>2F Galleries 6 and 7</h4><figure class="cy-clip">
+      <button type="button" data-start="135" data-end="155" aria-label="Play footage · Views before and after the junction.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/26.webp" alt="2F Galleries 6 and 7" width="2614" height="1633">
         <span>Play footage</span>
       </button>
-      <figcaption><time>02:15–02:35</time> Following the balcony to Gallery 7.</figcaption>
-    </figure></div><div id="cy-junction-studio" data-scene="studio" data-from="237.55" data-to="260" hidden><h4>2F Gallery 8 → Junction → Studio</h4><figure class="rv-evidence-film" id="city-footage"><video controls playsinline preload="none" poster="/assets/review/city-blockout-poster.webp" aria-label="Service route · The corridor from Gallery 8 to the studio." src="/assets/review/city-blockout.mp4"></video><figcaption>Service route · The corridor from Gallery 8 to the studio.</figcaption></figure></div></div>
-    </div></div></section><section class="article-section level-chapter" id="process"><h2><span class="case-chapter-no">05</span>Infiltration routes</h2><p class="level-lead">I made the daytime tour the golden path for the first infiltration. The entrance players choose at night determines which challenge they face first.</p>
-    <h3 class="cy-spoken">Three entrances</h3>
-    <div class="cy-comparison">
-      <table>
-        <thead><tr><th scope="col">Entry point</th><th scope="col">First objective</th><th scope="col">Route details</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Main entrance</th><td>1F Gallery 3</td><td>Players practice crouching and moving between cover in familiar galleries before reaching areas with more guards.</td></tr>
-          <tr data-guide="392.5"><th scope="row">Loading bay</th><td>2F Studio</td><td>E2 bypasses the first galleries but takes players straight into a staff area with more guards and cameras.</td></tr>
-          <tr data-guide="325"><th scope="row">Tunnel</th><td>3F Vault</td><td>E1 takes players to the landing outside the third-floor vault. On this route, the toughest stealth encounter comes first.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div id="routes"><div class="cy-board" data-guide="route" data-choice="service">
-      <div class="cy-picks" role="group" aria-label="Entrance route"><button type="button" data-path="front" aria-pressed="false" aria-controls="cy-entry-front">Main entrance</button><button type="button" data-path="service" aria-pressed="true" aria-controls="cy-entry-service">Loading bay</button><button type="button" data-path="vault" aria-pressed="false" aria-controls="cy-entry-vault">Tunnel</button></div>
-      <div class="cy-scenes" aria-live="polite"><div id="cy-entry-front" data-scene="front" data-from="56" data-to="103" hidden><h4>1F main entrance → Gallery 3</h4><figure class="cy-clip">
-      <button type="button" data-start="56" data-end="103" aria-label="Play footage · Cover placement between the lobby and Gallery 3.">
-        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/08.webp" alt="Main entrance" width="590" height="522">
-        <span>Play footage</span>
-      </button>
-      <figcaption><time>00:56–01:43</time> Cover placement between the lobby and Gallery 3.</figcaption>
-    </figure></div><div id="cy-entry-service" data-scene="service" data-from="385" data-to="395"><h4><span class="cy-forward">1F loading bay → E2 → 2F studio</span><span class="cy-backward">2F studio → E2 → 1F loading bay</span></h4><figure class="cy-clip">
-      <button type="button" data-start="385" data-end="395" aria-label="Play footage · Taking E2 from the studio down to the loading bay.">
-        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/15.webp" alt="Loading bay" width="577" height="450">
-        <span>Play footage</span>
-      </button>
-      <figcaption><time>06:25–06:35</time> Taking E2 from the studio down to the loading bay.</figcaption>
-    </figure></div><div id="cy-entry-vault" data-scene="vault" data-from="344" data-to="371" hidden><h4>B1 tunnel → E1 → 3F vault landing</h4><figure class="cy-clip">
-      <button type="button" data-start="344" data-end="371" aria-label="Play footage · Taking E1 from the tunnel to the landing outside the third-floor vault.">
-        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/37.webp" alt="Tunnel" width="281" height="158">
-        <span>Play footage</span>
-      </button>
-      <figcaption><time>05:44–06:11</time> Taking E1 from the tunnel to the landing outside the third-floor vault.</figcaption>
+      <figcaption><time>02:15–02:35</time> Views before and after the junction.</figcaption>
     </figure></div></div>
-    </div></div>
-    <div class="level-subhead">
-      <h3>Collecting contaminated objects</h3>
-      <p class="cy-site" data-guide="62"><strong>Lobby</strong> I placed six lights in the lobby. One goes out each time the player collects an object, so the remaining lights show how many are left in the museum.</p>
-      <p class="cy-site" data-guide="100"><strong>Gallery 3</strong> I placed the first object on the main route in Gallery 3, where players can collect it with little risk of being spotted.</p>
+    </div></section><section class="article-section level-chapter" id="process"><h2><span class="case-chapter-no">05</span>Stealth and collection</h2><p class="level-lead">Players can leave with any four of the six contaminated objects. I put the first stealth encounters along the visitor route so players coming through the main entrance can concentrate on the guards without also having to find their way.</p>
+    <div class="cy-example">
+      <b>One possible collection order</b>
+      <ol><li>Gallery 3</li><li>Gallery 5</li><li>Main hall</li><li>Gallery 8</li></ol>
     </div>
     <div class="level-subhead">
-      <h3>Guard positions and sightlines</h3>
-      <p>I marked guard positions with mannequins in the blockout to compare the ways players could approach each exhibit.</p>
+      <h3>Display cases as cover</h3>
+      <p>By day, players approach the cases to look at exhibits. At night, the same cases provide cover. I introduced crouching and moving between cover here so players could put their memory of the layout to use.</p>
+      <p class="cy-site" data-guide="100"><strong>Gallery 3</strong> I left the first pickup lightly guarded so players can take their time learning to collect an object. Each pickup turns off one light in the lobby. The drawback is that players who use a different entrance may never see this feedback.</p>
+    </div>
+    <div class="cy-board" data-guide="route" data-choice="front">
+      <div class="cy-scenes" aria-live="polite"><div id="cy-entry-front" data-scene="front" data-from="56" data-to="103"><h4>1F Main entrance and Gallery 3</h4><figure class="cy-clip">
+      <button type="button" data-start="56" data-end="103" aria-label="Play footage · Display cases between the lobby and Gallery 3.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/08.webp" alt="1F Main entrance and Gallery 3" width="590" height="522">
+        <span>Play footage</span>
+      </button>
+      <figcaption><time>00:56–01:43</time> Display cases between the lobby and Gallery 3.</figcaption>
+    </figure></div></div>
+    </div>
+    <div class="level-subhead">
+      <h3>Guard placement</h3>
+      <p>Gallery 4 introduces cameras. For the mezzanine and Gallery 5, I used mannequins in the blockout to compare how many directions players would need to watch at once.</p>
     </div>
     <div class="level-triptych cy-encounters">
-      <div data-guide="113"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/11.webp"><img src="/assets/prototypes/museum-structure/captures/11.webp" alt="Mezzanine · A lone guard gives players room to practice approaching from behind." loading="lazy" decoding="async" width="575" height="446"></a><figcaption>Mezzanine · A lone guard gives players room to practice approaching from behind.</figcaption></figure></div>
-      <div data-guide="119"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/18.webp"><img src="/assets/prototypes/museum-structure/captures/18.webp" alt="Gallery 5 · I placed the exhibit between several guards. Players who slip behind one guard can still be seen by another." loading="lazy" decoding="async" width="775" height="604"></a><figcaption>Gallery 5 · I placed the exhibit between several guards. Players who slip behind one guard can still be seen by another.</figcaption></figure></div>
-      <div data-guide="232"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/27.webp"><img src="/assets/prototypes/museum-structure/captures/27.webp" alt="Gallery 8 · The guard faces the approach from Gallery 7." loading="lazy" decoding="async" width="2214" height="1383"></a><figcaption>Gallery 8 · The guard faces the approach from Gallery 7.</figcaption></figure></div>
+      <div data-guide="113"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/11.webp"><img src="/assets/prototypes/museum-structure/captures/11.webp" alt="Mezzanine · A single guard gives players time to observe and choose when to approach." loading="lazy" decoding="async" width="575" height="446"></a><figcaption>Mezzanine · A single guard gives players time to observe and choose when to approach.</figcaption></figure></div>
+      <div data-guide="119"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/18.webp"><img src="/assets/prototypes/museum-structure/captures/18.webp" alt="Gallery 5 · I placed the object between several guards. A spot that offers cover from one direction may still leave the player visible from another." loading="lazy" decoding="async" width="775" height="604"></a><figcaption>Gallery 5 · I placed the object between several guards. A spot that offers cover from one direction may still leave the player visible from another.</figcaption></figure></div>
     </div>
     <div class="level-subhead">
-      <h3>Shortcut to Gallery 8</h3>
-      <p class="cy-site" data-guide="93"><strong>1F Restroom</strong> Players pass the restroom on the daytime tour and learn where it is.</p>
-      <p class="cy-site" data-guide="163"><strong>Shortcut</strong> Players discover a passage to the restroom while exploring the second floor. On a return visit, they can enter through the restroom and come out behind the display in Gallery 8.</p>
+      <h3>The shortcut to Gallery 8</h3>
+      <p>The visitor route takes players to the first two objects. At Gallery 8 I wanted them to consider leaving an object in sight and looking for another approach.</p>
+    </div>
+    <div class="level-triptych cy-encounters">
+      <div data-guide="232"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/27.webp"><img src="/assets/prototypes/museum-structure/captures/27.webp" alt="Gallery 8 · I positioned the guard facing Gallery 7. The doorway gives players a clear view of the display and the guard a clear view of the doorway." loading="lazy" decoding="async" width="2214" height="1383"></a><figcaption>Gallery 8 · I positioned the guard facing Gallery 7. The doorway gives players a clear view of the display and the guard a clear view of the doorway.</figcaption></figure></div>
+    </div>
+    <div class="cy-turn">
+      <p class="cy-site" data-guide="163"><strong>Shortcut</strong> I connected the upper passage to the first-floor restroom. Recognizing where they land gives players a chance to work out how the floors connect. On a later visit, they can use the same connection to approach Gallery 8 from behind.</p>
     </div>
     <div class="cy-board" data-guide="route" data-choice="shortcut">
-      
       <div class="cy-scenes" aria-live="polite"><div id="cy-shortcut-shortcut" data-scene="shortcut" data-from="163" data-to="181"><h4>2F Gallery 8 → 1F restroom</h4><figure class="cy-clip">
-      <button type="button" data-start="163" data-end="181" aria-label="Play footage · Dropping through the opening on 2F into the restroom on 1F.">
+      <button type="button" data-start="163" data-end="181" aria-label="Play footage · The opening leads down to the first-floor restroom.">
         <img loading="lazy" src="/assets/prototypes/museum-structure/captures/30.webp" alt="2F Gallery 8 → 1F restroom" width="771" height="602">
         <span>Play footage</span>
       </button>
-      <figcaption><time>02:43–03:01</time> Dropping through the opening on 2F into the restroom on 1F.</figcaption>
+      <figcaption><time>02:43–03:01</time> The opening leads down to the first-floor restroom.</figcaption>
     </figure></div></div>
     </div>
-    <div class="level-subhead"><h3>Main hall and storeroom</h3></div>
+    <div class="level-subhead">
+      <h3>The main hall and spiral stairs</h3>
+      <p>I put another object on the lower floor so the detour itself could advance the mission. The spiral stairs reconnect that detour to the upper galleries.</p>
+    </div>
     <div class="level-triptych cy-encounters">
-      <div data-guide="202"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/14.webp"><img src="/assets/prototypes/museum-structure/captures/14.webp" alt="Main hall · Guards can see the central display from several directions. After taking the object, players can exit to the east or head north to the loading bay." loading="lazy" decoding="async" width="645" height="505"></a><figcaption>Main hall · Guards can see the central display from several directions. After taking the object, players can exit to the east or head north to the loading bay.</figcaption></figure></div>
-      <div data-guide="280"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/32.webp"><img src="/assets/prototypes/museum-structure/captures/32.webp" alt="Storeroom · I placed a guard on each side of the long central barrier. After slipping past the first guard, players still have to avoid the one at the vault door." loading="lazy" decoding="async" width="553" height="423"></a><figcaption>Storeroom · I placed a guard on each side of the long central barrier. After slipping past the first guard, players still have to avoid the one at the vault door.</figcaption></figure></div>
+      <div data-guide="202"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/14.webp"><img src="/assets/prototypes/museum-structure/captures/14.webp" alt="Main hall · I put the display in the center, visible from several directions. I wanted players to plan both their approach and their way out before leaving cover." loading="lazy" decoding="async" width="645" height="505"></a><figcaption>Main hall · I put the display in the center, visible from several directions. I wanted players to plan both their approach and their way out before leaving cover.</figcaption></figure></div>
+      <div><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/12.webp"><img src="/assets/prototypes/museum-structure/captures/12.webp" alt="Spiral stairs · The stairs offer another approach to Gallery 8. I wanted players to recognize a new way to reach the object they left behind." loading="lazy" decoding="async" width="502" height="392"></a><figcaption>Spiral stairs · The stairs offer another approach to Gallery 8. I wanted players to recognize a new way to reach the object they left behind.</figcaption></figure></div>
+    </div>
+    <p class="cy-decision">On this route, Gallery 8 gives players their fourth object. They can go back to school to purify the collection. The studio they couldn’t enter during the day is still at the other end of the corridor.</p></section><section class="article-section level-chapter" id="escape"><h2><span class="case-chapter-no">06</span>Escape and re-entry</h2><p class="level-lead">I originally required all six objects. Even with a different entrance, players would still have to cover most of the museum in one visit. Lowering the requirement to four lets them decide which rooms are worth a detour and which to save for later.</p>
+    <div class="cy-pair cy-thresholds">
+      <div><b>4 / 6</b><strong>Ready to leave</strong>
+        <p>Players can leave with four or five objects and complete the mission by purifying them at school.</p></div>
+      <div><b>6 / 6</b><strong>Museum-wide alert</strong>
+        <p>Only collecting all six starts a chase. I made this an optional challenge for players who know the layout well.</p></div>
+    </div>
+    <div class="level-subhead" id="museum-service">
+      <h3>The studio and freight lift</h3>
+      <p class="cy-site" data-guide="255"><strong>Studio</strong> On this route, the object behind the staff door would be the fifth. I wanted to see whether curiosity about the room would draw players back once they had enough to leave.</p>
+    </div>
+    <div class="cy-board" data-guide="route" data-choice="studio">
+      <div class="cy-scenes" aria-live="polite"><div id="cy-junction-studio" data-scene="studio" data-from="237.55" data-to="260"><h4>2F Gallery 8 and the studio</h4><figure class="rv-evidence-film" id="city-footage"><video controls playsinline preload="none" poster="/assets/review/city-blockout-poster.webp" aria-label="The corridor connects Gallery 8 to the studio door seen on the tour." src="/assets/review/city-blockout.mp4"></video><figcaption>The corridor connects Gallery 8 to the studio door seen on the tour.</figcaption></figure></div></div>
+    </div>
+    <div class="cy-turn">
+      <p class="cy-site" data-guide="392.5"><strong>Loading bay</strong> Staff need to move exhibits between the loading bay and the studio. I connected the two with freight lift E2 so players who explore beyond the fourth pickup can discover a shorter way out. On a return visit, the studio can be their first stop.</p>
+    </div>
+    <div class="cy-board" data-guide="route" data-choice="service-return">
+      <div class="cy-scenes" aria-live="polite"><div id="cy-entry-service" data-scene="service-return" data-from="385" data-to="395"><h4>2F Studio → E2 → 1F loading bay</h4><figure class="cy-clip">
+      <button type="button" data-start="385" data-end="395" aria-label="Play footage · The freight lift connects the staff wing to the loading bay.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/15.webp" alt="2F Studio → E2 → 1F loading bay" width="577" height="450">
+        <span>Play footage</span>
+      </button>
+      <figcaption><time>06:25–06:35</time> The freight lift connects the staff wing to the loading bay.</figcaption>
+    </figure></div></div>
+    </div>
+    <div class="level-subhead">
+      <h3>The storeroom and vault</h3>
+      <p>Players can also continue upstairs from the studio. I put the hardest object to reach in the vault and a direct exit beside it. I wanted the location of the exit to influence which object players save for last.</p>
+    </div>
+    <div class="level-triptych cy-encounters">
+      <div data-guide="280"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/32.webp"><img src="/assets/prototypes/museum-structure/captures/32.webp" alt="Storeroom · I put a guard on either side of the long central barrier. Players have to consider who will see them when they reach the far end." loading="lazy" decoding="async" width="553" height="423"></a><figcaption>Storeroom · I put a guard on either side of the long central barrier. Players have to consider who will see them when they reach the far end.</figcaption></figure></div>
+    </div>
+    <div class="cy-turn">
+      <p class="cy-site" data-guide="310"><strong>Vault</strong> I wanted experienced players to choose an exit before deciding on their final pickup. If they save the vault for sixth, the exit is within reach as soon as the alert starts.</p>
+    </div>
+    <div class="level-subhead">
+      <h3>The tunnel and E1 platform</h3>
+      <p class="cy-site" data-guide="316"><strong>E1 shaft</strong> The shaft links the third floor directly to the tunnel. Players who remember this connection can leave without repeating the storeroom encounter during the chase.</p>
+      <p class="cy-site" data-guide="325"><strong>Tunnel</strong> Riding E1 up from the tunnel puts the vault first. Taking that object first won’t set off the alert, so the challenge in the same room shifts from getting out to getting in.</p>
+    </div>
+    <div class="cy-exit" id="escape-route"><div class="cy-board" data-guide="route" data-choice="escape"><div class="cy-picks" role="group" aria-label="E1 direction"><button type="button" data-path="escape" aria-pressed="true" aria-controls="cy-exit-escape">Exit · Down</button><button type="button" data-path="vault" aria-pressed="false" aria-controls="cy-exit-vault">Return · Up</button></div>
+      <div class="cy-scenes" aria-live="polite"><div id="cy-exit-escape" data-scene="escape" data-from="310" data-to="339"><h4>3F Vault → E1 → B1 tunnel</h4><figure class="cy-clip">
+      <button type="button" data-start="310" data-end="339" aria-label="Play footage · The shaft beside the vault leads straight to the tunnel.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/35.webp" alt="3F Vault → E1 → B1 tunnel" width="484" height="272">
+        <span>Play footage</span>
+      </button>
+      <figcaption><time>05:10–05:39</time> The shaft beside the vault leads straight to the tunnel.</figcaption>
+    </figure></div><div id="cy-exit-vault" data-scene="vault" data-from="344" data-to="371" hidden><h4>B1 Tunnel → E1 → 3F vault landing</h4><figure class="cy-clip">
+      <button type="button" data-start="344" data-end="371" aria-label="Play footage · The platform rises to the landing outside the vault.">
+        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/37.webp" alt="B1 Tunnel → E1 → 3F vault landing" width="281" height="158">
+        <span>Play footage</span>
+      </button>
+      <figcaption><time>05:44–06:11</time> The platform rises to the landing outside the vault.</figcaption>
+    </figure></div></div>
+    </div></div>
+    <div class="level-subhead">
+      <h3>Underground parking</h3>
+      <p class="cy-site" data-guide="421"><strong>Parking</strong> Cross aisles connect the parking bays to the south side. Players who take the northeast stairs still have an underground way out even if they missed the shaft.</p>
+      <p class="cy-site" data-guide="432"><strong>E3 landing</strong> E3 leads to the outdoor platform on the first floor. The southwest stairs lead back to the plaza. I wanted players to use familiar landmarks to decide where they would emerge in the district.</p>
+    </div>
+    <div class="level-subhead" id="routes">
+      <h3>Choosing an entrance on a return visit</h3>
+      <p>I placed each entrance near a different object. Choosing an entrance lets players decide which challenge to take on first and which galleries to skip.</p>
+    </div>
+    <div class="cy-comparison" data-guide="front">
+      <table>
+        <thead><tr><th scope="col">Entrance</th><th scope="col">Nearby target</th><th scope="col">Opening challenge</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><button type="button" data-entry="front" aria-pressed="true">Main entrance</button></th><td>1F Gallery 3</td><td>Practice stealth along the familiar visitor route.</td></tr>
+          <tr><th scope="row"><button type="button" data-entry="service" aria-pressed="false">Loading bay</button></th><td>2F Studio</td><td>Skip the early galleries and start in the staff wing.</td></tr>
+          <tr><th scope="row"><button type="button" data-entry="vault" aria-pressed="false">Tunnel</button></th><td>3F Vault</td><td>Take on the most demanding encounter first.</td></tr>
+        </tbody>
+      </table>
     </div>
     <div id="museum-model" class="cy-model-links">
-      <b>UE5 screenshots · 40 views</b>
-      <div><button type="button" data-city-shot="2" aria-haspopup="dialog">Lobby</button><button type="button" data-city-shot="15" aria-haspopup="dialog">Loading bay</button><button type="button" data-city-shot="24" aria-haspopup="dialog">Studio</button><button type="button" data-city-shot="35" aria-haspopup="dialog">E1 shaft</button>
+      <b>UE5 blockout · 40 views</b>
+      <div><button type="button" data-city-shot="2" aria-haspopup="dialog">Lobby</button><button type="button" data-city-shot="15" aria-haspopup="dialog">Loading bay</button><button type="button" data-city-shot="24" aria-haspopup="dialog">Conservation</button><button type="button" data-city-shot="35" aria-haspopup="dialog">E1 shaft</button>
         <button type="button" data-city-shot="gold" aria-haspopup="dialog">Second-floor tour</button>
       </div>
     </div>
@@ -296,37 +361,5 @@
       <div><strong id="cy-view-title">Museum · 3D tour</strong>
       <button type="button" class="museum-close" autofocus>Close ×</button></div>
       <div class="museum-stage"></div>
-    </dialog></section><section class="article-section level-chapter" id="escape"><h2><span class="case-chapter-no">06</span>Extraction and re-entry</h2><p class="level-lead">Collecting all six objects is an optional challenge for players who know the museum. They can choose an exit first and decide which object to collect last.</p>
-    <div class="cy-pair cy-thresholds">
-      <div><b>4 / 6</b><strong>Ready to leave</strong>
-        <p>Players can leave with four or five contaminated objects and return to school to purify them.</p></div>
-      <div><b>6 / 6</b><strong>Museum-wide alert</strong>
-        <p>Only the sixth object triggers a museum-wide alert and a chase. More guards cover the main exit, and reinforcements close in from the lobby and the staff area.</p></div>
-    </div>
-    <div class="level-subhead">
-      <h3>E1 · Tunnel and vault landing</h3>
-      <p class="cy-site" data-guide="310"><strong>Vault</strong> I placed the most heavily guarded object beside the shaft. Players who take it last can drop down the shaft as soon as the alert starts and bypass the storeroom.</p>
-      <p class="cy-site" data-guide="316"><strong>E1 shaft</strong> Players can drop to B1 to avoid the main exit. On a return visit, they can enter via the underground ramp and ride E1 to the landing outside the vault on 3F.</p>
-    </div>
-    <div class="cy-exit" id="escape-route"><div class="cy-board" data-guide="route" data-choice="escape">
-      <div class="cy-picks" role="group" aria-label="E1 direction"><button type="button" data-path="escape" aria-pressed="true" aria-controls="cy-exit-escape">Exit via E1</button><button type="button" data-path="vault" aria-pressed="false" aria-controls="cy-exit-vault">Return via E1</button></div>
-      <div class="cy-scenes" aria-live="polite"><div id="cy-exit-escape" data-scene="escape" data-from="310" data-to="339"><h4>3F vault → E1 → B1 tunnel</h4><figure class="cy-clip">
-      <button type="button" data-start="310" data-end="339" aria-label="Play footage · Descending the E1 shaft to B1 and leaving via the tunnel ramp.">
-        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/35.webp" alt="Exit via E1" width="484" height="272">
-        <span>Play footage</span>
-      </button>
-      <figcaption><time>05:10–05:39</time> Descending the E1 shaft to B1 and leaving via the tunnel ramp.</figcaption>
-    </figure></div><div id="cy-exit-vault" data-scene="vault" data-from="344" data-to="371" hidden><h4>B1 tunnel → E1 → 3F vault landing</h4><figure class="cy-clip">
-      <button type="button" data-start="344" data-end="371" aria-label="Play footage · Taking E1 from the tunnel to the landing outside the third-floor vault.">
-        <img loading="lazy" src="/assets/prototypes/museum-structure/captures/37.webp" alt="Return via E1" width="281" height="158">
-        <span>Play footage</span>
-      </button>
-      <figcaption><time>05:44–06:11</time> Taking E1 from the tunnel to the landing outside the third-floor vault.</figcaption>
-    </figure></div></div>
-    </div></div>
-    <div class="level-subhead"><h3>Parking garage exits</h3></div>
-    <div class="level-triptych cy-encounters">
-      <div data-guide="421"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/38.webp"><img src="/assets/prototypes/museum-structure/captures/38.webp" alt="Parking · I connected the parking bays with cross aisles so players can descend the northeast stairs to B1 and cross the garage to the southern exits." loading="lazy" decoding="async" width="323" height="182"></a><figcaption>Parking · I connected the parking bays with cross aisles so players can descend the northeast stairs to B1 and cross the garage to the southern exits.</figcaption></figure></div>
-      <div data-guide="432"><figure class="level-plate"><a class="zoom" href="/assets/prototypes/museum-structure/captures/40.webp"><img src="/assets/prototypes/museum-structure/captures/40.webp" alt="E3 landing · E3 leads to the outdoor platform on 1F. Players who continue west can take the southwest stairs to the museum plaza." loading="lazy" decoding="async" width="323" height="182"></a><figcaption>E3 landing · E3 leads to the outdoor platform on 1F. Players who continue west can take the southwest stairs to the museum plaza.</figcaption></figure></div>
-    </div>
-    <p class="cy-credits">I used UE5, Blockout Tools and Game Animation Sample. The day–night cycle, object collection, guard detection, chases and purification are still at the design stage. I used AI to brainstorm early ideas, research dimensions and organize references.</p></section></div></div></article></div></main><footer class="rv-foot"><div class="shell"><a href="/">Klein Yang</a><span>Game Design Portfolio</span><a href="#main">Back to top ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="Image viewer"><button type="button" data-close aria-label="Close">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="Zoom in"><img alt=""></button></div></dialog></body></html>
+    </dialog>
+    <p class="cy-credits">The UE5 blockout shows the layout and routes. The day and night cycle, collection, guard detection, chases and purification are design concepts. I used Blockout Tools and Game Animation Sample, with AI assistance for early ideas, scale references and organizing research.</p></section></div></div></article></div></main><footer class="rv-foot"><div class="shell"><a href="/">Klein Yang</a><span>Game Design Portfolio</span><a href="#main">Back to top ↑</a></div></footer><dialog class="lightbox" data-single-image aria-label="Image viewer"><button type="button" data-close aria-label="Close">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="Zoom in"><img alt=""></button></div></dialog></body></html>

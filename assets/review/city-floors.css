@@ -102,18 +102,16 @@ html[lang^=zh] .cf-map-only .cf-stage {background-image:url('/assets/prototypes/
 }
 .cf-now select option {color:var(--ink);background:var(--paper)}
 
-.cf-walk [data-follow] {font-size:.83rem;margin-left:auto}
+.cf-focus button {font-size:.83rem}
+.cf-walk [data-follow] {margin-left:auto}
+.cf-focus [data-city-shot] {background:var(--link-ink);color:var(--paper);border-color:var(--link-ink)}
+.cf-focus [data-city-shot]:focus-visible {outline-color:var(--ink);outline-offset:2px}
+.cf-expanded [data-city-shot] {display:none}
 .cy-copy [data-located] {
   box-shadow:inset 3px 0 var(--link-ink);
   background:var(--tint);padding-inline:.7rem;
 }
 .city-layout #junction-photo figcaption[data-located] {padding-block:.38rem;font-size:.98rem;color:var(--ink)}
-@container city (max-width:570px) {
-  /* Keep the selected comparison row next to its video on a narrow screen. */
-  .cy-comparison tbody:has([data-located]) {display:flex;flex-direction:column}
-  .cy-comparison tbody tr[data-located] {order:1}
-  .cy-comparison:has([data-located]) {margin-bottom:.6rem}
-}
 .city-layout .cy-copy .cy-encounters .level-plate:has(video) {grid-template-columns:1fr;gap:.5rem}
 .city-layout .cy-copy .cy-encounters video {width:100%;aspect-ratio:8/5;background:#0e201d}
 .city-layout .cy-copy .cy-encounters .level-plate:has(video) figcaption {grid-row:1}
@@ -141,6 +139,10 @@ html:has(.cf-expanded) {overflow:hidden}
   .cf-tools button {min-height:32px;font-size:.79rem}
   .cf-switch button {min-height:33px;font-size:.77rem;padding:.25rem .1rem}
 
+}
+@container guide (max-width:310px) {
+  .cf-focus {flex-wrap:wrap}
+  .cf-focus [data-city-shot] {flex-basis:100%}
 }
 @container city (max-width:445px) {
   .cf-key {order:1;flex-basis:100%}

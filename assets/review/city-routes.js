@@ -211,7 +211,6 @@
   function stop(notify=true) {
     if (!player.isConnected) return;
     player.pause();
-    board?.removeAttribute('data-reverse');
     if (source) source.hidden = false;
     regional.remove();
     player.remove();
@@ -227,7 +226,6 @@
   function mountClip(button,start=button.dataset.start) {
     source = button;
     board = button.closest('.cy-board');
-    if (board?.dataset.choice === 'service') board.dataset.reverse = '';
     button.hidden = true;
     button.after(player);
     player.setAttribute('aria-label',button.getAttribute('aria-label') || button.querySelector('img').alt);
@@ -295,7 +293,9 @@
     control.onclick = () => {
       const shot = control.dataset.cityShot;
       const url = new URL('/assets/prototypes/museum-structure/index.html',location.href);
-      url.search = new URLSearchParams({lang:t('zh','en'),v:'7',embed:'1', [shot==='gold'?'tour':'photo']:shot});
+      url.search = new URLSearchParams({lang:t('zh','en'),v:'7',embed:'1'});
+      if (shot) url.searchParams.set(shot==='gold'?'tour':'photo',shot);
+      for (const video of document.querySelectorAll('.cy-field video')) video.pause();
       const frame = document.createElement('iframe');
       frame.title = document.getElementById('cy-view-title').textContent;
       frame.src = url.href;
