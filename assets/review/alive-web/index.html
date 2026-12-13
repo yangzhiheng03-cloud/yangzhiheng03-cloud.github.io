@@ -19,7 +19,7 @@
   <button hidden onclick="location.reload()"></button>
 </section>
 <script>
-  const zh = window.parent !== window && document.referrer.startsWith(location.origin + '/projects/');
+  const zh = new URLSearchParams(location.search).get('lang') !== 'en';
   const canvas = document.querySelector('canvas');
   const bar = document.querySelector('progress');
   const statusLine = document.querySelector('[role="status"]');
@@ -39,7 +39,7 @@
 <script>
   if (typeof createUnityInstance === 'function') {
     createUnityInstance(canvas, {
-      dataUrl:'Build/alive-web.data.unityweb',
+      dataUrl: zh ? 'Build/alive-web.data.unityweb' : 'Build/alive-en.data.unityweb',
       frameworkUrl:'Build/alive-web.framework.js.unityweb',
       codeUrl:'Build/alive-web.wasm.unityweb',
       companyName:'DefaultCompany', productName:'EverythingIsAlive', productVersion:'1.0',
