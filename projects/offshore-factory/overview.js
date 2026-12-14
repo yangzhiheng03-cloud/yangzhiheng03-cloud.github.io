@@ -32,7 +32,7 @@ export function mountMap(reader, beats, en, choose) {
       </div>
     </div>
     <div class="deck-field"><div class="deck-surface"></div></div>
-    <div class="deck-caption"><span></span><small>${t('拖动旋转','Drag to rotate')}</small></div>`;
+    <div class="deck-caption"><span></span><small>${t('点编号定位 · 拖动旋转','Select a pin · Drag to rotate')}</small></div>`;
   const dialog = document.createElement('dialog');
   dialog.className = 'deck-dialog';
   dialog.setAttribute('aria-label', title);
@@ -49,7 +49,7 @@ export function mountMap(reader, beats, en, choose) {
   function hint(pin) {
     const selected = pin || (current && (layer==='all' || current.classList.contains(layer)) ? current : null);
     caption.textContent = selected ? selected.getAttribute('aria-label') :
-      t('点选编号，查看该处的设计与实况。','Select a number to see the design and gameplay.');
+      t('点选编号查看设计与实况','Select a number to see the design and gameplay.');
   }
   const pins = beats.map((beat, i) => {
     const n = beat.dataset.id;
@@ -81,8 +81,8 @@ export function mountMap(reader, beats, en, choose) {
   }
   for (const tab of tabs) tab.onclick = () => setLayer(tab.dataset.layer);
   const [minus,plus,reset] = view.querySelectorAll('.deck-tools button');
-  minus.onclick = () => scene.zoom(.8);
-  plus.onclick = () => scene.zoom(1.25);
+  minus.onclick = () => scene?.zoom(.8);
+  plus.onclick = () => scene?.zoom(1.25);
   reset.onclick = () => setLayer(layer);
 
   function expand() {
@@ -100,7 +100,7 @@ export function mountMap(reader, beats, en, choose) {
     home.append(view);
     home.style.height = '';
   }
-  view.querySelector('.deck-expand').onclick = reader.querySelector('.map-open').onclick = expand;
+  view.querySelector('.deck-expand').onclick = expand;
   close.onclick = dismiss;
   dialog.oncancel = e => { e.preventDefault(); dismiss(); };
   dialog.onclick = e => { if (e.target === dialog) dismiss(); };

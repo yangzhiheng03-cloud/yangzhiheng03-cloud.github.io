@@ -4,33 +4,24 @@
     <script>try{if(localStorage.getItem("portfolio-theme")==="dark") document.documentElement.dataset.theme="dark"}catch{}</script>
     <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css"><script defer src="/projects/offshore-factory/walkthrough/recording.js?v=1b8797f0997a"></script><link rel="stylesheet" href="/assets/review/level-spreads.css?v=1b8797f0997a"><link rel="stylesheet" href="/assets/review/factory-plan.css?v=1b8797f0997a"><script defer src="/assets/review/level-spreads.js"></script><link rel="stylesheet" href="/projects/offshore-factory/walkthrough/assets/viewer.css?v=1b8797f0997a"><link rel="stylesheet" href="/assets/review/project-toc.css"><script defer src="/assets/review/project-toc.js"></script>
     <link rel="stylesheet" href="/assets/review/review.css">
-    <link rel="stylesheet" href="/assets/lightbox.css"><script defer src="/assets/lightbox.js"></script><link rel="stylesheet" href="/projects/offshore-factory/reading.css?v=9942f8af8c7c"></head>
+    <link rel="stylesheet" href="/assets/lightbox.css"><script defer src="/assets/lightbox.js"></script><link rel="stylesheet" href="/projects/offshore-factory/reading.css?v=6bce550bc130"></head>
     <body class="rv rv-offshore-factory"><a href="#main" class="skip">Skip to content</a>
     <header class="bar rv-bar"><div class="shell bar-inner"><a class="brand" href="/"><span class="monogram" aria-hidden="true">KY</span><b>Klein Yang</b></a>
     <nav aria-label="Main navigation"><a href="/#work">Projects</a><a href="/#studies">Game studies</a><a href="/en/archive/">Archive</a><a href="/#about">About</a></nav><div class="settings"><div class="langs"><a href="/en/projects/offshore-factory/" hreflang="en" data-language aria-current="true">EN</a><a href="/projects/offshore-factory/" hreflang="zh-CN" data-language >中文</a></div>
     <button type="button" class="theme" data-theme-toggle aria-label="Toggle dark mode">◐</button></div></div></header><main id="main" class="shell" tabindex="-1">
-<aside class="side"><details class="contents" open><summary>Chapters</summary><nav aria-label="Chapters"><a href="#factory-overview">Overview</a><a href="#factory-idea"><i class="case-toc-no">01</i>Shrine study</a><a href="#design-framework"><i class="case-toc-no">02</i>Design framework</a><a href="#pressure"><i class="case-toc-no">03</i>Upper deck · Vents</a><a href="#combat"><i class="case-toc-no">04</i>Upper deck · Robots and pipes</a><a href="#power"><i class="case-toc-no">05</i>Power station</a><a href="#traversal"><i class="case-toc-no">06</i>Lower deck · Pools</a><a href="#rig"><i class="case-toc-no">07</i>Drilling platform</a></nav></details></aside>
-<div class="book">
-  <header class="pager">
-    <h2 id="page-title"></h2>
-    <nav aria-label="Page navigation">
-      <button type="button" class="prev" aria-keyshortcuts="ArrowLeft">← <span>Previous</span></button>
-      <output></output>
-      <button type="button" class="next" aria-keyshortcuts="ArrowRight"><span>Next</span> →</button>
-    </nav>
-  </header>
-  <div class="sheets">
+<aside class="side"><details class="contents" open><summary>Chapters</summary><nav aria-label="Chapters"><a href="#factory-overview">Overview</a><a href="#factory-idea"><i class="case-toc-no">01</i>Shrine study</a><a href="#design-framework"><i class="case-toc-no">02</i>Design framework</a><a href="#pressure"><i class="case-toc-no">03</i>Upper deck · Vents</a><a href="#combat"><i class="case-toc-no">04</i>Upper deck · Robots and pipes</a><a href="#traversal"><i class="case-toc-no">05</i>Lower deck · Pools</a></nav></details></aside>
+<div class="sheets">
     <section id="factory-overview" class="leaf cover-page">
       <header class="intro"><div><p class="rv-kicker">Personal project <span>/</span> 3D action puzzle</p><h1>Offshore Factory</h1></div><div><p class="rv-overview">Offshore Factory is a 3D action puzzle level where steam moves frozen objects.</p><p class="rv-method-note">Players use steam to move a crate, then to drop one onto a robot. Later, they freeze themselves and ride a jet of steam across a pool.</p></div><dl class="rv-facts"><div><dt>Completed</dt><dd><time datetime="2026-06">2026.06</time></dd></div><div><dt>Duration</dt><dd>14 days</dd></div><div><dt>Software</dt><dd>Unreal Engine 5 · Blueprints</dd></div><div><dt>Production</dt><dd>Solo</dd></div></dl></header>
       <figure class="case-recording" id="gameplay-demo"><div class="case-stage"><video controls playsinline preload="none" aria-label="Offshore Factory · Gameplay Demo" poster="/assets/review/level-rig.webp" src="/assets/review/factory-demo-en.mp4"><track default kind="captions" srclang="en" label="English" src="/assets/review/factory-demo-en.vtt"></video></div><figcaption><span>UE5 walkthrough</span><time>09:59</time></figcaption></figure>
       <div class="credits" id="credits"><div><h2>My role <span>· Game and level design · Blueprints</span></h2><p>I designed the freezing mechanic and 17 puzzles, built the blockout and scripted the gameplay in Blueprints. AI helped with planning and debugging.</p></div><div><h2>Design goal</h2><p>I wanted players to recognize a familiar cue in each new obstacle and work out another use for freezing on their own.</p></div></div>
     </section>
-    <section class="leaf study" id="factory-idea"><p class="factory-summary level-lead" id="study-focus"><span id="inspiration">When I first got Cryonis in <cite>Breath of the Wild</cite>, I used it to make stepping stones on water. A few shrines later, I was lifting gates and tilting ramps to steer a ball. I wanted to know which clues in the shrines had led me to try those things.</span></p><article class="factory-study-row" id="keh-namut"><h3>Lifting a gate with ice</h3><div class="level-pair"><figure class="level-plate"><a class="zoom" href="/assets/review/factory-reference-lift.jpg"><img src="/assets/review/factory-reference-lift.jpg" alt="The Cryonis reticle points at the water under the gate." loading="lazy" decoding="async" width="768" height="432"></a><figcaption>Keh Namut Shrine · © Nintendo · <span data-source="https://game8.co/games/Zelda-Breath-of-the-Wild/archives/292683">Game8</span></figcaption></figure><div><figure class="level-plate"><a class="zoom" href="/assets/review/factory-study-lift-en.svg"><img src="/assets/review/factory-study-lift-en.svg" alt="A rising pillar lifts the player, then a gate." loading="lazy" decoding="async"></a></figure><p>A strip of water was visible under the gate. I’d just used a pillar to lift myself out of the water, so I tried making one under the gate.</p></div></div></article></section>
+    <section class="leaf study" id="factory-idea"><h2><span class="case-chapter-no">01</span>Shrine study and inspiration</h2><p class="factory-summary level-lead" id="study-focus"><span id="inspiration">When I first got Cryonis in <cite>Breath of the Wild</cite>, I used it to make stepping stones on water. A few shrines later, I was lifting gates and tilting ramps to steer a ball. I wanted to know which clues in the shrines had led me to try those things.</span></p><article class="factory-study-row" id="keh-namut"><h3>Lifting a gate with ice</h3><div class="level-pair"><figure class="level-plate"><a class="zoom" href="/assets/review/factory-reference-lift.jpg"><img src="/assets/review/factory-reference-lift.jpg" alt="The Cryonis reticle points at the water under the gate." loading="lazy" decoding="async" width="768" height="432"></a><figcaption>Keh Namut Shrine · © Nintendo · <span data-source="https://game8.co/games/Zelda-Breath-of-the-Wild/archives/292683">Game8</span></figcaption></figure><div><figure class="level-plate"><a class="zoom" href="/assets/review/factory-study-lift-en.svg"><img src="/assets/review/factory-study-lift-en.svg" alt="A rising pillar lifts the player, then a gate." loading="lazy" decoding="async"></a></figure><p>A strip of water was visible under the gate. I’d just used a pillar to lift myself out of the water, so I tried making one under the gate.</p></div></div></article></section>
     <section class="leaf study" id="ha-dahamar"><article class="factory-study-row"><h3>Redirecting the ball with ice</h3><div class="level-pair"><figure class="level-plate"><a class="zoom" href="/assets/review/factory-reference-water.jpg"><img src="/assets/review/factory-reference-water.jpg" alt="Three pillars guide the ball across a tilting platform." loading="lazy" decoding="async" width="480" height="270"></a><figcaption>Ha Dahamar Shrine · © Nintendo · <span data-source="https://chucco.com/botw-hayudama-shrine/">ちゅこっと陽だまる</span></figcaption></figure><div><figure class="level-plate"><a class="zoom" href="/assets/review/factory-study-water-en.svg"><img src="/assets/review/factory-study-water-en.svg" alt="Ice on a waterfall provides a foothold, then props up a ramp to steer the ball." loading="lazy" decoding="async"></a></figure><p>On the waterfall, I placed each pillar where I wanted to step. For the next puzzle, I watched where the ball landed and propped up the ramp to guide it into the socket.</p></div></div></article><div class="level-afterword"><h3>How the shrines teach Cryonis</h3><p>The water under the gate reminded me to try Cryonis again. I wanted to keep a familiar clue beside each new obstacle so players could discover another use for an ability they knew.</p></div></section>
     <section class="leaf mechanic-notes level-story" id="objects">
       <h3>Ice and industry</h3><p>I chose steam as the recurring clue in the factory. Players first freeze a vent to stop a leak. When a crate blocks the way, I want them to follow the pipe to the vent and try letting the steam out.</p><div class="ice-roots">
         <div><b>Ability</b><span>Freeze and thaw objects.</span></div>
-        <div><b>Objective</b><span>Repair the leaking pipes and restart the drill.</span></div>
+        <div><b>Objective</b><span>Repair the leaking steam pipes.</span></div>
       </div>
       <p class="ice-joint">Effects of freezing</p>
       <ul class="ice-studies"><li><img src="/assets/review/ice-vent.svg" width="80" height="58" alt=""><div><h4>Vent</h4><p>Seal one vent and the other jet reaches farther.</p><strong>Control jet range</strong></div></li><li><img src="/assets/review/ice-load.svg" width="80" height="58" alt=""><div><h4>Crate</h4><p>Steam can move a frozen crate.</p><strong>Clear a path or build a bridge</strong></div></li><li><img src="/assets/review/ice-bot.svg" width="80" height="58" alt=""><div><h4>Robot</h4><p>Cooling and freezing a robot stops it in place.</p><strong>Kick it into another robot</strong></div></li><li><img src="/assets/review/ice-self.svg" width="80" height="58" alt=""><div><h4>Player</h4><p>Frozen players float but can’t move on their own.</p><strong>Cross the pool with steam</strong></div></li></ul>
@@ -67,7 +58,6 @@
 </svg></div></div></div></section>
     <div class="reader">
       <div class="trail"><section class="article-section" id="pressure"><h2><span class="case-chapter-no">03</span>Upper deck · Vents</h2>
-<article class="beat" id="beat-0" data-range="0 74" data-still="49"><div class="where"><b>UE5</b><span>Control room</span></div><h3>View of the drilling rig</h3><p>Players can see the drilling rig from the control room, but the door to the platform is locked.</p><p>I placed the window beside the locked door so players know where to return to reach the rig.</p></article>
 <article class="beat" id="beat-1" data-id="1"><div class="where"><b>01</b><span>Entrance</span></div><h3>Freezing vents</h3><p>I placed the freeze beam beside a doorway blocked by steam from above.</p><p>The next jet comes from the side. I wanted players to trace the plume back to its source on their own.</p></article>
 <article class="beat" id="beat-2" data-id="2"><div class="where"><b>02</b><span>Catwalk bend</span></div><h3>Moving a crate with steam</h3><p>Players have just learned to freeze a vent. Around the corner, I placed a frozen vent facing a crate.</p><p>To clear the path, players have to freeze the crate and thaw the vent.</p></article>
 <article class="beat" id="beat-3" data-id="3"><div class="where"><b>03</b><span>High catwalk</span></div><h3>Linked steam vents</h3><p>Sealing the lower vent sends a longer jet across the catwalk above.</p><p>I kept both vents in view so players could see how sealing one affected the other.</p></article>
@@ -79,10 +69,7 @@
 <article class="beat" id="beat-8" data-id="8"><div class="where"><b>08</b><span>L-shaped corridor</span></div><h3>Robot placement in the corridor</h3><p>I placed the first robot at the bend and sent the second down the narrow corridor.</p><p>The corridor lines up the two robots. Players can freeze the first and kick it down the corridor into the second.</p></article>
 <article class="beat" id="beat-9" data-id="9"><div class="where"><b>09</b><span>Open landing</span></div><h3>Lining up the kick</h3><p>I removed the corridor walls and placed the robots on opposite sides of the platform.</p><p>To hit both with one kick, players have to circle the frozen robot until it lines up with the second one.</p></article>
 <article class="beat" id="beat-10" data-id="10"><div class="where"><b>10</b><span>West maze</span></div><h3>Pipe layout in the maze</h3><p>From the entrance ledge, players can see where both sets of pipes lead. Once they drop down, walls hide the far ends.</p><p>I wanted players to predict what would happen at the far end. Reaching the optional chest takes a different sequence of freezing and thawing vents.</p></article>
-</section><section class="article-section" id="power"><h2><span class="case-chapter-no">05</span>Power station</h2>
-<article class="beat" id="beat-315" data-range="315 346" data-still="324"><div class="where"><b>UE5</b><span>Fork and power station</span></div><h3>Door and key placement</h3><p>I placed the locked door to the lower deck on the route to the power station so every player would pass it.</p><p>Inside the power station, three robots guard the chest that holds the key.</p></article>
-<article class="beat" id="beat-346" data-range="346 371" data-still="352"><div class="where"><b>UE5</b><span>Power station exit</span></div><h3>Cover placement</h3><p>I added cover around the elite enemy so players can retreat and choose when to move back in.</p><p>After the fight, players return to the junction with the key and open the door to the lower deck.</p></article>
-</section><section class="article-section" id="traversal"><h2><span class="case-chapter-no">06</span>Lower deck · Pools</h2>
+</section><section class="article-section" id="traversal"><h2><span class="case-chapter-no">05</span>Lower deck · Pools</h2>
 <article class="beat" id="beat-11" data-id="11"><div class="where"><b>11</b><span>Lower entrance</span></div><h3>Walking around the pool</h3><p>From above, players can see a blocked walkway. Down by the pool, a narrow bank offers a way around.</p><p>A fall here sends players back to shore. I wanted them to learn what happens in the water before they have to cross it.</p></article>
 <article class="beat" id="beat-12" data-id="12"><div class="where"><b>12</b><span>Broken bank</span></div><h3>Building a bridge with a crate</h3><p>At the second pool the bank runs out, and the gap is too wide for a single jump.</p><p>I put a long crate above the pool. Before letting the steam push it off the ledge, players have to judge where it will land and whether they can jump from it to the far bank.</p></article>
 <article class="beat" id="beat-13" data-id="13"><div class="where"><b>13</b><span>One-way door</span></div><h3>Freezing yourself to cross the pool</h3><p>Beyond the one-way door, players find a familiar steam vent beside another pool. There’s no crate to push into the water.</p><p>I placed the self-freeze device on the bank. Once frozen, players float and steam can push them across, just as it moved the crate.</p></article>
@@ -90,31 +77,27 @@
 <article class="beat" id="beat-15" data-id="15"><div class="where"><b>15</b><span>Poolside lift</span></div><h3>Reopening the entrance walkway</h3><p>The first lift brings players back to the vent they used to build the bridge. The second puts them on the far side of the barrier they saw at the entrance.</p><p>From there, they can clear the walkway and look down over the route they took around the pool.</p></article>
 <article class="beat" id="beat-16" data-id="16"><div class="where"><b>16</b><span>Three-jet pool</span></div><h3>Making two turns</h3><p>This pool has two bends. The middle jet has to carry players into the path of the third.</p><p>I wanted players to plan both turns from the bank before entering the pool.</p></article>
 <article class="beat" id="beat-17" data-id="17"><div class="where"><b>17</b><span>Main pool</span></div><h3>Crossing with a crate and steam</h3><p>In puzzle 12, players could jump from the crate to the far bank. I widened this pool so the crate only gets them halfway.</p><p>The crate lands in front of the first jet. Players have to climb onto it and freeze themselves so the steam can push them the rest of the way.</p></article>
-</section><section class="article-section" id="rig"><h2><span class="case-chapter-no">07</span>Drilling platform</h2>
-<article class="beat" id="beat-514.7" data-range="514.7 541" data-still="535"><div class="where"><b>UE5</b><span>Control room and rig</span></div><h3>Freezing the drill</h3><p>The lift returns players to the control room. They can finally reach the rig they saw through the window.</p><p>Players stop the impending blowout by freezing the drill, using the same technique they learned at the first leak.</p></article>
-<article class="beat" id="beat-541" data-range="541 571" data-still="556"><div class="where"><b>UE5</b><span>Crane platform</span></div><h3>Boss fight</h3><p>Players can freeze the boss but can’t finish it at close range. I placed a regular robot and a crate on the crane.</p><p>In the first fight, steam pushed a crate off a ledge. Here I wanted players to kick a frozen robot into the crate to knock it off instead.</p></article>
-<article class="beat" id="beat-571" data-range="571 599" data-still="586"><div class="where"><b>UE5</b><span>Power station shortcut</span></div><h3>Returning to the control room</h3><p>Clearing the barrier opens a shortcut between the power station and the control room.</p><p>I kept the restart controls in the opening room and added this shortcut so players could return without retracing the entire route.</p></article>
 </section></div>
-      <div class="media">
-        <div class="compact-tools">
-          <button type="button" class="map-open" aria-haspopup="dialog">Level map</button>
-          <button type="button" class="swap" aria-controls="demo footage"></button>
-          <div class="local-tools" role="group" aria-label="Puzzle model">
-            <button type="button" aria-label="Zoom out">−</button>
-            <button type="button" aria-label="Zoom in">+</button>
-            <button type="button">Reset</button>
-            <button type="button" aria-pressed="true">Labels</button>
-          </div>
-          <button type="button" class="model-play"></button>
-        </div>
-        <div id="demo">
-          <div class="strip"><strong>3D solution</strong></div>
-          <div class="study-stage" id="scene"></div><div class="study-steps"></div><div id="description" class="study-caption" hidden></div>
-        </div>
-        <div class="footage" id="footage"><div class="strip"><strong>UE5 Gameplay</strong><span id="duration"></span></div>
-    <div class="screen"><video controls preload="none" playsinline><track kind="captions" default srclang="en" src="/assets/review/factory-demo-en.vtt"></video><button type="button" class="case-play-poster" hidden><span></span></button></div></div>
-      </div>
     </div>
   </div>
-</div>
-</main><script type="module" src="/projects/offshore-factory/reading.js?v=9e1b53291096"></script><dialog class="lightbox" data-single-image aria-label="Image viewer"><button type="button" data-close aria-label="Close">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="Zoom in"><img alt=""></button></div></dialog></body></html>
+  <template id="puzzle-model">
+    <div class="model-column">
+      <div class="strip"><strong>3D solution</strong>
+        <div class="local-tools" role="group" aria-label="Puzzle model">
+          <button type="button" aria-label="Zoom out">−</button>
+          <button type="button" aria-label="Zoom in">+</button>
+          <button type="button">Reset</button>
+          <button type="button" aria-pressed="true">Labels</button>
+        </div>
+        <button type="button" class="model-play"></button>
+      </div>
+      <div class="study-stage"></div><div class="study-steps"></div><div class="study-caption"></div>
+    </div>
+  </template>
+  <template id="clip">
+    <div class="footage">
+      <div class="strip"><strong>UE5 gameplay</strong><span></span></div>
+      <div class="screen"><button type="button" class="case-play-poster"><span></span></button></div>
+    </div>
+  </template>
+</main><script type="module" src="/projects/offshore-factory/reading.js?v=bba4d5431da0"></script><dialog class="lightbox" data-single-image aria-label="Image viewer"><button type="button" data-close aria-label="Close">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="Zoom in"><img alt=""></button></div></dialog></body></html>

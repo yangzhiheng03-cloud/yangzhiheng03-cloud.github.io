@@ -1,202 +1,175 @@
 import {modelPlayer} from '/projects/offshore-factory/walkthrough/model-player.js?v=1b8797f0997a';
 import {clips, en, language} from '/projects/offshore-factory/walkthrough/puzzle-data.js?v=1b8797f0997a';
-import {mountMap} from './overview.js';
+import {mountMap} from './overview.js?v=dd262abfe1de';
 
 const reader = document.querySelector('.reader');
 const beats = [...reader.querySelectorAll('.beat')];
-const media = reader.querySelector('.media');
-const video = media.querySelector('video');
-const cover = media.querySelector('.case-play-poster');
-const swap = media.querySelector('.swap');
-const toggle = media.querySelector('.model-play');
-const model = modelPlayer(media.querySelector('#scene'), toggle, media.querySelector('.study-steps'),
-  media.querySelector('#description'), () => {});
-const spans = beats.map(b => b.dataset.id ? clips[b.dataset.id-1] : b.dataset.range.split(' ').map(Number));
-console.assert(spans.every(([from,to], i) => from === (spans[i-1]?.[1] ?? 0) && to > from) &&
-  spans.at(-1)[1] === 599, 'Factory clips must cover the walkthrough in order.');
+const menu = document.querySelector('.contents');
+const links = [...menu.querySelectorAll('a')];
+const chapters = links.map(a => document.getElementById(a.hash.slice(1)));
+const languages = document.querySelectorAll('[data-language]');
+const compact = matchMedia('(max-width:1100px), (max-height:570px)');
 const time = n => [Math.floor(n / 60), Math.floor(n % 60)].map(x => String(x).padStart(2,'0')).join(':');
-let beat, start, end;
-const t = (zh, english) => en ? english : zh;
-const $ = sel => document.querySelector(sel);
-const [outward,inward,reset,labels] = document.querySelectorAll('.local-tools button');
-outward.onclick = () => model.viewer?.zoomBy(.8);
-inward.onclick = () => model.viewer?.zoomBy(1.25);
-reset.onclick = () => model.viewer?.reset();
-labels.onclick = () => labels.setAttribute('aria-pressed', String(labels.getAttribute('aria-pressed') !== 'true'));
-const menu = $('.contents');
-const menuLinks = [...menu.querySelectorAll('a')];
-const chapterNames = menuLinks.map(a => a.lastChild.textContent);
-const pages = [...document.querySelectorAll('.leaf,.beat')];
-const title = $('#page-title');
-const prev = $('.prev'), next = $('.next');
-const small = matchMedia('(max-width:1020px), (max-height:570px)');
-const brief = $('#factory-overview'), credits = $('#credits');
-const separateCredits = matchMedia('(max-width:700px) and (max-height:910px), (max-width:370px), (max-height:650px)');
-let page;
-const markLocation = mountMap(reader, beats.filter(b => b.dataset.id), en, target => {
-  reader.classList.remove('show-film');
-  navigate(target);
-});
-
-function display(next) {
-  video.pause();
-  beat?.classList.remove('current');
-  beat = next;
-  beat.classList.add('current');
-  const id = beat.dataset.id;
-  markLocation(id);
-  const place = beat.querySelector('.where span').textContent;
-  const label = (id ? String(id).padStart(2,'0') + ' · ' : '') + place;
-  reader.classList.toggle('only-film', !id);
-  reader.setAttribute('aria-label',label);
-  media.querySelector('#scene').setAttribute('aria-label',label);
-  if (id) model.show(id);
-  [start,end] = spans[beats.indexOf(beat)];
-  media.querySelector('#duration').textContent = time(start) + ' – ' + time(end);
-  video.setAttribute('aria-label', label);
-  cover.hidden = video.controls = false;
-  cover.setAttribute('aria-label', (en ? 'Play ' : '播放实况 · ') + label);
-  if (id) {
-    cover.style.backgroundImage = 'url(/assets/review/factory-still-' + String(id).padStart(2,'0') + '.webp)';
-  } else {
-    cover.style.backgroundImage = 'none';
-    if (!video.src) loadFilm();
-    // Hold on the scene discussed in the text. Play still starts at the beginning of the clip.
-    video.currentTime = Number(beat.dataset.still);
+const clone = id => document.getElementById(id).content.firstElementChild.cloneNode(true);
+const root = '/assets/review/factory-demo-' + language;
+const templateVideo = document.querySelector('#gameplay-demo video');
+const video = templateVideo.cloneNode(false);
+video.removeAttribute('src');
+video.append(templateVideo.querySelector('track').cloneNode(true));
+video.controls = true;
+const offscreen = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting && !entry.target.matches(':fullscreen')) entry.target.pause();
   }
-}
-function loadFilm() {
-  video.preload = 'metadata';
-  video.src = '/assets/review/factory-demo-' + language + '.mp4';
-}
-cover.onclick = () => {
-  if (!video.src) loadFilm();
-  video.currentTime = start;
-  cover.hidden = true;
-  video.controls = true;
-  video.focus({preventScroll:true});
-  video.play().catch(() => {});
-};
+});
+offscreen.observe(templateVideo);
+offscreen.observe(video);
+
+// Keep a single clip decoder. All other scenes are lightweight stills until selected.
+let from, to;
 video.onplay = () => {
-  if (video.currentTime < start || video.currentTime >= end) video.currentTime = start;
-  if (beat.dataset.id && toggle.dataset.paused === 'false') toggle.click();
+  if (video.currentTime < from || video.currentTime >= to) video.currentTime = from;
+  const motion = video.closest('.beat')?.querySelector('.model-play');
+  if (motion?.dataset.paused === 'false') motion.click();
 };
-video.ontimeupdate = () => { if (video.currentTime >= end) video.pause(); };
+video.ontimeupdate = () => { if (video.currentTime >= to) video.pause(); };
 video.onseeking = () => {
-  if (video.currentTime < start || video.currentTime > end + .4) video.currentTime = start;
+  if (video.currentTime < from || video.currentTime > to + .4) video.currentTime = from;
 };
+function addModel(beat, id, name) {
+  const part = clone('puzzle-model');
+  const stage = part.querySelector('.study-stage');
+  const description = part.querySelector('.study-caption');
+  stage.id = 'scene-' + id;
+  stage.setAttribute('aria-label',name);
+  description.id = 'description-' + id;
+  beat.append(part);
+  const model = modelPlayer(stage, part.querySelector('.model-play'),
+    part.querySelector('.study-steps'), description, () => {});
+  const [minus, plus, reset, labels] = part.querySelectorAll('.local-tools button');
+  minus.onclick = () => model.viewer?.zoomBy(.8);
+  plus.onclick = () => model.viewer?.zoomBy(1.25);
+  reset.onclick = () => model.viewer?.reset();
+  labels.onclick = () => labels.setAttribute('aria-pressed', String(labels.getAttribute('aria-pressed') !== 'true'));
+  model.show(id);
+}
 
-function updateSwitch() {
-  const show = reader.classList.contains('show-film');
-  swap.textContent = show ? t('3D 解法','3D solution') : t('UE5 实况','UE5 clip');
-}
-swap.onclick = () => {
-  if (!reader.classList.toggle('show-film')) video.pause();
-  updateSwitch();
-};
-
-function arrangeCredits(){
-  if (separateCredits.matches && !pages.includes(credits)) {
-    pages.splice(1,0,credits);
-    brief.after(credits);
-  } else if (!separateCredits.matches && pages.includes(credits)) {
-    pages.splice(1,1);
-    brief.append(credits);
-    credits.hidden=false;
-  }
-}
-function resolve(id) {
-  const item = document.getElementById(id);
-  if (id==='factory-map') return beats[1];
-  if (id==='credits' && pages.includes(credits)) return credits;
-  return item?.closest('.leaf,.beat') || item?.querySelector('.beat') || brief;
-}
-function show(target) {
-  const i = pages.indexOf(target);
-  if (i < 0) return;
-  if (page !== target) {
-    $('#gameplay-demo video').pause();
+for (const beat of beats) {
+  const id = beat.dataset.id;
+  const [start,end] = clips[id-1];
+  console.assert(end > start, 'Check the factory clip at', beat.id);
+  const number = id.padStart(2,'0');
+  const label = number + ' · ' + beat.querySelector('h3').textContent;
+  addModel(beat,id,label);
+  const clip = clone('clip');
+  clip.querySelector('.strip span').textContent = time(start) + ' – ' + time(end);
+  const cover = clip.querySelector('button');
+  const image = document.createElement('img');
+  image.loading = 'lazy';
+  image.alt = '';
+  image.src = '/assets/review/factory-still-' + number + '.webp';
+  cover.prepend(image);
+  cover.setAttribute('aria-label', (en ? 'Play ' : '播放实况 · ') + label);
+  cover.onclick = () => {
     video.pause();
-  }
-  page = target;
-  const isBeat = target.classList.contains('beat');
-  const chapter = isBeat ? target.parentElement : target;
-  const entry = [brief,credits].includes(target) ? 0 :
-    target.matches('.study,.mechanic-notes') ? 1 : menuLinks.findIndex(a => a.hash==='#'+chapter.id);
-  for (const leaf of pages) leaf.hidden = leaf!==target;
-  for (const section of reader.querySelectorAll('.trail section')) section.hidden = section!==chapter;
-  reader.hidden = !isBeat;
-  if (isBeat && beat!==target) display(target);
-  if (!isBeat) {
-    beat?.classList.remove('current');
-    beat=null;
-  }
-  updateSwitch();
-  const label = isBeat ? chapter.querySelector('h2').lastChild.textContent :
-    target===credits ? t('我的职责与设计目标','My role and design goal') :
-    target.id==='objects' ? target.querySelector('h3').textContent :
-    entry===2 ? target.querySelector('h2').lastChild.textContent : chapterNames[entry];
-  title.textContent=label;
-  title.dataset.no=entry ? String(entry).padStart(2,'0') : '';
-  $('.pager output').textContent = String(i+1).padStart(2,'0')+' / '+pages.length;
-  const name=target.querySelector('h3')?.textContent;
-  $('.pager output').setAttribute('aria-label', [label, name, (i+1)+' / '+pages.length].filter(Boolean).join(' · '));
-  prev.disabled = !i;
-  next.disabled = i===pages.length-1;
-  for (const [index,a] of menuLinks.entries()) {
-    if (index === entry) a.setAttribute('aria-current','location');
-    else a.removeAttribute('aria-current');
-  }
-  if (small.matches) menu.open=false;
-  window.syncProjectToc?.();
-  for(const a of document.querySelectorAll('[data-language]')) a.hash=target.id;
+    from = start;
+    to = end;
+    cover.after(video);
+    if (!video.src) video.src = root + '.mp4';
+    video.setAttribute('aria-label',label);
+    video.currentTime = start;
+    video.focus({preventScroll:true});
+    video.play().catch(() => {});
+  };
+  beat.append(clip);
 }
-function navigate(target) {
-  if (!target) return;
-  if (target!==page || location.hash==='#factory-map') history.pushState(null,'','#'+target.id);
-  show(target);
-}
-function restore(){
-  // Bookmarks from the earlier long-form walkthrough.
-  let id = location.hash.slice(1).replace(/^(?:puzzle|model)-(\d+)$/, 'beat-$1');
-  if (id==='factory-footage') id='beat-4';
-  if (['factory-walkthrough','puzzle-tour','factory-tour-title','factory-puzzles','plan-detail'].includes(id)) id='factory-map';
-  if (id && location.hash !== '#'+id) history.replaceState(null,'','#'+id);
-  show(resolve(id));
-  if (id==='factory-map') $('.map-open').click();
-}
-prev.onclick=()=>navigate(pages[pages.indexOf(page)-1]);
-next.onclick=()=>navigate(pages[pages.indexOf(page)+1]);
-for(const a of menuLinks) a.onclick = e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
-  e.preventDefault();
-  navigate(resolve(a.hash.slice(1)));
-};
-document.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||$('dialog[open]')||
-     e.target.closest('canvas,video,.study-steps,input,textarea,select,[contenteditable]')) return;
-  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-  e.preventDefault();
-  (e.key==='ArrowLeft'?prev:next).click();
+
+const mark = mountMap(reader, beats, en, beat => {
+  if (location.hash !== '#' + beat.id) history.pushState(null, '', '#' + beat.id);
+  beat.scrollIntoView({block:'start', behavior:'instant'});
+  sync();
 });
-document.addEventListener('pointerdown',e=>{
-  if(small.matches && !menu.contains(e.target))menu.open=false;
+const map = document.getElementById('factory-map');
+const nav = document.querySelector('.rv-bar');
+const summary = menu.querySelector('summary');
+const landmarks = [...document.querySelectorAll('.leaf, .beat')];
+let active, chapter, queued = false;
+function sync() {
+  queued = false;
+  const top = nav.offsetHeight + (compact.matches ? summary.offsetHeight + 3 : 0);
+  const line = top + Math.min(110, (innerHeight-top)*.18);
+  const focus = top + (getComputedStyle(reader).display === 'block' ? map.offsetHeight : 0);
+  const point = focus + Math.max(34, (innerHeight-focus)*.29);
+  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const article = bottom ? landmarks.at(-1) : landmarks.findLast(item => {
+    const start = item.matches('.beat:first-of-type') ? item.parentElement : item;
+    return start.getBoundingClientRect().top <= (item.matches('.beat') ? point : line);
+  }) || landmarks[0];
+  if (article === active) return;
+  const beat = article.matches('.beat');
+  const current = article.matches('.study,.mechanic-notes') ? 1 : chapters.indexOf(beat ? article.parentElement : article);
+  if (chapter !== current) {
+    links[chapter]?.removeAttribute('aria-current');
+    links[current].setAttribute('aria-current','location');
+    chapter = current;
+    window.syncProjectToc?.();
+  }
+  active?.classList.remove('current');
+  active = article;
+  if (beat) active.classList.add('current');
+  mark(beat ? active.dataset.id : null);
+  for (const link of languages) link.hash = active.id;
+}
+function schedule() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(sync);
+}
+function measure() {
+  const top = nav.offsetHeight + (compact.matches ? summary.offsetHeight + 3 : 0);
+  document.documentElement.style.setProperty('--bar-h', nav.offsetHeight + 'px');
+  document.documentElement.style.setProperty('--read-top', top + 'px');
+  schedule();
+}
+const resizer = new ResizeObserver(measure);
+resizer.observe(nav);
+resizer.observe(summary);
+resizer.observe(map);
+window.addEventListener('scroll', schedule, {passive:true});
+window.addEventListener('resize', measure);
+function adapt() {
+  menu.open = !compact.matches;
+  measure();
+}
+compact.onchange = adapt;
+menu.addEventListener('click', e => {
+  if (compact.matches && e.target.closest('a')) menu.open = false;
 });
-const theme = $('[data-theme-toggle]');
-theme.setAttribute('aria-pressed', String(document.documentElement.dataset.theme==='dark'));
-theme.onclick=()=>{
-  const dark = document.documentElement.dataset.theme!=='dark';
-  document.documentElement.dataset.theme=dark?'dark':'light';
-  theme.setAttribute('aria-pressed',String(dark));
+document.addEventListener('pointerdown', e => {
+  if (compact.matches && !menu.contains(e.target)) menu.open = false;
+});
+
+const theme = document.querySelector('[data-theme-toggle]');
+theme.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));
+theme.onclick = () => {
+  const dark = document.documentElement.dataset.theme !== 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  theme.setAttribute('aria-pressed', String(dark));
   try { localStorage.setItem('portfolio-theme',document.documentElement.dataset.theme); } catch {}
 };
-small.onchange=()=>{menu.open=!small.matches};
-small.onchange();
-separateCredits.onchange=()=>{
-  arrangeCredits();
-  show(pages.includes(page)?page:brief);
-};
-arrangeCredits();
-history.scrollRestoration='manual';
-window.onpopstate=restore;
+function restore() {
+  let id = location.hash.slice(1).replace(/^(?:puzzle|model)-(\d+)$/, 'beat-$1');
+  if (id === 'factory-footage') id = 'beat-4';
+  if (id === 'beat-0') id = 'pressure';
+  if (['power','beat-315','beat-346'].includes(id)) id = 'traversal';
+  if (['rig','beat-514.7','beat-541','beat-571'].includes(id)) id = 'beat-17';
+  if (['factory-walkthrough','puzzle-tour','factory-tour-title','factory-puzzles','plan-detail'].includes(id)) id = 'factory-map';
+  if (id && location.hash !== '#' + id) history.replaceState(null,'','#'+id);
+  const target = id === 'factory-map' ? reader : document.getElementById(id);
+  if (target) target.scrollIntoView({block:'start', behavior:'instant'});
+  if (id === 'factory-map' && !document.querySelector('.deck-dialog[open]')) map.querySelector('.deck-expand').click();
+  sync();
+}
+adapt();
 restore();
+window.addEventListener('hashchange', restore);

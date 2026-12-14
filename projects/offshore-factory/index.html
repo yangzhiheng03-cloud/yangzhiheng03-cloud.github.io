@@ -4,33 +4,24 @@
     <script>try{if(localStorage.getItem("portfolio-theme")==="dark") document.documentElement.dataset.theme="dark"}catch{}</script>
     <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css"><script defer src="/projects/offshore-factory/walkthrough/recording.js?v=1b8797f0997a"></script><link rel="stylesheet" href="/assets/review/level-spreads.css?v=1b8797f0997a"><link rel="stylesheet" href="/assets/review/factory-plan.css?v=1b8797f0997a"><script defer src="/assets/review/level-spreads.js"></script><link rel="stylesheet" href="/projects/offshore-factory/walkthrough/assets/viewer.css?v=1b8797f0997a"><link rel="stylesheet" href="/assets/review/project-toc.css"><script defer src="/assets/review/project-toc.js"></script>
     <link rel="stylesheet" href="/assets/review/review.css">
-    <link rel="stylesheet" href="/assets/lightbox.css"><script defer src="/assets/lightbox.js"></script><link rel="stylesheet" href="/projects/offshore-factory/reading.css?v=9942f8af8c7c"></head>
+    <link rel="stylesheet" href="/assets/lightbox.css"><script defer src="/assets/lightbox.js"></script><link rel="stylesheet" href="/projects/offshore-factory/reading.css?v=6bce550bc130"></head>
     <body class="rv rv-offshore-factory"><a href="#main" class="skip">跳至正文</a>
     <header class="bar rv-bar"><div class="shell bar-inner"><a class="brand" href="/zh/"><span class="monogram" aria-hidden="true">KY</span><b>杨郅恒</b></a>
     <nav aria-label="主导航"><a href="/zh/#work">项目</a><a href="/zh/#studies">游戏拆解</a><a href="/archive/">总览</a><a href="/zh/#about">关于我</a></nav><div class="settings"><div class="langs"><a href="/en/projects/offshore-factory/" hreflang="en" data-language >EN</a><a href="/projects/offshore-factory/" hreflang="zh-CN" data-language aria-current="true">中文</a></div>
     <button type="button" class="theme" data-theme-toggle aria-label="切换深色模式">◐</button></div></div></header><main id="main" class="shell" tabindex="-1">
-<aside class="side"><details class="contents" open><summary>章节目录</summary><nav aria-label="章节目录"><a href="#factory-overview">项目简介</a><a href="#factory-idea"><i class="case-toc-no">01</i>神庙研究</a><a href="#design-framework"><i class="case-toc-no">02</i>设计框架</a><a href="#pressure"><i class="case-toc-no">03</i>上层 · 蒸汽管线</a><a href="#combat"><i class="case-toc-no">04</i>上层 · 机器人与管道</a><a href="#power"><i class="case-toc-no">05</i>供电区</a><a href="#traversal"><i class="case-toc-no">06</i>下层 · 生化池</a><a href="#rig"><i class="case-toc-no">07</i>钻井平台</a></nav></details></aside>
-<div class="book">
-  <header class="pager">
-    <h2 id="page-title"></h2>
-    <nav aria-label="按顺序阅读">
-      <button type="button" class="prev" aria-keyshortcuts="ArrowLeft">← <span>上一页</span></button>
-      <output></output>
-      <button type="button" class="next" aria-keyshortcuts="ArrowRight"><span>下一页</span> →</button>
-    </nav>
-  </header>
-  <div class="sheets">
+<aside class="side"><details class="contents" open><summary>章节目录</summary><nav aria-label="章节目录"><a href="#factory-overview">项目简介</a><a href="#factory-idea"><i class="case-toc-no">01</i>神庙研究</a><a href="#design-framework"><i class="case-toc-no">02</i>设计框架</a><a href="#pressure"><i class="case-toc-no">03</i>上层 · 蒸汽管线</a><a href="#combat"><i class="case-toc-no">04</i>上层 · 机器人与管道</a><a href="#traversal"><i class="case-toc-no">05</i>下层 · 生化池</a></nav></details></aside>
+<div class="sheets">
     <section id="factory-overview" class="leaf cover-page">
       <header class="intro"><div><p class="rv-kicker">个人项目 <span>/</span> 3D 动作解谜</p><h1>海上工厂</h1></div><div><p class="rv-overview">《海上工厂》是一个围绕冻结能力设计的 3D 动作解谜关卡。</p><p class="rv-method-note">蒸汽能推动结冰的物体。玩家先用蒸汽推开货箱，再把货箱推下高台砸中机器人。到了生化池，玩家要冻住自己，借蒸汽过池。</p></div><dl class="rv-facts"><div><dt>完成时间</dt><dd><time datetime="2026-06">2026.06</time></dd></div><div><dt>制作周期</dt><dd>14 天</dd></div><div><dt>使用软件</dt><dd>Unreal Engine 5 · 蓝图</dd></div><div><dt>制作形式</dt><dd>独立制作</dd></div></dl></header>
       <figure class="case-recording" id="gameplay-demo"><div class="case-stage"><video controls playsinline preload="none" aria-label="海上工厂 · 实况演示" poster="/assets/review/level-rig.webp" src="/assets/review/factory-demo-zh.mp4"><track default kind="captions" srclang="zh" label="中文" src="/assets/review/factory-demo-zh.vtt"></video></div><figcaption><span>UE5 关卡实况</span><time>09:59</time></figcaption></figure>
       <div class="credits" id="credits"><div><h2>我的职责 <span>· 玩法、关卡设计与蓝图开发</span></h2><p>我设计了冻结机制和 17 道谜题，搭建了关卡白盒，并用蓝图实现玩法。AI 辅助了方案整理和调试。</p></div><div><h2>设计目标</h2><p>我希望玩家遇到新的障碍时，能从场景里认出熟悉的线索，自己想到冻结能力的新用法。</p></div></div>
     </section>
-    <section class="leaf study" id="factory-idea"><p class="factory-summary level-lead" id="study-focus"><span id="inspiration">刚在《旷野之息》里拿到制冰器时，我只想到用冰柱在水面上垫脚。打完几座神庙，我已经会用冰柱顶起闸门、托住斜板给球改道了。我想弄清楚，神庙里的哪些线索让我想到了这些用法。</span></p><article class="factory-study-row" id="keh-namut"><h3>用冰柱抬门</h3><div class="level-pair"><figure class="level-plate"><a class="zoom" href="/assets/review/factory-reference-lift.jpg"><img src="/assets/review/factory-reference-lift.jpg" alt="制冰器的准星对准闸门下方的水面。" loading="lazy" decoding="async" width="768" height="432"></a><figcaption>图米·恩科神庙 · © Nintendo · <span data-source="https://game8.co/games/Zelda-Breath-of-the-Wild/archives/292683">Game8</span></figcaption></figure><div><figure class="level-plate"><a class="zoom" href="/assets/review/factory-study-lift-zh.svg"><img src="/assets/review/factory-study-lift-zh.svg" alt="冰柱向上生长，先托起玩家，再托起闸门。" loading="lazy" decoding="async"></a></figure><p>闸门下方露出了一小片水。我刚用冰柱把自己托起来，看到这片水，就想到可以在门底下造一根冰柱。</p></div></div></article></section>
+    <section class="leaf study" id="factory-idea"><h2><span class="case-chapter-no">01</span>神庙研究与设计灵感</h2><p class="factory-summary level-lead" id="study-focus"><span id="inspiration">刚在《旷野之息》里拿到制冰器时，我只想到用冰柱在水面上垫脚。打完几座神庙，我已经会用冰柱顶起闸门、托住斜板给球改道了。我想弄清楚，神庙里的哪些线索让我想到了这些用法。</span></p><article class="factory-study-row" id="keh-namut"><h3>用冰柱抬门</h3><div class="level-pair"><figure class="level-plate"><a class="zoom" href="/assets/review/factory-reference-lift.jpg"><img src="/assets/review/factory-reference-lift.jpg" alt="制冰器的准星对准闸门下方的水面。" loading="lazy" decoding="async" width="768" height="432"></a><figcaption>图米·恩科神庙 · © Nintendo · <span data-source="https://game8.co/games/Zelda-Breath-of-the-Wild/archives/292683">Game8</span></figcaption></figure><div><figure class="level-plate"><a class="zoom" href="/assets/review/factory-study-lift-zh.svg"><img src="/assets/review/factory-study-lift-zh.svg" alt="冰柱向上生长，先托起玩家，再托起闸门。" loading="lazy" decoding="async"></a></figure><p>闸门下方露出了一小片水。我刚用冰柱把自己托起来，看到这片水，就想到可以在门底下造一根冰柱。</p></div></div></article></section>
     <section class="leaf study" id="ha-dahamar"><article class="factory-study-row"><h3>用冰柱改变球的路线</h3><div class="level-pair"><figure class="level-plate"><a class="zoom" href="/assets/review/factory-reference-water.jpg"><img src="/assets/review/factory-reference-water.jpg" alt="三根冰柱改变机关球的去向，中央的冰柱托住斜板。" loading="lazy" decoding="async" width="480" height="270"></a><figcaption>哈尤·达玛神庙 · © Nintendo · <span data-source="https://chucco.com/botw-hayudama-shrine/">ちゅこっと陽だまる</span></figcaption></figure><div><figure class="level-plate"><a class="zoom" href="/assets/review/factory-study-water-zh.svg"><img src="/assets/review/factory-study-water-zh.svg" alt="瀑布上的冰柱先给玩家垫脚，再通过斜板改变球的路线。" loading="lazy" decoding="async"></a></figure><p>爬瀑布时，我根据自己的落脚点决定在哪儿造冰柱。到了下一题，我得看球落在哪儿，再用冰柱垫起斜板，把球引向凹槽。</p></div></div></article><div class="level-afterword"><h3>神庙的教学方法</h3><p>闸门下的水提醒我再用一次制冰器。我想在新障碍旁保留玩家认得的线索，引导他们试出熟悉能力的新用法。</p></div></section>
     <section class="leaf mechanic-notes level-story" id="objects">
       <h3>冰与工业</h3><p>我选了工厂里反复出现的蒸汽作为线索。玩家先冻住喷口来堵漏。等到货箱挡路，我想让他们顺着管道找到喷口，试着放出蒸汽。</p><div class="ice-roots">
         <div><b>冻结能力</b><span>玩家可以冻住物体，也能将它解冻。</span></div>
-        <div><b>维修任务</b><span>修复泄漏的管道，重启钻井设备。</span></div>
+        <div><b>维修任务</b><span>修复泄漏的蒸汽管道。</span></div>
       </div>
       <p class="ice-joint">冻结效果</p>
       <ul class="ice-studies"><li><img src="/assets/review/ice-vent.svg" width="80" height="58" alt=""><div><h4>喷口</h4><p>封住一个喷口，另一个就喷得更远。</p><strong>控制蒸汽射程</strong></div></li><li><img src="/assets/review/ice-load.svg" width="80" height="58" alt=""><div><h4>货箱</h4><p>蒸汽能推动结冰的货箱。</p><strong>推箱、垫脚、搭桥</strong></div></li><li><img src="/assets/review/ice-bot.svg" width="80" height="58" alt=""><div><h4>机器人</h4><p>先降温再冻结，机器人就会停下。</p><strong>踢向另一台机器人</strong></div></li><li><img src="/assets/review/ice-self.svg" width="80" height="58" alt=""><div><h4>玩家自己</h4><p>冻住自己能浮在水面上，但无法主动移动。</p><strong>借蒸汽过池</strong></div></li></ul>
@@ -67,7 +58,6 @@
 </svg></div></div></div></section>
     <div class="reader">
       <div class="trail"><section class="article-section" id="pressure"><h2><span class="case-chapter-no">03</span>上层 · 蒸汽管线</h2>
-<article class="beat" id="beat-0" data-range="0 74" data-still="49"><div class="where"><b>实况</b><span>控制室</span></div><h3>钻井平台的位置</h3><p>玩家从控制室能看见即将喷发的钻井，但通往平台的门锁着。</p><p>我把窗户设在门旁，让玩家出发前就知道钻井在哪儿，之后该回哪儿。</p></article>
 <article class="beat" id="beat-1" data-id="1"><div class="where"><b>01</b><span>门洞</span></div><h3>冻住喷口</h3><p>我把冻结装置放在门边，门框上方的蒸汽正好挡住去路。</p><p>门后的蒸汽从侧面喷出。我想让玩家顺着白雾找到第二个喷口。</p></article>
 <article class="beat" id="beat-2" data-id="2"><div class="where"><b>02</b><span>栈道转角</span></div><h3>用蒸汽推箱</h3><p>玩家刚学会冻住喷口。我把转角处的喷口预先冻住，让它正对挡路的货箱。</p><p>玩家要先冻住货箱，再解冻喷口，让蒸汽把货箱推开。</p></article>
 <article class="beat" id="beat-3" data-id="3"><div class="where"><b>03</b><span>高栈道</span></div><h3>两个喷口的联动</h3><p>在低处封住喷口，远处的蒸汽就会喷到上层栈道。</p><p>我让两个喷口同时出现在视野里，方便玩家看清封住一个喷口对另一个的影响。</p></article>
@@ -79,10 +69,7 @@
 <article class="beat" id="beat-8" data-id="8"><div class="where"><b>08</b><span>L 形窄廊</span></div><h3>窄廊里的机器人站位</h3><p>我把第一台机器人放在转角，让第二台沿窄廊追上来。</p><p>窄廊让两台机器人排成一线。玩家冻住第一台，顺着走廊踢出去，就能撞倒第二台。</p></article>
 <article class="beat" id="beat-9" data-id="9"><div class="where"><b>09</b><span>开阔平台</span></div><h3>调整踢击角度</h3><p>我撤掉窄廊两侧的墙，把两台机器人分开放在平台两边。</p><p>要一脚撞倒两台，玩家得绕着冻住的那台调整站位，让两台机器人和自己排成一线。</p></article>
 <article class="beat" id="beat-10" data-id="10"><div class="where"><b>10</b><span>西侧迷宫</span></div><h3>迷宫管线布局</h3><p>我在入口留了一处高台，能看清两组三喷口管道各自通到哪里。下去以后，隔墙就挡住了远端。</p><p>我希望玩家在动手前就能预判远端喷口的变化。想拿宝箱，还得调整封住和解冻喷口的顺序。</p></article>
-</section><section class="article-section" id="power"><h2><span class="case-chapter-no">05</span>供电区</h2>
-<article class="beat" id="beat-315" data-range="315 346" data-still="324"><div class="where"><b>实况</b><span>岔路与供电区</span></div><h3>门和钥匙的位置</h3><p>我把通往下层的门放在去供电区的必经之路上，让玩家先看到锁着的门。</p><p>钥匙在供电区的宝箱里，由三台机器人看守。</p></article>
-<article class="beat" id="beat-346" data-range="346 371" data-still="352"><div class="where"><b>实况</b><span>供电区出口</span></div><h3>掩体布局</h3><p>我在精英敌人周围布置了几处掩体，让玩家能退到掩体后面，再选择接近敌人的时机。</p><p>战斗结束后，玩家带着钥匙回到岔路，打开通往下层的门。</p></article>
-</section><section class="article-section" id="traversal"><h2><span class="case-chapter-no">06</span>下层 · 生化池</h2>
+</section><section class="article-section" id="traversal"><h2><span class="case-chapter-no">05</span>下层 · 生化池</h2>
 <article class="beat" id="beat-11" data-id="11"><div class="where"><b>11</b><span>下层入口</span></div><h3>绕过水池</h3><p>从高处能看见一条被堵住的通道，下到池边又有一条窄路可以走。</p><p>这里落水后会回到岸上。我想让玩家先了解落水的后果，下一题再要求他们过池。</p></article>
 <article class="beat" id="beat-12" data-id="12"><div class="where"><b>12</b><span>断岸</span></div><h3>用货箱搭桥</h3><p>到了第二座池子，沿岸的路断了，对岸也远到没法直接跳过去。</p><p>我把长货箱放在水池上方。玩家要先判断货箱会落在哪儿，再借蒸汽把它推到能垫脚的位置。</p></article>
 <article class="beat" id="beat-13" data-id="13"><div class="where"><b>13</b><span>单向门旁</span></div><h3>冻住自己过池</h3><p>单向门后又是一座水池。岸边有熟悉的喷口，这里却没有货箱。</p><p>我把自冻装置放在岸边。玩家可以像刚才的货箱一样浮在水上，借蒸汽移动。</p></article>
@@ -90,31 +77,27 @@
 <article class="beat" id="beat-15" data-id="15"><div class="where"><b>15</b><span>池边升降台</span></div><h3>打通入口栈道</h3><p>第一座升降台把玩家送回搭桥时用过的喷口旁。第二座通往入口处那段被堵住的栈道。</p><p>我希望玩家从另一侧清开障碍、俯看池面时，能认出刚才绕过的那段路。</p></article>
 <article class="beat" id="beat-16" data-id="16"><div class="where"><b>16</b><span>三喷口池</span></div><h3>连续转弯</h3><p>这座池子有两处弯道，中间的蒸汽要把玩家推到第三股蒸汽的路径上。</p><p>我想让玩家在岸上就规划好路线，提前判断两次转弯的位置。</p></article>
 <article class="beat" id="beat-17" data-id="17"><div class="where"><b>17</b><span>大生化池</span></div><h3>用货箱和蒸汽过池</h3><p>第 12 题里，踩着货箱就能跳到对岸。这次我把池子加宽，让货箱落在第一股蒸汽前。</p><p>玩家需要先跳上货箱，再冻住自己，让蒸汽把自己推到对岸。</p></article>
-</section><section class="article-section" id="rig"><h2><span class="case-chapter-no">07</span>钻井平台</h2>
-<article class="beat" id="beat-514.7" data-range="514.7 541" data-still="535"><div class="where"><b>实况</b><span>控制室与钻井</span></div><h3>冻结钻井设备</h3><p>玩家坐升降台回到控制室附近，终于能走上开场时从窗外看到的钻井平台。</p><p>我让玩家用入口处学会的堵漏方法，冻住即将喷发的钻井。</p></article>
-<article class="beat" id="beat-541" data-range="541 571" data-still="556"><div class="where"><b>实况</b><span>吊车平台</span></div><h3>首领战</h3><p>玩家能冻住首领，却无法直接击败它。我在吊车上放了一台普通机器人和一个可以冻结的货箱。</p><p>第一场战斗里，蒸汽把货箱推下高台。这次我想让玩家踢出冻住的机器人，用它把货箱撞下去。</p></article>
-<article class="beat" id="beat-571" data-range="571 599" data-still="586"><div class="where"><b>实况</b><span>供电区近路</span></div><h3>返回控制室</h3><p>清除障碍后，供电区和控制室之间多了一条近路。</p><p>我把重启系统的操作留在控制室，让玩家沿近路返回，省去原路折返的时间。</p></article>
 </section></div>
-      <div class="media">
-        <div class="compact-tools">
-          <button type="button" class="map-open" aria-haspopup="dialog">关卡总图</button>
-          <button type="button" class="swap" aria-controls="demo footage"></button>
-          <div class="local-tools" role="group" aria-label="局部模型">
-            <button type="button" aria-label="缩小">−</button>
-            <button type="button" aria-label="放大">+</button>
-            <button type="button">复位</button>
-            <button type="button" aria-pressed="true">标注</button>
-          </div>
-          <button type="button" class="model-play"></button>
-        </div>
-        <div id="demo">
-          <div class="strip"><strong>3D 解法</strong></div>
-          <div class="study-stage" id="scene"></div><div class="study-steps"></div><div id="description" class="study-caption" hidden></div>
-        </div>
-        <div class="footage" id="footage"><div class="strip"><strong>UE5 实况</strong><span id="duration"></span></div>
-    <div class="screen"><video controls preload="none" playsinline><track kind="captions" default srclang="zh" src="/assets/review/factory-demo-zh.vtt"></video><button type="button" class="case-play-poster" hidden><span></span></button></div></div>
-      </div>
     </div>
   </div>
-</div>
-</main><script type="module" src="/projects/offshore-factory/reading.js?v=9e1b53291096"></script><dialog class="lightbox" data-single-image aria-label="图片预览"><button type="button" data-close aria-label="关闭">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="放大图片"><img alt=""></button></div></dialog></body></html>
+  <template id="puzzle-model">
+    <div class="model-column">
+      <div class="strip"><strong>3D 解法</strong>
+        <div class="local-tools" role="group" aria-label="局部模型">
+          <button type="button" aria-label="缩小">−</button>
+          <button type="button" aria-label="放大">+</button>
+          <button type="button">复位</button>
+          <button type="button" aria-pressed="true">标注</button>
+        </div>
+        <button type="button" class="model-play"></button>
+      </div>
+      <div class="study-stage"></div><div class="study-steps"></div><div class="study-caption"></div>
+    </div>
+  </template>
+  <template id="clip">
+    <div class="footage">
+      <div class="strip"><strong>UE5 实况</strong><span></span></div>
+      <div class="screen"><button type="button" class="case-play-poster"><span></span></button></div>
+    </div>
+  </template>
+</main><script type="module" src="/projects/offshore-factory/reading.js?v=bba4d5431da0"></script><dialog class="lightbox" data-single-image aria-label="图片预览"><button type="button" data-close aria-label="关闭">×</button><div class="light-stage"><button type="button" class="image-surface" aria-label="放大图片"><img alt=""></button></div></dialog></body></html>
