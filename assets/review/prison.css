@@ -1,3 +1,18 @@
+.rv.rv-prison .rv-project-head .rv-project-top {
+  grid-template-areas:"intro" "views" "facts" "resources";
+}
+.rv-prison .rv-project-top > div:first-child {align-items:center;}
+.rv-prison #level-art {
+  grid-area:views;
+  grid-template-columns:.757fr 1fr 1fr;
+  gap:clamp(10px,1.4vw,22px);
+  margin:0 0 .5rem;
+}
+.rv-prison #level-art img {display:block;width:100%;height:auto;}
+@media (max-width:760px) {
+  .rv-prison #level-art {grid-template-columns:.757fr 1fr;}
+  .rv-prison #level-art figure:last-child {grid-column:1/-1;}
+}
 .pr-story {
   min-width:0;
   container-type:inline-size;
