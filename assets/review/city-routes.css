@@ -1,12 +1,11 @@
 /* City case study. Keep the plan, selected view and the evidence at the same scale. */
-.rv.rv-city .rv-project-head .rv-project-top {
-  grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);
-  grid-template-areas:"intro demo" "facts facts";gap:1.7rem 4%;
-}
-.rv-city .rv-basin-intro .rv-project-top>div {display:block}
+.rv.rv-city .rv-project-head .rv-project-top {grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "demo" "facts";gap:1.7rem}
+.rv-city .rv-basin-intro .rv-project-top>.city-views {grid-area:demo;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem}
+.rv-city .city-views>.rv-project-art {grid-area:auto}
 .rv-city .rv-project-head .rv-project-art a {aspect-ratio:1667/765}
-@media(max-width:860px) {
-  .rv.rv-city .rv-project-head .rv-project-top {grid-template-columns:1fr;grid-template-areas:"intro" "demo" "facts";gap:1rem}
+@media(max-width:700px) {
+  .rv.rv-city .rv-project-head .rv-project-top {gap:1rem}
+  .rv-city .rv-basin-intro .rv-project-top>.city-views {grid-template-columns:1fr;gap:1rem}
 }
 .rv-city .rv-project-info {grid-area:facts;min-width:0;padding:0;border:0;margin:0}
 .rv-city .city-layout .case-stage {aspect-ratio:8/5}
