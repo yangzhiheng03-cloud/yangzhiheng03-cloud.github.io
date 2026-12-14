@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALIVE!｜杨郅恒</title>
     <link rel="alternate" hreflang="en" href="/en/projects/alive/"><link rel="alternate" hreflang="zh-CN" href="/projects/alive/">
     <link rel="icon" href="/assets/review/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css?v=925c85827"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/assets/review/case-recording.js?v=e91a91cc9"></script><link rel="stylesheet" href="/assets/review/jam-reading.css?v=bc6454e900">
+    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css?v=925c85827"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/assets/review/case-recording.js?v=e91a91cc9"></script><link rel="stylesheet" href="/assets/review/jam-reading.css?v=40d95eefa2"><link rel="stylesheet" href="/assets/review/jam/alive.css?v=5beca7a3d1"><script defer src="/assets/review/jam/alive.js?v=7e87cda9d5"></script>
     <link rel="stylesheet" href="/assets/review/review.css?v=06e786bbd"><link rel="stylesheet" href="/assets/review/project-toc.css?v=abbc27675d"><script defer src="/assets/review/project-toc.js?v=1637b3a1f4"></script><script defer src="/assets/portfolio.js?v=8121285672"></script>
     <link rel="stylesheet" href="/assets/lightbox.css"><script defer src="/assets/lightbox.js"></script></head>
     <body class="rv rv-alive"><a href="#main" class="skip">跳至正文</a>
@@ -11,108 +11,131 @@
     <div class="rv-project-top"><div><div><p class="rv-kicker">团队项目 <span>/</span> 回合制指令解谜</p><h1>ALIVE!</h1></div><div><p class="rv-overview">玩家给剪刀、钥匙等日常物品安排指令，帮助自动行走的角色离开房间。游戏共有七关，玩家需要提前想好每件物品何时行动。</p></div></div>
     <section class="rv-project-info"><dl class="rv-facts"><div><dt>完成时间</dt><dd><time datetime="2025-07">2025.07</time></dd></div><div><dt>制作周期</dt><dd>2 天</dd></div><div><dt>使用软件</dt><dd>Unity · C#</dd></div><div><dt>制作形式</dt><dd>CiGA Game Jam · 五人团队</dd></div></dl><div class="rv-credit-grid"><div><h2>我的职责 <span>· 玩法与关卡设计</span></h2><p>我设计了玩法、七个关卡和故事，并和程序员一起确定每回合内物品的行动顺序。</p></div><div><h2>设计目标</h2><p>我希望玩家能预判一件物品的行动会怎样影响下一件物品，再据此安排指令。</p></div></div></section>
     <nav class="rv-basin-links" aria-label="项目入口"><div><a href="/assets/review/alive-web/" data-case-game data-embed="/assets/review/alive-web/" aria-label="ALIVE! · 在线试玩">在线试玩</a><a data-case-demo href="#gameplay-demo">实况演示</a></div><button type="button" class="rv-original-link" data-original-page="1" aria-haspopup="dialog" aria-controls="basin-original">作品集原排版</button></nav><figure class="case-recording" id="gameplay-demo"><div class="case-stage"><a class="case-play-poster" href="https://www.youtube.com/watch?v=eOkLgzZdaq0" data-embed="https://www.youtube-nocookie.com/embed/eOkLgzZdaq0?autoplay=1&amp;playsinline=1" aria-label="ALIVE! · 实况演示"><img src="/assets/folios/alive-zh-cover.webp" alt=""><span aria-hidden="true"></span></a></div><figcaption class="case-game-tools" hidden><span>E 开始 · 点击选择物品 · WASD 移动 · F 交互 · Alive! 执行 · R 重置</span><button type="button" data-game-fullscreen>全屏</button><button type="button" data-game-close>结束试玩</button></figcaption></figure></div></header>
-<div class="doc-layout jam-reader"><aside class="side"><details class="contents" open><summary>章节目录</summary><nav aria-label="章节目录"><a href="#overview"><i class="case-toc-no">01</i>灵感与研究</a><a href="#mechanics"><i class="case-toc-no">02</i>玩法机制与谜题设计</a><a href="#process"><i class="case-toc-no">03</i>关卡制作与复盘</a></nav></details></aside>
-<div lang="zh-CN">
-<section class="folio-chapter" id="overview"><div class="rv-board-heading"><h2><span class="case-chapter-no">01</span>灵感与研究</h2><button type="button" class="rv-original-link" data-original-page="2" aria-haspopup="dialog" aria-controls="basin-original">原稿第 2 页</button></div>
-<div class="folio-row review-reading-flow">
-<div class="folio-panel"><h3>主题灵感</h3>
-<p>看到这次的主题「Alive」，我想起了 2023 年 GMTK Game Jam 的主题「Roles Reversed」。如果主角手里的道具活了过来，玩家能让它们做什么？</p>
-<p>我让玩家直接控制房间里的物品。玩家先排好指令，再按下 ALIVE，观察这些物品能不能帮角色走出房间。</p></div>
-<div class="folio-panel"><h3>主题构思</h3>
-<figure><a href="/assets/folios/alive-zh-2-122.webp" aria-label="THEME DEVELOPMENT · 查看大图"><img src="/assets/folios/alive-zh-2-122.webp" width="1867" height="477" alt="主题构思" loading="lazy" decoding="async"></a>
-
-</figure></div>
-</div>
-<div class="folio-row review-reading-flow">
-<div class="folio-panel"><h3>《Baba Is You》关卡研究</h3>
-<div class="folio-example"><a href="/assets/folios/alive-zh-research-1.webp"><img src="/assets/folios/alive-zh-research-1.webp" width="461" height="248" alt="01 开场关卡" loading="lazy" decoding="async"></a><div><h4>01 开场关卡</h4>
-<p>① FLAG IS WIN 把旗帜设为目标。② ROCK IS PUSH 让玩家可以推开石头。③ WALL IS STOP 让墙挡住去路。</p>
-<p>我把第一关的门和钥匙放在同一个画面里，让玩家一眼就能看出目标和可用的道具。</p>
-</div></div>
-<div class="folio-example"><a href="/assets/folios/alive-zh-research-2.webp"><img src="/assets/folios/alive-zh-research-2.webp" width="461" height="245" alt="02 Out of Reach" loading="lazy" decoding="async"></a><div><h4>02 Out of Reach</h4>
-<p>① 把石头推入水中，打开一条路。② 走到 ROCK IS PUSH 旁。③ 用 WIN 替换 PUSH，组成 ROCK IS WIN，再碰另一块石头过关。</p>
-<p>石头沉下去后，玩家才走得到文字旁边。我也想让玩家在完成一个动作后，发现下一步能做什么。</p>
-</div></div>
-<div class="folio-example"><a href="/assets/folios/alive-zh-research-3.webp"><img src="/assets/folios/alive-zh-research-3.webp" width="461" height="233" alt="03 Research Facility" loading="lazy" decoding="async"></a><div><h4>03 Research Facility</h4>
-<p>① 组成 BOLT IS MOVE，让闪电自己移动。② 把骷髅的属性从 HOT 改为 DEFEAT，让闪电穿过去推开文字，打断致死规则。③ 取出 WIN，组成 BOLT IS WIN。</p>
-<p>玩家要提前判断闪电会碰到什么。我也想让玩家在下指令前，就能看出物品会沿哪条路移动、碰到谁。</p>
-</div></div></div>
-<div class="folio-panel"><h3>目标玩家</h3>
-<div class="folio-personas">
-<div><h4>喜欢研究规则的玩家</h4>
-<p>这类玩家喜欢观察物品之间的关系，再动手验证自己的猜想。</p><h5>关卡线索</h5>
-<p>我用道具的位置提示玩家，哪件物品挡住了去路，哪件能帮上忙。</p></div>
-<div><h4>喜欢提前规划的玩家</h4>
-<p>这类玩家喜欢先想好几步，再看结果和预期有什么差别。</p><h5>行动反馈</h5>
-<p>物品按回合行动，玩家能看出计划从哪一步开始出错。</p></div>
-</div>
-<h3>关卡难度</h3>
-<p>前几关可以从物品的日常用途猜到解法。后面几关还要算出每件物品走到哪里、在哪一回合与其他物品配合。</p></div>
-</div>
-</section>
-<section class="folio-chapter" id="mechanics"><div class="rv-board-heading"><h2><span class="case-chapter-no">02</span>玩法机制与谜题设计</h2><button type="button" class="rv-original-link" data-original-page="3" aria-haspopup="dialog" aria-controls="basin-original">原稿第 3 页</button></div>
-<div class="folio-row review-reading-flow">
-<div class="folio-panel"><h3>物品指令</h3>
-<p>角色会自己走向出口。玩家只能给物品安排移动和交互指令，提前为角色清出一条路。</p>
-<h3>01 设置指令</h3>
-<figure><a href="/assets/folios/alive-zh-3-114.webp" aria-label="01 设置指令 · 查看大图"><img src="/assets/folios/alive-zh-3-114.webp" width="822" height="176" alt="01 设置指令" loading="lazy" decoding="async"></a>
-
-</figure>
-<h3>02 物品互动</h3>
-<figure><a href="/assets/folios/alive-zh-3-116.webp" aria-label="02 物品互动 · 查看大图"><img src="/assets/folios/alive-zh-3-116.webp" width="822" height="149" alt="02 物品互动" loading="lazy" decoding="async"></a>
-
-</figure>
-<div class="review-comparison review-illustrated"><div><h3>03 回合顺序</h3>
-<p>按下 ALIVE 后，每回合都由物品按固定顺序行动，角色最后移动。</p>
-
-<p>轮到钥匙时，如果绳子还绑着它，它就无法移动。</p></div><figure><a href="/assets/folios/alive-zh-3-119.webp" aria-label="03 回合顺序 · 查看大图"><img src="/assets/folios/alive-zh-3-119.webp" width="822" height="63" alt="03 回合顺序" loading="lazy" decoding="async"></a>
-
-</figure></div>
-<h3>编排与执行</h3>
-<div class="jam-frames"><figure><a class="zoom" href="/assets/review/alive-room1-start.jpg"><img src="/assets/review/alive-room1-start.jpg" alt="第一关 · 角色会自行走向门，玩家只能给钥匙安排路线。" width="1922" height="1112" decoding="async" loading="lazy"></a><figcaption>第一关 · 角色会自行走向门，玩家只能给钥匙安排路线。</figcaption></figure><figure><a class="zoom" href="/assets/review/alive-room1-plan.jpg"><img src="/assets/review/alive-room1-plan.jpg" alt="第一关 · 钥匙先向下移动五格，还要向左移动并留出一回合开门。" width="2281" height="1287" decoding="async" loading="lazy"></a><figcaption>第一关 · 钥匙先向下移动五格，还要向左移动并留出一回合开门。</figcaption></figure></div><p>按下 ALIVE 后，物品和角色按回合行动，玩家可以对照时间轴检查开门时机。</p></div>
-<div class="folio-panel"><h3>谜题设计</h3>
-<p>我从出口往回设计。门锁着，需要钥匙。钥匙被绑住或够不到门，玩家就得借助另一件物品。</p>
-<h3>关卡目标 / 离开房间</h3>
-<figure><a href="/assets/folios/alive-zh-3-124.webp" aria-label="关卡目标 / 离开房间 · 查看大图"><img src="/assets/folios/alive-zh-3-124.webp" width="1008" height="434" alt="关卡目标 / 离开房间" loading="lazy" decoding="async"></a>
-
-</figure>
-<div class="jam-levels"><div><h3>第 02 关 / 剪绳释放钥匙</h3><figure><a href="/assets/folios/alive-zh-3-126.webp" aria-label="第 02 关 / 剪绳释放钥匙 · 查看大图"><img src="/assets/folios/alive-zh-3-126.webp" width="1008" height="295" alt="第 02 关 / 剪绳释放钥匙" loading="lazy" decoding="async"></a>
-
-</figure></div><div><h3 id="level-four">第 04 关 / 用跷跷板弹起钥匙</h3><figure><a href="/assets/folios/alive-zh-3-128.webp" aria-label="第 04 关 / 用跷跷板弹起钥匙 · 查看大图"><img src="/assets/folios/alive-zh-3-128.webp" width="1008" height="318" alt="第 04 关 / 用跷跷板弹起钥匙" loading="lazy" decoding="async"></a>
-
-</figure></div></div></div>
-<div class="folio-panel"><h3>线索与反馈</h3>
-<p>关卡名和道具的位置提示解法。玩家可以先预览路线，再对照实际结果修改指令。</p>
-<div class="review-comparison review-illustrated"><div><h3>01 目标与道具</h3>
-
-<p>① 关卡名提示钥匙的用途。② 玩家可以给钥匙下指令。③ 锁住的门挡在出口。</p></div><figure><a href="/assets/folios/alive-zh-3-134.webp" aria-label="01 目标与道具 · 查看大图"><img src="/assets/folios/alive-zh-3-134.webp" width="860" height="397" alt="01 目标与道具" loading="lazy" decoding="async"></a>
-
-</figure></div>
-<h3>02 指令预览</h3>
-<figure><a href="/assets/folios/alive-zh-3-137.webp" aria-label="02 指令预览 · 查看大图"><img src="/assets/folios/alive-zh-3-137.webp" width="860" height="285" alt="02 指令预览" loading="lazy" decoding="async"></a>
-
-</figure>
-<h3>03 失败反馈</h3>
-<p>角色被困时，玩家可以检查哪条路还没打通、哪个机关还没触发。角色被火烧到时，可以对照起火的回合和角色当时的位置。</p>
-<div class="jam-frames"><figure><a class="zoom" href="/assets/review/alive-room3-clear.jpg"><img src="/assets/review/alive-room3-clear.jpg" alt="第三关 · 门提前打开，角色顺利离开房间。" width="1913" height="1107" decoding="async" loading="lazy"></a><figcaption>第三关 · 门提前打开，角色顺利离开房间。</figcaption></figure><figure><a class="zoom" href="/assets/review/alive-room3-trapped.jpg"><img src="/assets/review/alive-room3-trapped.jpg" alt="第三关 · 门还锁着，角色被困在门前。" width="1905" height="1103" decoding="async" loading="lazy"></a><figcaption>第三关 · 门还锁着，角色被困在门前。</figcaption></figure></div></div>
-</div>
-</section>
-<section class="folio-chapter" id="process"><div class="rv-board-heading"><h2><span class="case-chapter-no">03</span>关卡制作与复盘</h2><button type="button" class="rv-original-link" data-original-page="4" aria-haspopup="dialog" aria-controls="basin-original">原稿第 4 页</button></div>
-<div class="folio-row review-reading-flow"><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>01 关卡顺序</h3><p>我先让玩家用钥匙开门，再把钥匙绑起来，让玩家加上剪绳这一步。后面的关卡需要玩家安排多件物品，在指定的回合互相配合。</p></div><figure><a href="/assets/folios/alive-zh-4-123.webp" aria-label="01 关卡顺序 · 查看大图"><img src="/assets/folios/alive-zh-4-123.webp" width="867" height="380" alt="01 关卡顺序" loading="lazy" decoding="async"></a>
-
-</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>02 网格布局</h3><p>我在网格上算出每件物品走到目标要几回合，再加上交互占用的回合，据此调整物品的起点。</p></div><figure><a href="/assets/folios/alive-zh-4-133.webp" aria-label="02 网格布局 · 查看大图"><img src="/assets/folios/alive-zh-4-133.webp" width="783" height="504" alt="02 网格布局" loading="lazy" decoding="async"></a>
-
-</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3 id="action-order">03 回合内的行动顺序</h3><p>程序员把物品的行动优先级做成了可调参数。我为每一关设定顺序，每回合都按这个顺序执行。</p><p>比如剪刀先剪断绳子，钥匙就能在同一回合移动。</p></div><figure><a href="/assets/folios/alive-zh-4-135.webp" aria-label="03 回合内的行动顺序 · 查看大图"><img src="/assets/folios/alive-zh-4-135.webp" width="783" height="325" alt="03 回合内的行动顺序" loading="lazy" decoding="async"></a>
-
-</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3 id="final-level">04 最终关难度</h3><p>参加试玩的队友和 Game Jam 玩家大多觉得最后一关太难。</p></div><figure><a href="/assets/folios/alive-zh-4-127.webp" aria-label="04 最终关难度 · 查看大图"><img src="/assets/folios/alive-zh-4-127.webp" width="867" height="534" alt="04 最终关难度" loading="lazy" decoding="async"></a>
-
-</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>多个物品的配合</h3><p>我原以为多让一件物品参与解谜，和让玩家多算几步差不多。</p><p>到了最后一关，玩家还得预判一件物品的行动会怎样改变其他物品接下来能做的事。</p></div><figure><a href="/assets/folios/alive-zh-4-144.webp" aria-label="多个物品的配合 · 查看大图"><img src="/assets/folios/alive-zh-4-144.webp" width="824" height="205" alt="多个物品的配合" loading="lazy" decoding="async"></a>
-
-</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>后续测试</h3><p>我计划每次只改一项，分别测试物品的位置、解谜步骤的多少和需要配合的物品数量，再根据玩家卡住的地方调整关卡顺序。</p></div><figure><a href="/assets/folios/alive-zh-4-148.webp" aria-label="后续测试 · 查看大图"><img src="/assets/folios/alive-zh-4-148.webp" width="824" height="545" alt="后续测试" loading="lazy" decoding="async"></a>
-
-</figure></div></div></div></section>
-</div>
-</div><dialog id="basin-original" class="br-dialog" aria-labelledby="br-title">
+<div class="doc-layout jam-reader"><aside class="side"><details class="contents" open><summary>章节目录</summary><nav aria-label="章节目录"><a href="#overview"><i class="case-toc-no">01</i>灵感与设计目标</a><a href="#mechanics"><i class="case-toc-no">02</i>指令与回合</a><a href="#puzzles"><i class="case-toc-no">03</i>谜题设计</a><a href="#process"><i class="case-toc-no">04</i>七关的编排与实现</a><a href="#testing"><i class="case-toc-no">05</i>最终关复盘</a></nav></details></aside><div class="jp-body"><section class="folio-chapter" id="overview"><div class="rv-board-heading"><h2><span class="case-chapter-no">01</span>灵感与设计目标</h2><button type="button" class="rv-original-link" data-original-page="2" aria-haspopup="dialog" aria-controls="basin-original">原稿第 2 页</button></div>
+    <p class="jp-lead">2025 年 CiGA Game Jam 的主题是「Alive」。我想起 GMTK 2023 的主题「Roles Reversed」，把平时拿在主角手里的道具变成了玩家控制的对象。</p>
+    <div class="jp-pair"><div><h4>Alive</h4><p>钥匙可以自己走到门前，剪刀可以主动剪断绳子。物品的行动能改变房间里的通行条件。</p></div><div><h4>Roles Reversed</h4><p>主角自己往外走，玩家负责安排物品的行动。解谜的重点变成了物品之间如何配合。</p></div></div>
+    <p>我把规划和执行分开，让玩家先想好每件物品的动作，再看它们按回合完成计划。</p>
+    <h3>《Baba Is You》的三个关卡</h3><div class="jp-study"><figure><a href="/assets/folios/alive-zh-research-1.webp" class="zoom"><img src="/assets/folios/alive-zh-research-1.webp" width="461" height="248" loading="lazy" decoding="async" alt="Baba Is You · 开场关卡"></a></figure><div><h4>开场关卡</h4><p>① FLAG IS WIN 把旗帜设为目标。② ROCK IS PUSH 让玩家能推开石头。③ WALL IS STOP 限制通路。</p><p>这段短路线上，目标、障碍和能用的东西都看得见。我把第一关的门和钥匙也放在同一屏里。</p></div></div><div class="jp-study"><figure><a href="/assets/folios/alive-zh-research-2.webp" class="zoom"><img src="/assets/folios/alive-zh-research-2.webp" width="461" height="245" loading="lazy" decoding="async" alt="Baba Is You · Out of Reach"></a></figure><div><h4>Out of Reach</h4><p>① 让石头沉入水中开路。② 走到 ROCK IS PUSH 旁。③ 用 WIN 替换 PUSH，组成 ROCK IS WIN，碰另一块石头过关。</p><p>移开石头后，玩家才够得到文字。第二关里，我也让剪断绳子这个动作直接改变钥匙能做的事。</p></div></div><div class="jp-study"><figure><a href="/assets/folios/alive-zh-research-3.webp" class="zoom"><img src="/assets/folios/alive-zh-research-3.webp" width="461" height="233" loading="lazy" decoding="async" alt="Baba Is You · Research Facility"></a></figure><div><h4>Research Facility</h4><p>① 组成 BOLT IS MOVE 让闪电自己移动。② 把骷髅的 HOT 改为 DEFEAT，闪电就能通过并推开文字，打断致死规则。③ 取出 WIN，组成 BOLT IS WIN。</p><p>闪电会自己行动，玩家要预判它会碰到什么。我用物品的位置和路线预览，帮助玩家在执行前判断谁会先碰到谁。</p></div></div>
+    <h3>目标玩家</h3><div class="jp-pair"><div><h4>喜欢研究规则的玩家</h4><p>他们习惯先观察再验证。我把目标、可用物品和限制它们的障碍放在同一画面里。</p></div><div><h4>喜欢规划步骤的玩家</h4><p>他们想看出计划在哪一步出了错。我让玩家对照路线和时间轴，检查每个回合的结果。</p></div></div>
+    <p class="jp-end">我希望玩家一开始能从物品的日常用途猜到解法。后面的谜题再逐步要求他们判断物品能否行动、在哪里碰面，以及哪一回合碰面。</p></section>
+<section class="folio-chapter" id="mechanics"><div class="rv-board-heading"><h2><span class="case-chapter-no">02</span>指令与回合</h2><button type="button" class="rv-original-link" data-original-page="3" aria-haspopup="dialog" aria-controls="basin-original">原稿第 3 页</button></div>
+    <p class="jp-lead">角色每回合都会自己往门口走。玩家能做的是提前给物品排好指令，在角色到达前清出一条路。</p>
+    <h3>第一关的钥匙</h3>
+    <p>我在关卡名里提示钥匙的用途，把能移动的钥匙放在房间中间，让上锁的门挡在唯一的出口。</p>
+    <div class="jp-grid jam-frames"><figure><a href="/assets/review/alive-room1-start.jpg" class="zoom"><img src="/assets/review/alive-room1-start.jpg" width="1922" height="1112" loading="lazy" decoding="async" alt="第一关 · 标题提示钥匙的用途。人物走向出口，玩家可以给钥匙安排路线。"></a><figcaption>第一关 · 标题提示钥匙的用途。人物走向出口，玩家可以给钥匙安排路线。</figcaption></figure><figure><a href="/assets/review/alive-room1-plan.jpg" class="zoom"><img src="/assets/review/alive-room1-plan.jpg" width="2281" height="1287" loading="lazy" decoding="async" alt="路线预览 · 钥匙先下移五格，还要左移到门前，留一回合开门。"></a><figcaption>路线预览 · 钥匙先下移五格，还要左移到门前，留一回合开门。</figcaption></figure></div>
+    <dl class="jp-inputs">
+       <div><dt>鼠标左键</dt><dd>选择要编排的物品。</dd></div>
+       <div><dt>W A S D</dt><dd>每移动一格占一回合，路线显示物品会经过哪些格子。</dd></div>
+       <div><dt>F</dt><dd>交互或停留一回合。钥匙走到门前后，还需要一次交互才能开门。</dd></div>
+       <div><dt>ALIVE!</dt><dd>执行计划。物品按固定顺序行动，轮到哪一件，就检查它能否执行指令。角色最后行动。</dd></div>
+       <div><dt>R</dt><dd>重置指令，重新安排物品的行动。</dd></div>
+    </dl>
+    <h3>路线预览与失败反馈</h3>
+    <div class="jp-timing">
+      <div class="jp-clock"><figure><a href="/assets/review/jam/key-path.png" class="zoom"><img src="/assets/review/jam/key-path.png" width="122" height="306" loading="lazy" decoding="async" alt="钥匙向下移动五格的路线预览"></a></figure><figure><a href="/assets/review/jam/timeline.png" class="zoom"><img src="/assets/review/jam/timeline.png" width="704" height="142" loading="lazy" decoding="async" alt="时间轴上的五次移动"></a></figure></div>
+      <p>第一关里，钥匙向下走五格，时间轴上就多了五回合。玩家可以先看路线有没有走对，再查开门的时间是否赶得上角色抵达。</p>
+    </div>
+    <div class="jp-grid jam-frames"><figure><a href="/assets/review/alive-room3-clear.jpg" class="zoom"><img src="/assets/review/alive-room3-clear.jpg" width="1913" height="1107" loading="lazy" decoding="async" alt="第三关 · 门提前打开，角色顺利离开房间。"></a><figcaption>第三关 · 门提前打开，角色顺利离开房间。</figcaption></figure><figure><a href="/assets/review/alive-room3-trapped.jpg" class="zoom"><img src="/assets/review/alive-room3-trapped.jpg" width="1905" height="1103" loading="lazy" decoding="async" alt="第三关 · 门还锁着，角色被困在门前。"></a><figcaption>第三关 · 门还锁着，角色被困在门前。</figcaption></figure></div>
+    <div class="jp-pair"><div><h4>角色被困</h4><p>先检查路有没有打通，再看钥匙轮到行动时能否移动、开门的回合是否足够早。</p></div><div><h4>角色被火烧到</h4><p>检查起火时角色的位置。火出现在前方能让角色停步，出现在脚下就会导致失败。</p></div></div></section>
+<section class="folio-chapter" id="puzzles"><div class="rv-board-heading"><h2><span class="case-chapter-no">03</span>谜题设计</h2><button type="button" class="rv-original-link" data-original-page="3" aria-haspopup="dialog" aria-controls="basin-original">原稿第 3 页</button></div>
+    <p class="jp-lead">我从「让角色离开房间」这个目标往回推。挡住角色的东西是锁，能解除障碍的物品是钥匙。再决定这把钥匙需要什么条件才能生效。</p>
+    <div class="jp-tools"><figure><a href="/assets/review/jam/tools.png" class="zoom"><img src="/assets/review/jam/tools.png" width="998" height="96" loading="lazy" decoding="async" alt="钥匙开门，剪刀剪绳，炸弹破墙"></a></figure></div>
+    <table class="jp-table jp-locks"><thead><tr><th scope="col">锁 · 障碍</th><th scope="col">钥匙 · 手段</th><th scope="col">解锁方式</th></tr></thead><tbody><tr><th scope="row">门锁着</th><td>钥匙</td><td>走到门前，再花一回合开门。</td></tr><tr><th scope="row">钥匙被绑住</th><td>剪刀</td><td>剪断绳子，钥匙才能移动。</td></tr><tr><th scope="row">墙挡住去路</th><td>炸弹</td><td>把炸弹移到墙边，引爆后打开通路。</td></tr><tr><th scope="row">钥匙过不了墙</th><td>石头、跷跷板和钥匙</td><td>让三件物品在合适的位置相遇，用跷跷板把钥匙弹过去。</td></tr><tr><th scope="row">角色到得太早</th><td>火堆</td><td>让角色在火堆前停步，给其他物品争取时间。</td></tr></tbody></table>
+    <div class="jp-case"><figure><a href="/assets/review/jam/level2.png" class="zoom"><img src="/assets/review/jam/level2.png" width="537" height="379" loading="lazy" decoding="async" alt="第二关标出剪刀、钥匙和门"></a><figcaption>① 剪刀　② 钥匙　③ 门</figcaption></figure>
+    <div><h3>第 2 关 · 剪断绳子</h3><p>我保留了第一关的门和钥匙，只给钥匙加了一根绳子。玩家知道怎么开门，眼前的新问题是怎样让钥匙先动起来。</p>
+    <p>剪刀剪断绳子后，钥匙才能移到门前。开门仍然是最后一步。</p></div></div>
+    <div class="jp-case" id="level-four"><figure><a href="/assets/review/jam/level4.png" class="zoom"><img src="/assets/review/jam/level4.png" width="537" height="379" loading="lazy" decoding="async" alt="第四关中石头、跷跷板与钥匙的初始位置"></a><figcaption>① 石头　② 跷跷板　③ 钥匙</figcaption></figure>
+    <div><h3>第 4 关 · 弹射钥匙</h3><p>我在钥匙和门之间加了一堵墙。单独给钥匙安排路线，永远到不了门前。</p>
+    <p>玩家要把石头、跷跷板和钥匙安排到能相互作用的位置，让石头压下跷跷板，把钥匙弹过墙。这里的解锁手段由三件物品共同组成。</p></div></div></section>
+<section class="folio-chapter" id="process"><div class="rv-board-heading"><h2><span class="case-chapter-no">04</span>七关的编排与实现</h2><button type="button" class="rv-original-link" data-original-page="4" aria-haspopup="dialog" aria-controls="basin-original">原稿第 4 页</button></div>
+    <p class="jp-lead">2025 年 CiGA Game Jam 的 48 小时里，我们两名策划和三名程序员完成了七关可玩的原型。我负责玩法、关卡和叙事设计，画出每关的网格，和程序员一起确定物品的执行顺序。</p>
+    <ol class="jp-flow"><li>分析主题与参考</li><li>确定核心玩法</li><li>设计谜题与线索</li><li>编排七关</li><li>协作实现</li><li>试玩复盘</li></ol>
+    <h3>七关的学习顺序</h3>
+    <p>我按玩家要理解的新关系安排关卡。先让一个动作成为下一步的前提，再让几件物品一起完成一个动作，最后让多件事同时发生。</p>
+    <ol class="jp-levels"><li><b>钥匙与门</b><span>从物品用途判断怎样开门。</span></li><li><b>剪刀与绳子</b><span>先让钥匙恢复行动。</span></li><li><b>炸弹与墙</b><span>用爆炸改变房间的通路。</span></li><li><b>石头、跷跷板与钥匙</b><span>安排三件物品配合。</span></li><li><b>火堆与角色</b><span>用停步改变抵达时间。</span></li><li><b>火堆与爆炸</b><span>预判两件事怎样相互影响。</span></li><li><b>四组关系并行</b><span>同时安排多组物品的行动和时机。</span></li></ol>
+    <h3>用网格检查解法</h3>
+    <p>我先在网格上标出起点、障碍和汇合位置。移动一格算一回合，交互再加一回合，最后回到实机里检查每件物品轮到行动时能不能执行指令。</p>
+    <div class="jp-grid jp-before"><figure><a href="/assets/review/jam/level2-grid.jpg" class="zoom"><img src="/assets/review/jam/level2-grid.jpg" width="938" height="713" loading="lazy" decoding="async" alt="第二关的设计表格和第三回合的状态"></a><figcaption>第二关草稿 · 黄色是角色，橙色是剪刀，红色是钥匙，黑色是门。下图记录第三回合结束时的位置。</figcaption></figure><figure><a href="/assets/review/jam/level2.png" class="zoom"><img src="/assets/review/jam/level2.png" width="537" height="379" loading="lazy" decoding="async" alt="第二关实机的剪刀、钥匙和门"></a><figcaption>实机 · ① 剪刀在 ② 钥匙上方，③ 门在钥匙左边。</figcaption></figure></div>
+    <div id="action-order">
+    <section class="al-turn" aria-labelledby="al-question" data-order="0" data-step="2">
+      <h3 id="al-question">第二关的行动顺序</h3>
+      <p class="al-lede">玩家按下 ALIVE 后，物品按优先级依次行动，轮到哪件物品，就检查它的行动条件，人物最后行动。</p>
+      <div class="al-comparison">
+        <figure class="al-figure">
+          <figcaption>
+            <span>回合结算 · 交互示意</span>
+            <button type="button" class="al-run" hidden data-play-label="播放本回合" data-stop-label="暂停">播放本回合</button>
+          </figcaption>
+          <svg class="al-art" viewBox="0 0 640 288" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="al-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="10" r="1" fill="#81bea6" opacity=".27"/>
+              </pattern>
+              <path id="al-key" fill-rule="evenodd" d="M29-9H108V13H99V7H90V17H80V7H29A31 31 0 1 1 29-9ZM-18 0A18 18 0 1 0 18 0A18 18 0 1 0-18 0Z"/>
+              <g id="al-blade">
+                <path d="M-46-5H9L108 1Q104 8 84 9L6 8-46 5Z" fill="#ceddd9" stroke="#12231f" stroke-width="2"/>
+                <path d="M8 2 103 2Q97 6 82 6H10Z" fill="#fffdf2"/>
+                <path fill="#fa8465" fill-rule="evenodd" stroke="#12231f" stroke-width="2"
+                  d="M-17-6Q-42-5-48-12Q-57-23-78-22Q-111-21-110 1Q-109 24-80 23Q-61 22-47 10L-17 6ZM-60 0Q-62 10-80 11Q-97 12-97 0Q-97-11-79-11Q-63-11-60 0Z"/>
+              </g>
+            </defs>
+            <rect width="640" height="288" fill="url(#al-dots)"/>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M206 249H571" stroke="#53776c" stroke-width="1.5"/>
+              <path d="M243 244V254M450 244V254" stroke="#87b4a7" stroke-width="2"/>
+              <path d="M266 22H302" stroke="#aac4ba" stroke-width="5"/>
+              <g stroke="#ecc699" stroke-width="6">
+                <path class="al-rope" d="M284 22V178"/>
+                <g class="al-split">
+                  <path d="M284 22V47Q284 64 298 62"/>
+                  <path d="M280 142Q292 131 301 147T294 173L289 176"/>
+                </g>
+              </g>
+              <use class="al-ghost" href="#al-key" x="243" y="194" stroke="#9ec7b9" stroke-dasharray="4 5" stroke-width="2"/>
+              <g class="al-path" stroke-width="3">
+                <path d="M365 194H404" stroke="currentColor" stroke-dasharray="5 7"/>
+                <path class="al-to" d="M399 186L410 194 399 202" stroke="currentColor"/>
+                <path class="al-no" d="M393 185L411 203M411 185L393 203" stroke="currentColor" stroke-width="5"/>
+              </g>
+            </g>
+            <g transform="translate(243 194)">
+              <g class="al-key">
+                <use href="#al-key" y="5" fill="#bc7929" stroke="#12231f" stroke-width="3"/>
+                <use href="#al-key" fill="#ffd06a" stroke="#ffe5a0" stroke-width="2"/>
+                <path d="M-25 1A25 25 0 0 1 23-10M30-4H99" fill="none" stroke="#fff2c5" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+            <path class="al-knot" d="M284 176L275 205M293 179L284 205M301 180L293 204" fill="none" stroke="#ab6940" stroke-width="6" stroke-linecap="round"/>
+            <g transform="translate(209 93)">
+              <use class="al-up" href="#al-blade"/>
+              <use class="al-down" href="#al-blade"/>
+              <circle r="7" fill="#132a24" stroke="#e3e5dc" stroke-width="3"/>
+            </g>
+          </svg>
+          <div class="al-status" role="status" aria-atomic="true" data-stayed="钥匙留在原处">
+            <span>剪刀先行动</span><strong>钥匙移动</strong>
+          </div>
+        </figure>
+        <div class="al-reading">
+          <div class="al-choices" role="group" aria-label="选择先行动的物品" hidden><button type="button" data-al-order="0" aria-pressed="true">剪刀先行动</button><button type="button" data-al-order="1" aria-pressed="false">钥匙先行动</button></div>
+          <div class="al-steps" aria-label="剪刀先行动" role="group"><button type="button" data-al-step="0" disabled><span>初始</span><strong>钥匙被束缚</strong><small>剪刀的交互和钥匙的移动都排在这一回合。</small></button><button type="button" data-al-step="1" disabled><span>01</span><strong>剪刀剪断束缚</strong><small>剪刀的交互生效，钥匙随即恢复自由。</small></button><button type="button" data-al-step="2" disabled aria-current="step"><span>02</span><strong>钥匙移动</strong><small>轮到钥匙时，移动条件已经满足。</small></button></div><div class="al-steps" aria-label="钥匙先行动" role="group" hidden><button type="button" data-al-step="0" disabled><span>初始</span><strong>钥匙被束缚</strong><small>剪刀的交互和钥匙的移动都排在这一回合。</small></button><button type="button" data-al-step="1" disabled><span>01</span><strong>钥匙无法移动</strong><small>轮到钥匙时，束缚还在，移动条件不成立。</small></button><button type="button" data-al-step="2" disabled aria-current="step"><span>02</span><strong>剪刀剪断束缚</strong><small>钥匙的行动顺序已经过去，这一回合仍停在原处。</small></button></div>
+        </div>
+      </div>
+      </section></div>
+    <p>如果钥匙先行动，即使剪刀紧接着剪断绳子，钥匙也要等到下一回合。我把剪刀排在钥匙前面，玩家就可以让剪绳和移动在同一回合完成。</p>
+    <h3>与程序员确定执行规则</h3>
+    <p>我把每件物品的行动拆成四步，程序员据此调整实现，搭建了底层框架和顺序编辑功能。我可以在编辑器里为每关设置优先级，玩家只需要编排动作。</p>
+    <ol class="jp-beats"><li><b>读取序号</b><span>找到下一件物品。</span></li><li><b>检查条件</b><span>检查此刻能否行动。</span></li><li><b>更新状态</b><span>记录当前状态。</span></li><li><b>执行动作</b><span>执行可用的指令。</span></li></ol></section>
+<section class="folio-chapter" id="testing"><div class="rv-board-heading"><h2><span class="case-chapter-no">05</span>最终关复盘</h2><button type="button" class="rv-original-link" data-original-page="4" aria-haspopup="dialog" aria-controls="basin-original">原稿第 4 页</button></div>
+    <div id="final-level"><p class="jp-lead">我观察了队友和 Jam 玩家的试玩。大多数人的反馈是最后一关太难。我原本以为多加一组事件，和让钥匙多走几格差不多。</p>
+    <div class="jp-split jp-final"><figure><a href="/assets/review/jam/level7.png" class="zoom"><img src="/assets/review/jam/level7.png" width="612" height="432" loading="lazy" decoding="async" alt="第七关中五处物品关系的标记"></a><figcaption>第 7 关 · 四组行动同时进行，图中标出了五处交互。</figcaption></figure>
+    <div><h3>最终关的物品关系</h3>
+    <ol class="jp-points"><li>钥匙打开出口。</li><li>火堆改变角色到达的时间。</li><li>跷跷板把钥匙送过障碍。</li><li>炸弹炸开挡路的墙。</li><li>剪刀解除钥匙的束缚。</li></ol></div></div></div>
+    <p>多走几格，只需要重算抵达时间。但剪刀晚一回合，钥匙就晚一回合出发。这时能不能在角色抵达前开门，还取决于火堆让角色在哪里停步。玩家要重新检查受影响的每一步。</p>
+    <h3>后续的难度测试</h3>
+    <p>我会保留核心规则，每次只改一项，观察玩家从哪一步开始算错。</p>
+    <table class="jp-table jp-trials"><thead><tr><th scope="col">调整项</th><th scope="col">改动</th><th scope="col">观察重点</th></tr></thead><tbody><tr><th scope="row">空间与路径</th><td>移动起点或汇合点。</td><td>玩家能否算出抵达时间。</td></tr><tr><th scope="row">前置步骤</th><td>增加或减少解锁前的步骤。</td><td>玩家是否知道哪一步必须先做。</td></tr><tr><th scope="row">并行事件</th><td>改变需要同时完成的组合。</td><td>玩家能否预判改动会影响哪些物品。</td></tr></tbody></table>
+    <p class="jp-end">下次我会在设计阶段先列出可能要反复修改的部分，把物品布局、事件组合和关卡顺序做成可调配置。拿到试玩反馈后，再改动配置并重新验证。</p></section></div></div><dialog id="basin-original" class="br-dialog" aria-labelledby="br-title">
       <div class="br-tools">
         <strong id="br-title">ALIVE! · 作品集原排版</strong>
         <div class="br-pages">

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALIVE! | Klein Yang</title>
     <link rel="alternate" hreflang="en" href="/en/projects/alive/"><link rel="alternate" hreflang="zh-CN" href="/projects/alive/">
     <link rel="icon" href="/assets/review/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css?v=925c85827"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/assets/review/case-recording.js?v=e91a91cc9"></script><link rel="stylesheet" href="/assets/review/jam-reading.css?v=bc6454e900">
+    <link rel="stylesheet" href="/assets/palette.css"><link rel="stylesheet" href="/assets/portfolio.css"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/review/basin-reader.css"><link rel="stylesheet" href="/assets/review/case-reading.css?v=925c85827"><script defer src="/assets/review/basin-reader.js"></script><script defer src="/assets/review/case-recording.js?v=e91a91cc9"></script><link rel="stylesheet" href="/assets/review/jam-reading.css?v=40d95eefa2"><link rel="stylesheet" href="/assets/review/jam/alive.css?v=5beca7a3d1"><script defer src="/assets/review/jam/alive.js?v=7e87cda9d5"></script>
     <link rel="stylesheet" href="/assets/review/review.css?v=06e786bbd"><link rel="stylesheet" href="/assets/review/project-toc.css?v=abbc27675d"><script defer src="/assets/review/project-toc.js?v=1637b3a1f4"></script><script defer src="/assets/portfolio.js?v=8121285672"></script>
     <link rel="stylesheet" href="/assets/lightbox.css"><script defer src="/assets/lightbox.js"></script></head>
     <body class="rv rv-alive"><a href="#main" class="skip">Skip to content</a>
@@ -11,108 +11,131 @@
     <div class="rv-project-top"><div><div><p class="rv-kicker">Team project <span>/</span> Turn-based puzzle game</p><h1>ALIVE!</h1></div><div><p class="rv-overview">Players program everyday objects to guide a character who walks on their own. Across seven rooms, players decide when a pair of scissors, a key and other objects should move or interact.</p></div></div>
     <section class="rv-project-info"><dl class="rv-facts"><div><dt>Completed</dt><dd><time datetime="2025-07">2025.07</time></dd></div><div><dt>Duration</dt><dd>2 days</dd></div><div><dt>Software</dt><dd>Unity · C#</dd></div><div><dt>Production</dt><dd>CiGA Game Jam · Team of five</dd></div></dl><div class="rv-credit-grid"><div><h2>My role <span>· Gameplay and level design</span></h2><p>I designed the gameplay, all seven levels and the story. I worked with the programmers to decide the order in which objects act each turn.</p></div><div><h2>Design goal</h2><p>I wanted players to predict how one object’s actions would affect the next as they planned their moves.</p></div></div></section>
     <nav class="rv-basin-links" aria-label="Project resources"><div><a href="/assets/review/alive-web/?lang=en" data-case-game data-embed="/assets/review/alive-web/?lang=en" aria-label="ALIVE! · Play in browser">Play in browser</a><a data-case-demo href="#gameplay-demo">Gameplay Demo</a></div><button type="button" class="rv-original-link" data-original-page="1" aria-haspopup="dialog" aria-controls="basin-original">Original portfolio</button></nav><figure class="case-recording" id="gameplay-demo"><div class="case-stage"><a class="case-play-poster" href="https://www.youtube.com/watch?v=eOkLgzZdaq0" data-embed="https://www.youtube-nocookie.com/embed/eOkLgzZdaq0?autoplay=1&amp;playsinline=1" aria-label="ALIVE! · Gameplay Demo"><img src="/assets/folios/alive-en-cover.webp" alt=""><span aria-hidden="true"></span></a></div><figcaption class="case-game-tools" hidden><span>E Start · Click to select · WASD Move · F Interact · Alive! Run · R Reset</span><button type="button" data-game-fullscreen>Fullscreen</button><button type="button" data-game-close>End game</button></figcaption></figure></div></header>
-<div class="doc-layout jam-reader"><aside class="side"><details class="contents" open><summary>Chapters</summary><nav aria-label="Chapters"><a href="#overview"><i class="case-toc-no">01</i>Inspiration and research</a><a href="#mechanics"><i class="case-toc-no">02</i>Mechanics and puzzle design</a><a href="#process"><i class="case-toc-no">03</i>Level design and playtesting</a></nav></details></aside>
-<div lang="en">
-<section class="folio-chapter" id="overview"><div class="rv-board-heading"><h2><span class="case-chapter-no">01</span>Inspiration and research</h2><button type="button" class="rv-original-link" data-original-page="2" aria-haspopup="dialog" aria-controls="basin-original">Original · p. 2</button></div>
-<div class="folio-row review-reading-flow">
-<div class="folio-panel"><h3>Jam theme</h3>
-<p>The theme “Alive” reminded me of “Roles Reversed” from the 2023 GMTK Game Jam. What could players do if the items a hero usually carries came to life?</p>
-<p>I gave players control of the objects in the room. They queue up commands, press ALIVE and watch to see if the character can get out.</p></div>
-<div class="folio-panel"><h3>Early ideas</h3>
-<figure><a href="/assets/folios/alive-en-2-122.webp" aria-label="Early ideas · Full size"><img src="/assets/folios/alive-en-2-122.webp" width="2205" height="545" alt="Early ideas" loading="lazy" decoding="async"></a>
-
-</figure></div>
-</div>
-<div class="folio-row review-reading-flow">
-<div class="folio-panel"><h3>Puzzle design in Baba Is You</h3>
-<div class="folio-example"><a href="/assets/folios/alive-en-research-1.webp"><img src="/assets/folios/alive-en-research-1.webp" width="450" height="221" alt="01 Opening puzzle · Make the goal, obstacle and tools legible" loading="lazy" decoding="async"></a><div><h4>01 Opening puzzle</h4>
-<p>① FLAG IS WIN sets the goal. ② ROCK IS PUSH lets players push rocks aside. ③ WALL IS STOP makes walls block the way.</p>
-<p>In my first room, I put the door and the key in view together so players could see both the goal and the tool they needed.</p>
-</div></div>
-<div class="folio-example"><a href="/assets/folios/alive-en-research-2.webp"><img src="/assets/folios/alive-en-research-2.webp" width="450" height="218" alt="02 Out of Reach · Turn one result into the next prerequisite" loading="lazy" decoding="async"></a><div><h4>02 Out of Reach</h4>
-<p>① Push a rock into the water to open a path. ② Walk over to ROCK IS PUSH. ③ Replace PUSH with WIN to form ROCK IS WIN, then touch another rock to finish.</p>
-<p>Once the rock sinks, players can reach the words. I wanted the result of one action to give players a clue about what to do next.</p>
-</div></div>
-<div class="folio-example"><a href="/assets/folios/alive-en-research-3.webp"><img src="/assets/folios/alive-en-research-3.webp" width="450" height="218" alt="03 Research Facility · Use autonomous movement to unlock indirectly" loading="lazy" decoding="async"></a><div><h4>03 Research Facility</h4>
-<p>① Form BOLT IS MOVE to set the bolt in motion. ② Change the skulls’ property from HOT to DEFEAT so the bolt can pass through and push the words apart. ③ Retrieve WIN and form BOLT IS WIN.</p>
-<p>Players have to predict what the bolt will hit. I wanted them to be able to trace an object’s path and anticipate what it would touch before giving it a command.</p>
-</div></div></div>
-<div class="folio-panel"><h3>Target players</h3>
-<div class="folio-personas">
-<div><h4>Players who like discovering rules</h4>
-<p>These players watch how objects interact and test their ideas about how the rules work.</p><h5>Visual clues</h5>
-<p>I placed objects where players could see what was blocking the way and what might help.</p></div>
-<div><h4>Players who like planning ahead</h4>
-<p>These players plan several moves ahead and compare the results with what they expected.</p><h5>Feedback</h5>
-<p>Watching the objects act turn by turn helps players spot where their plan went wrong.</p></div>
-</div>
-<h3>Puzzle difficulty</h3>
-<p>Players can solve the early puzzles by thinking about how they would use each object in real life. Later puzzles also ask them to work out where and when the objects need to meet.</p></div>
-</div>
-</section>
-<section class="folio-chapter" id="mechanics"><div class="rv-board-heading"><h2><span class="case-chapter-no">02</span>Mechanics and puzzle design</h2><button type="button" class="rv-original-link" data-original-page="3" aria-haspopup="dialog" aria-controls="basin-original">Original · p. 3</button></div>
-<div class="folio-row review-reading-flow">
-<div class="folio-panel"><h3>Object commands</h3>
-<p>The character walks toward the exit automatically. Players clear a path by telling objects where to move and when to interact.</p>
-<h3>01 Assigning commands</h3>
-<figure><a href="/assets/folios/alive-en-3-114.webp" aria-label="01 Assigning commands · Full size"><img src="/assets/folios/alive-en-3-114.webp" width="945" height="203" alt="01 Assigning commands" loading="lazy" decoding="async"></a>
-
-</figure>
-<h3>02 Object interactions</h3>
-<figure><a href="/assets/folios/alive-en-3-116.webp" aria-label="02 Object interactions · Full size"><img src="/assets/folios/alive-en-3-116.webp" width="945" height="141" alt="02 Object interactions" loading="lazy" decoding="async"></a>
-
-</figure>
-<div class="review-comparison review-illustrated"><div><h3>03 Turn order</h3>
-<p>After players press ALIVE, objects act in a fixed order each turn. The character moves last.</p>
-
-<p>If the key is still tied up when its turn comes, it can’t move.</p></div><figure><a href="/assets/folios/alive-en-3-119.webp" aria-label="03 Turn order · Full size"><img src="/assets/folios/alive-en-3-119.webp" width="945" height="78" alt="03 Turn order" loading="lazy" decoding="async"></a>
-
-</figure></div>
-<h3>Planning and execution</h3>
-<div class="jam-frames"><figure><a class="zoom" href="/assets/review/alive-room1-start.jpg"><img src="/assets/review/alive-room1-start.jpg" alt="Level 1 · The character walks to the door on their own. The player controls the key." width="1922" height="1112" decoding="async" loading="lazy"></a><figcaption>Level 1 · The character walks to the door on their own. The player controls the key.</figcaption></figure><figure><a class="zoom" href="/assets/review/alive-room1-plan.jpg"><img src="/assets/review/alive-room1-plan.jpg" alt="Level 1 · The key moves down five tiles. It still needs to move left and spend a turn unlocking the door." width="2281" height="1287" decoding="async" loading="lazy"></a><figcaption>Level 1 · The key moves down five tiles. It still needs to move left and spend a turn unlocking the door.</figcaption></figure></div><p>Pressing ALIVE runs the plan one turn at a time. The timeline helps the player check when the door opens.</p></div>
-<div class="folio-panel"><h3>Puzzle design</h3>
-<p>I worked backward from the exit. A locked door needs a key. If the key is tied up or out of reach, players need another object to help.</p>
-<h3>Goal / Leave the room</h3>
-<figure><a href="/assets/folios/alive-en-3-124.webp" aria-label="Goal · Get the character out of the room · Full size"><img src="/assets/folios/alive-en-3-124.webp" width="1133" height="425" alt="Goal · Get the character out of the room" loading="lazy" decoding="async"></a>
-
-</figure>
-<div class="jam-levels"><div><h3>Level 02 / Cutting the key free</h3><figure><a href="/assets/folios/alive-en-3-126.webp" aria-label="Level 02 / Cutting the key free · Full size"><img src="/assets/folios/alive-en-3-126.webp" width="1133" height="266" alt="Level 02 / Cutting the key free" loading="lazy" decoding="async"></a>
-
-</figure></div><div><h3 id="level-four">Level 04 / Launching the key with a seesaw</h3><figure><a href="/assets/folios/alive-en-3-128.webp" aria-label="Level 04 / Launching the key with a seesaw · Full size"><img src="/assets/folios/alive-en-3-128.webp" width="1133" height="315" alt="Level 04 / Launching the key with a seesaw" loading="lazy" decoding="async"></a>
-
-</figure></div></div></div>
-<div class="folio-panel"><h3>Clues and feedback</h3>
-<p>The level title and the placement of objects suggest a solution. Players can preview a route, then compare it with what actually happens and revise their commands.</p>
-<div class="review-comparison review-illustrated"><div><h3>01 Goals and tools</h3>
-
-<p>① The title hints at what to do with the key. ② Players can give the key commands. ③ A locked door blocks the exit.</p></div><figure><a href="/assets/folios/alive-en-3-134.webp" aria-label="01 Goals and tools · Full size"><img src="/assets/folios/alive-en-3-134.webp" width="1017" height="348" alt="01 Goals and tools" loading="lazy" decoding="async"></a>
-
-</figure></div>
-<h3>02 Command preview</h3>
-<figure><a href="/assets/folios/alive-en-3-137.webp" aria-label="02 Command preview · Full size"><img src="/assets/folios/alive-en-3-137.webp" width="1017" height="320" alt="02 Command preview" loading="lazy" decoding="async"></a>
-
-</figure>
-<h3>03 Failure feedback</h3>
-<p>If the character gets stuck, players can check for a blocked route or a missed interaction. If the character catches fire, players can check where the character was on the turn the fire started.</p>
-<div class="jam-frames"><figure><a class="zoom" href="/assets/review/alive-room3-clear.jpg"><img src="/assets/review/alive-room3-clear.jpg" alt="Level 3 · The door opens in time for the character to leave." width="1913" height="1107" decoding="async" loading="lazy"></a><figcaption>Level 3 · The door opens in time for the character to leave.</figcaption></figure><figure><a class="zoom" href="/assets/review/alive-room3-trapped.jpg"><img src="/assets/review/alive-room3-trapped.jpg" alt="Level 3 · The character gets stuck because the door is still locked." width="1905" height="1103" decoding="async" loading="lazy"></a><figcaption>Level 3 · The character gets stuck because the door is still locked.</figcaption></figure></div></div>
-</div>
-</section>
-<section class="folio-chapter" id="process"><div class="rv-board-heading"><h2><span class="case-chapter-no">03</span>Level design and playtesting</h2><button type="button" class="rv-original-link" data-original-page="4" aria-haspopup="dialog" aria-controls="basin-original">Original · p. 4</button></div>
-<div class="folio-row review-reading-flow"><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>01 Level order</h3><p>The first room asks players to open a door with a key. In the second, I tied up the key so players would have to cut it free first. Later puzzles require several objects to work together on specific turns.</p></div><figure><a href="/assets/folios/alive-en-4-123.webp" aria-label="01 Level order · Full size"><img src="/assets/folios/alive-en-4-123.webp" width="877" height="446" alt="01 Level order" loading="lazy" decoding="async"></a>
-
-</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>02 Grid layout</h3><p>I counted how many turns each object needed to reach its destination on the grid, including turns spent interacting. Then I adjusted the starting positions to get the timing right.</p></div><figure><a href="/assets/folios/alive-en-4-133.webp" aria-label="02 Grid layout · Full size"><img src="/assets/folios/alive-en-4-133.webp" width="786" height="529" alt="02 Grid layout" loading="lazy" decoding="async"></a>
-
-</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3 id="action-order">03 Action order within a turn</h3><p>The programmers made each object’s priority adjustable. I set the order for each level, and the game follows it every turn.</p><p>When the scissors act first, the key can move on the same turn it’s cut free.</p></div><figure><a href="/assets/folios/alive-en-4-135.webp" aria-label="03 Action order within a turn · Full size"><img src="/assets/folios/alive-en-4-135.webp" width="786" height="372" alt="03 Action order within a turn" loading="lazy" decoding="async"></a>
-
-</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3 id="final-level">04 Final level difficulty</h3><p>Most teammates and Game Jam participants who tried the final puzzle found it too difficult.</p></div><figure><a href="/assets/folios/alive-en-4-127.webp" aria-label="04 Final level difficulty · Full size"><img src="/assets/folios/alive-en-4-127.webp" width="877" height="336" alt="04 Final level difficulty" loading="lazy" decoding="async"></a>
-
-</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>Coordinating objects</h3><p>I thought adding another object would be like asking players to plan a few more moves ahead.</p><p>In the final puzzle, they also had to predict how one object’s actions would change what the others could do next.</p></div><figure><a href="/assets/folios/alive-en-4-145.webp" aria-label="Coordinating objects · Full size"><img src="/assets/folios/alive-en-4-145.webp" width="825" height="303" alt="Coordinating objects" loading="lazy" decoding="async"></a>
-
-</figure></div></div><div class="folio-panel"><div class="review-comparison review-illustrated"><div><h3>Further playtesting</h3><p>I plan to test one change at a time by varying object placement, the number of steps in a solution and the number of objects that have to work together. I’ll use the points where players get stuck to adjust the level order.</p></div><figure><a href="/assets/folios/alive-en-4-1410.webp" aria-label="Further playtesting · Full size"><img src="/assets/folios/alive-en-4-1410.webp" width="825" height="243" alt="Further playtesting" loading="lazy" decoding="async"></a>
-
-</figure></div></div></div></section>
-</div>
-</div><dialog id="basin-original" class="br-dialog" aria-labelledby="br-title">
+<div class="doc-layout jam-reader"><aside class="side"><details class="contents" open><summary>Chapters</summary><nav aria-label="Chapters"><a href="#overview"><i class="case-toc-no">01</i>Inspiration and goals</a><a href="#mechanics"><i class="case-toc-no">02</i>Commands and turns</a><a href="#puzzles"><i class="case-toc-no">03</i>Puzzle design</a><a href="#process"><i class="case-toc-no">04</i>Designing seven levels</a><a href="#testing"><i class="case-toc-no">05</i>Final level playtest</a></nav></details></aside><div class="jp-body"><section class="folio-chapter" id="overview"><div class="rv-board-heading"><h2><span class="case-chapter-no">01</span>Inspiration and goals</h2><button type="button" class="rv-original-link" data-original-page="2" aria-haspopup="dialog" aria-controls="basin-original">Original · p. 2</button></div>
+    <p class="jp-lead">The theme of the 2025 CiGA Game Jam was “Alive.” It reminded me of GMTK’s 2023 theme, “Roles Reversed.” I gave players control of the objects the character would normally carry.</p>
+    <div class="jp-pair"><div><h4>Alive</h4><p>The key can walk to the door. Scissors can cut a cord on their own. The objects themselves change what is possible in the room.</p></div><div><h4>Roles Reversed</h4><p>The character walks to the exit independently. The player takes control of the objects and works out how they can help each other.</p></div></div>
+    <p>I separated planning from execution so players could decide how each object should act, then watch the plan unfold one turn at a time.</p>
+    <h3>Three levels from Baba Is You</h3><div class="jp-study"><figure><a href="/assets/folios/alive-en-research-1.webp" class="zoom"><img src="/assets/folios/alive-en-research-1.webp" width="450" height="221" loading="lazy" decoding="async" alt="Baba Is You · Opening level"></a></figure><div><h4>Opening level</h4><p>① FLAG IS WIN sets the goal. ② ROCK IS PUSH lets the player move rocks. ③ WALL IS STOP blocks the path.</p><p>The short path puts the goal, the obstacle and the means to overcome it in view together. I put the key and the locked door on the same screen in my first level.</p></div></div><div class="jp-study"><figure><a href="/assets/folios/alive-en-research-2.webp" class="zoom"><img src="/assets/folios/alive-en-research-2.webp" width="450" height="218" loading="lazy" decoding="async" alt="Baba Is You · Out of Reach"></a></figure><div><h4>Out of Reach</h4><p>① Sink a rock in the water to open a path. ② Reach ROCK IS PUSH. ③ Replace PUSH with WIN and touch another rock to win.</p><p>The rock opens access to the rule. I used that dependency in Level 2, where cutting a cord changes what the key can do.</p></div></div><div class="jp-study"><figure><a href="/assets/folios/alive-en-research-3.webp" class="zoom"><img src="/assets/folios/alive-en-research-3.webp" width="450" height="218" loading="lazy" decoding="async" alt="Baba Is You · Research Facility"></a></figure><div><h4>Research Facility</h4><p>① Form BOLT IS MOVE. ② Change the skulls from HOT to DEFEAT so the bolt can pass through and push the text that breaks the lethal rule. ③ Retrieve WIN and form BOLT IS WIN.</p><p>The bolt moves on its own. I wanted players to predict similar encounters by looking at where objects start and previewing their paths.</p></div></div>
+    <h3>Target players</h3><div class="jp-pair"><div><h4>Players who test rules</h4><p>These players look for relationships they can test. I kept the goal, useful objects and obstacles visible together.</p></div><div><h4>Players who plan ahead</h4><p>These players want to trace a failed plan back to a decision. The route and timeline let them review what happened each turn.</p></div></div>
+    <p class="jp-end">I wanted players to solve the first puzzle from the everyday use of a key. Later rooms ask them to predict whether objects can act, where they will meet and on which turn.</p></section>
+<section class="folio-chapter" id="mechanics"><div class="rv-board-heading"><h2><span class="case-chapter-no">02</span>Commands and turns</h2><button type="button" class="rv-original-link" data-original-page="3" aria-haspopup="dialog" aria-controls="basin-original">Original · p. 3</button></div>
+    <p class="jp-lead">The character walks toward the door each turn. The player programs objects in advance to clear the path before the character arrives.</p>
+    <h3>The key in Level 1</h3>
+    <p>I used the level title to suggest what the key does, placed it in the middle of the room and blocked the only exit with a locked door.</p>
+    <div class="jp-grid jam-frames"><figure><a href="/assets/review/jam/EN-plan.png" class="zoom"><img src="/assets/review/jam/EN-plan.png" width="1166" height="657" loading="lazy" decoding="async" alt="Level 1 · The title hints at the key’s purpose. The character heads for the door while the player programs the key."></a><figcaption>Level 1 · The title hints at the key’s purpose. The character heads for the door while the player programs the key.</figcaption></figure><figure><a href="/assets/review/jam/EN-route.png" class="zoom"><img src="/assets/review/jam/EN-route.png" width="1166" height="657" loading="lazy" decoding="async" alt="Route preview · The key moves down, then left to the door. Unlocking it takes one more turn."></a><figcaption>Route preview · The key moves down, then left to the door. Unlocking it takes one more turn.</figcaption></figure></div>
+    <dl class="jp-inputs">
+       <div><dt>Left click</dt><dd>Select an object to program.</dd></div>
+       <div><dt>W A S D</dt><dd>Each tile costs one turn. The preview shows where the object will go.</dd></div>
+       <div><dt>F</dt><dd>Interact or wait for one turn. Reaching the door and unlocking it are separate actions.</dd></div>
+       <div><dt>ALIVE!</dt><dd>Run the plan. Each object checks whether it can act when its turn comes in the fixed order. The character moves last.</dd></div>
+       <div><dt>R</dt><dd>Reset the plan and try a different sequence.</dd></div>
+    </dl>
+    <h3>Previewing and revising a plan</h3>
+    <div class="jp-timing">
+      <div class="jp-clock"><figure><a href="/assets/review/jam/key-path.png" class="zoom"><img src="/assets/review/jam/key-path.png" width="122" height="306" loading="lazy" decoding="async" alt="The key’s five-tile path"></a></figure><figure><a href="/assets/review/jam/timeline.png" class="zoom"><img src="/assets/review/jam/timeline.png" width="704" height="142" loading="lazy" decoding="async" alt="Five moves on the timeline"></a></figure></div>
+      <p>Moving the key down five tiles adds five turns to the timeline. Players can check the path first, then see whether the door will open before the character arrives.</p>
+    </div>
+    <div class="jp-grid jam-frames"><figure><a href="/assets/review/jam/EN-outcome.png" class="zoom"><img src="/assets/review/jam/EN-outcome.png" width="1166" height="657" loading="lazy" decoding="async" alt="Level 1 · The door opens in time and the character gets out."></a><figcaption>Level 1 · The door opens in time and the character gets out.</figcaption></figure><figure><a href="/assets/review/jam/EN-failed.png" class="zoom"><img src="/assets/review/jam/EN-failed.png" width="1166" height="657" loading="lazy" decoding="async" alt="Level 1 · The door stays locked and the character is trapped."></a><figcaption>Level 1 · The door stays locked and the character is trapped.</figcaption></figure></div>
+    <div class="jp-pair"><div><h4>Trapped</h4><p>Check the route, whether the key was free to move and whether the door opened early enough.</p></div><div><h4>Caught in the fire</h4><p>Compare the fire with the character’s position. Fire ahead can make the character wait. Fire on their tile ends the attempt.</p></div></div></section>
+<section class="folio-chapter" id="puzzles"><div class="rv-board-heading"><h2><span class="case-chapter-no">03</span>Puzzle design</h2><button type="button" class="rv-original-link" data-original-page="3" aria-haspopup="dialog" aria-controls="basin-original">Original · p. 3</button></div>
+    <p class="jp-lead">I worked backward from getting the character out of the room. I treated each obstacle as a lock and the object that could remove it as a key. Then I decided what had to happen for that key to work.</p>
+    <div class="jp-tools"><figure><a href="/assets/review/jam/tools.png" class="zoom"><img src="/assets/review/jam/tools.png" width="998" height="96" loading="lazy" decoding="async" alt="A key opens the door, scissors free the key and a bomb breaks a wall"></a></figure></div>
+    <table class="jp-table jp-locks"><thead><tr><th scope="col">Lock</th><th scope="col">Key</th><th scope="col">How it works</th></tr></thead><tbody><tr><th scope="row">Locked door</th><td>Key</td><td>Reach the door and spend a turn unlocking it.</td></tr><tr><th scope="row">Tied key</th><td>Scissors</td><td>Cut the cord to free the key.</td></tr><tr><th scope="row">Wall in the way</th><td>Bomb</td><td>Move the bomb into position and blast a passage.</td></tr><tr><th scope="row">Key cannot cross</th><td>Rock, seesaw and key</td><td>Bring all three together so the seesaw launches the key over the wall.</td></tr><tr><th scope="row">Early arrival</th><td>Fire</td><td>Make the character pause in front of a fire to give the other objects time.</td></tr></tbody></table>
+    <div class="jp-case"><figure><a href="/assets/review/jam/level2.png" class="zoom"><img src="/assets/review/jam/level2.png" width="537" height="379" loading="lazy" decoding="async" alt="Scissors, key and door in Level 2"></a><figcaption>① Scissors　② Key　③ Door</figcaption></figure>
+    <div><h3>Level 2 · Cutting the cord</h3><p>I kept the door and key from Level 1 and tied the key down. Players already know how to open the door. Now they need to get the key moving.</p>
+    <p>Once the scissors cut the cord, the key can move to the door. Unlocking it is still the final step.</p></div></div>
+    <div class="jp-case" id="level-four"><figure><a href="/assets/review/jam/level4.png" class="zoom"><img src="/assets/review/jam/level4.png" width="537" height="379" loading="lazy" decoding="async" alt="Starting positions in Level 4"></a><figcaption>① Rock　② Seesaw　③ Key</figcaption></figure>
+    <div><h3>Level 4 · Launching the key</h3><p>I put a wall between the key and the door. No path for the key alone can reach the exit.</p>
+    <p>Players have to line up the rock, the seesaw and the key. The rock presses down on the seesaw and launches the key over the wall. All three objects form one solution.</p></div></div></section>
+<section class="folio-chapter" id="process"><div class="rv-board-heading"><h2><span class="case-chapter-no">04</span>Designing seven levels</h2><button type="button" class="rv-original-link" data-original-page="4" aria-haspopup="dialog" aria-controls="basin-original">Original · p. 4</button></div>
+    <p class="jp-lead">Two designers and three programmers built the seven-level prototype in 48 hours at CiGA Game Jam 2025. I designed the mechanics, levels and story, mapped each room on a grid and worked with the programmers on the action order.</p>
+    <ol class="jp-flow"><li>Study the theme</li><li>Define the rules</li><li>Design puzzles and clues</li><li>Order the rooms</li><li>Build with the team</li><li>Review playtests</li></ol>
+    <h3>What each level introduces</h3>
+    <p>I ordered the rooms by the relationships players had to understand. First one action enables another. Then several objects work together. Finally, several sequences run at once.</p>
+    <ol class="jp-levels"><li><b>Key and door</b><span>Recognize the goal and the tool.</span></li><li><b>Scissors and cord</b><span>Free the key before it can move.</span></li><li><b>Bomb and wall</b><span>Change the layout with an explosion.</span></li><li><b>Rock, seesaw and key</b><span>Coordinate a three-object launch.</span></li><li><b>Fire and the character</b><span>Delay the character’s arrival.</span></li><li><b>Fire and explosions</b><span>Predict how two events affect each other.</span></li><li><b>Four interacting sequences</b><span>Time multiple sequences together.</span></li></ol>
+    <h3>Checking the solution on a grid</h3>
+    <p>I marked starting tiles, obstacles and meeting points on a grid. I counted one turn per tile and another for each interaction, then checked in the build whether each object could act when its turn came.</p>
+    <div class="jp-grid jp-before"><figure><a href="/assets/review/jam/level2-grid.jpg" class="zoom"><img src="/assets/review/jam/level2-grid.jpg" width="938" height="713" loading="lazy" decoding="async" alt="Level 2 planning grid and state after turn three"></a><figcaption>Level 2 grid · Yellow marks the character, orange the scissors, red the key and black the door. The lower grid shows the end of turn three.</figcaption></figure><figure><a href="/assets/review/jam/level2.png" class="zoom"><img src="/assets/review/jam/level2.png" width="537" height="379" loading="lazy" decoding="async" alt="Scissors, key and door in the build"></a><figcaption>In the build · ① The scissors start above ② the key. ③ The door is to the left.</figcaption></figure></div>
+    <div id="action-order">
+    <section class="al-turn" aria-labelledby="al-question" data-order="0" data-step="2">
+      <h3 id="al-question">Action order in Level 2</h3>
+      <p class="al-lede">After the player presses ALIVE, each object checks its conditions and acts in priority order. The character acts last.</p>
+      <div class="al-comparison">
+        <figure class="al-figure">
+          <figcaption>
+            <span>Turn resolution · Interactive diagram</span>
+            <button type="button" class="al-run" hidden data-play-label="Play turn" data-stop-label="Pause">Play turn</button>
+          </figcaption>
+          <svg class="al-art" viewBox="0 0 640 288" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="al-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="10" r="1" fill="#81bea6" opacity=".27"/>
+              </pattern>
+              <path id="al-key" fill-rule="evenodd" d="M29-9H108V13H99V7H90V17H80V7H29A31 31 0 1 1 29-9ZM-18 0A18 18 0 1 0 18 0A18 18 0 1 0-18 0Z"/>
+              <g id="al-blade">
+                <path d="M-46-5H9L108 1Q104 8 84 9L6 8-46 5Z" fill="#ceddd9" stroke="#12231f" stroke-width="2"/>
+                <path d="M8 2 103 2Q97 6 82 6H10Z" fill="#fffdf2"/>
+                <path fill="#fa8465" fill-rule="evenodd" stroke="#12231f" stroke-width="2"
+                  d="M-17-6Q-42-5-48-12Q-57-23-78-22Q-111-21-110 1Q-109 24-80 23Q-61 22-47 10L-17 6ZM-60 0Q-62 10-80 11Q-97 12-97 0Q-97-11-79-11Q-63-11-60 0Z"/>
+              </g>
+            </defs>
+            <rect width="640" height="288" fill="url(#al-dots)"/>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M206 249H571" stroke="#53776c" stroke-width="1.5"/>
+              <path d="M243 244V254M450 244V254" stroke="#87b4a7" stroke-width="2"/>
+              <path d="M266 22H302" stroke="#aac4ba" stroke-width="5"/>
+              <g stroke="#ecc699" stroke-width="6">
+                <path class="al-rope" d="M284 22V178"/>
+                <g class="al-split">
+                  <path d="M284 22V47Q284 64 298 62"/>
+                  <path d="M280 142Q292 131 301 147T294 173L289 176"/>
+                </g>
+              </g>
+              <use class="al-ghost" href="#al-key" x="243" y="194" stroke="#9ec7b9" stroke-dasharray="4 5" stroke-width="2"/>
+              <g class="al-path" stroke-width="3">
+                <path d="M365 194H404" stroke="currentColor" stroke-dasharray="5 7"/>
+                <path class="al-to" d="M399 186L410 194 399 202" stroke="currentColor"/>
+                <path class="al-no" d="M393 185L411 203M411 185L393 203" stroke="currentColor" stroke-width="5"/>
+              </g>
+            </g>
+            <g transform="translate(243 194)">
+              <g class="al-key">
+                <use href="#al-key" y="5" fill="#bc7929" stroke="#12231f" stroke-width="3"/>
+                <use href="#al-key" fill="#ffd06a" stroke="#ffe5a0" stroke-width="2"/>
+                <path d="M-25 1A25 25 0 0 1 23-10M30-4H99" fill="none" stroke="#fff2c5" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+            <path class="al-knot" d="M284 176L275 205M293 179L284 205M301 180L293 204" fill="none" stroke="#ab6940" stroke-width="6" stroke-linecap="round"/>
+            <g transform="translate(209 93)">
+              <use class="al-up" href="#al-blade"/>
+              <use class="al-down" href="#al-blade"/>
+              <circle r="7" fill="#132a24" stroke="#e3e5dc" stroke-width="3"/>
+            </g>
+          </svg>
+          <div class="al-status" role="status" aria-atomic="true" data-stayed="The key stays put">
+            <span>Scissors first</span><strong>The key moves</strong>
+          </div>
+        </figure>
+        <div class="al-reading">
+          <div class="al-choices" role="group" aria-label="Choose which object acts first" hidden><button type="button" data-al-order="0" aria-pressed="true">Scissors first</button><button type="button" data-al-order="1" aria-pressed="false">Key first</button></div>
+          <div class="al-steps" aria-label="Scissors first" role="group"><button type="button" data-al-step="0" disabled><span>Start</span><strong>The key is tied down</strong><small>Both commands are scheduled for this turn.</small></button><button type="button" data-al-step="1" disabled><span>01</span><strong>The scissors cut the cord</strong><small>The key is now free, before its own action comes up.</small></button><button type="button" data-al-step="2" disabled aria-current="step"><span>02</span><strong>The key moves</strong><small>When the key checks its movement condition, the cord is gone.</small></button></div><div class="al-steps" aria-label="Key first" role="group" hidden><button type="button" data-al-step="0" disabled><span>Start</span><strong>The key is tied down</strong><small>Both commands are scheduled for this turn.</small></button><button type="button" data-al-step="1" disabled><span>01</span><strong>The key cannot move</strong><small>The key checks its movement condition while still tied down.</small></button><button type="button" data-al-step="2" disabled aria-current="step"><span>02</span><strong>The scissors cut the cord</strong><small>The key is free, but its chance to move this turn has passed.</small></button></div>
+        </div>
+      </div>
+      </section></div>
+    <p>If the key acts first, it loses its chance to move even if the scissors immediately cut the cord. I placed the scissors first so cutting and moving could happen in one turn.</p>
+    <h3>Defining the rules with the programmers</h3>
+    <p>I broke each action into four steps. The programmers refined the logic and built the system and its priority editor. I set the order for each level in the editor. Players only program the commands.</p>
+    <ol class="jp-beats"><li><b>Read priority</b><span>Find the next object.</span></li><li><b>Check conditions</b><span>Check if it can act now.</span></li><li><b>Update state</b><span>Record the current state.</span></li><li><b>Act</b><span>Carry out the permitted command.</span></li></ol></section>
+<section class="folio-chapter" id="testing"><div class="rv-board-heading"><h2><span class="case-chapter-no">05</span>Final level playtest</h2><button type="button" class="rv-original-link" data-original-page="4" aria-haspopup="dialog" aria-controls="basin-original">Original · p. 4</button></div>
+    <div id="final-level"><p class="jp-lead">I watched teammates and other jam participants play. Most found the last level too difficult. I had treated an extra sequence of actions much like adding a few tiles to the key’s route.</p>
+    <div class="jp-split jp-final"><figure><a href="/assets/review/jam/level7.png" class="zoom"><img src="/assets/review/jam/level7.png" width="612" height="432" loading="lazy" decoding="async" alt="Five marked interactions in Level 7"></a><figcaption>Level 7 · Four sequences run in parallel. The map marks five interactions.</figcaption></figure>
+    <div><h3>Interactions in the final room</h3>
+    <ol class="jp-points"><li>The key opens the exit.</li><li>Fire changes when the character arrives.</li><li>The seesaw sends the key over the barrier.</li><li>Bombs open routes through walls.</li><li>The scissors free the key.</li></ol></div></div></div>
+    <p>A longer path changes the arrival time. If the scissors act a turn late, the key starts a turn late. Whether the door still opens in time depends on where the fire makes the character pause. The player has to recheck every dependent action.</p>
+    <h3>How I would test difficulty</h3>
+    <p>I would keep the rules fixed, vary one factor at a time and look for the first point where a player’s prediction fails.</p>
+    <table class="jp-table jp-trials"><thead><tr><th scope="col">Variable</th><th scope="col">Change</th><th scope="col">What to observe</th></tr></thead><tbody><tr><th scope="row">Distance</th><td>Move a starting tile or meeting point.</td><td>Can players predict when objects arrive?</td></tr><tr><th scope="row">Prerequisites</th><td>Add or remove a prerequisite.</td><td>Do they know what must happen first?</td></tr><tr><th scope="row">Concurrent events</th><td>Vary which events must coincide.</td><td>Can they predict which other objects a change will affect?</td></tr></tbody></table>
+    <p class="jp-end">Next time I would identify likely revisions early and keep object placement, event combinations and level order editable. That would let me change a setup after a playtest and check it again.</p></section></div></div><dialog id="basin-original" class="br-dialog" aria-labelledby="br-title">
       <div class="br-tools">
         <strong id="br-title">ALIVE! · Original portfolio</strong>
         <div class="br-pages">
