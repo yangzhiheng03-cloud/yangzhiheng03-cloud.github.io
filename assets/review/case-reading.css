@@ -21,7 +21,7 @@
   background: #101915;
   color: #fff;
 }
-.rv-city .case-stage { aspect-ratio: 16 / 10; }
+.rv-city .case-stage,.rv-anchor .case-stage { aspect-ratio: 16 / 10; }
 .case-stage :is(video,iframe),.rv .case-play-poster,.case-stage img {
   display: block;
   width: 100%;
